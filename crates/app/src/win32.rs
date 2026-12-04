@@ -6012,12 +6012,12 @@ fn reg_string(key: &str, name: &str) -> Option<String> {
     )
 }
 
-/// The language the installer's wizard ran in (tools/installer/mdm.iss writes it on every
+/// The language the installer's wizard ran in (tools/installer/tufan.iss writes it on every
 /// install), taken once: read, then deleted. A languages.tsv code (`pt-br`); Inno's language
 /// names have `_` for `-`.
 pub fn take_install_language() -> Option<String> {
     use windows_sys::Win32::System::Registry::{HKEY_CURRENT_USER, RegDeleteKeyValueW};
-    const KEY: &str = r"Software\MisterDownloadManager";
+    const KEY: &str = TDM_KEY;
     const NAME: &str = "InstallLanguage";
     let value = reg_string(KEY, NAME)?;
     let w = |s: &str| -> Vec<u16> { s.encode_utf16().chain(Some(0)).collect() };
@@ -6029,12 +6029,12 @@ pub fn take_install_language() -> Option<String> {
     Some(install_language_code(&value))
 }
 
-/// What the installer's task "Open .torrent files and magnet links with Mister Download
-/// Manager" was (tools/installer/mdm.iss writes `1` or `0` on every install): None when no
+/// What the installer's task "Open .torrent files and magnet links with Tufan Download
+/// Manager" was (tools/installer/tufan.iss writes `1` or `0` on every install): None when no
 /// installer wrote it. Only read: the app settles Torrent settings' switch from it once
 /// (`Settings::settle_torrent_handler`, #1058), and an upgrade's value is never asked again.
 pub fn install_torrents() -> Option<bool> {
-    reg_string(r"Software\MisterDownloadManager", "InstallTorrents").map(|v| v.trim() == "1")
+    reg_string(TDM_KEY, "InstallTorrents").map(|v| v.trim() == "1")
 }
 
 /// Is this program what Windows opens .torrent files with by their class (the user's or
@@ -6053,7 +6053,7 @@ pub fn torrent_handler_is_ours() -> bool {
         .is_some_and(|c| runs_program(&c, &exe.display().to_string()))
 }
 
-/// Does an open command (`"C:\…\misterdownloadmanager.exe" "%1"`) start `exe`? Windows' paths
+/// Does an open command (`"C:\…\tufandownloadmanager.exe" "%1"`) start `exe`? Windows' paths
 /// are case-insensitive.
 fn runs_program(command: &str, exe: &str) -> bool {
     !exe.is_empty() && command.to_lowercase().contains(&exe.to_lowercase())
@@ -6063,8 +6063,8 @@ fn runs_program(command: &str, exe: &str) -> bool {
 mod torrent_handler_tests {
     #[test]
     fn an_open_command_names_its_program() {
-        let exe = r"C:\Program Files\Tufan Download Manager\misterdownloadmanager.exe";
-        let ours = r#""c:\program files\mister download manager\MisterDownloadManager.exe" "%1""#;
+        let exe = r"C:\Program Files\Tufan Download Manager\tufandownloadmanager.exe";
+        let ours = r#""c:\program files\tufan download manager\TufanDownloadManager.exe" "%1""#;
         assert!(super::runs_program(ours, exe));
         let other = r#""C:\Program Files\qBittorrent\qbittorrent.exe" "%1""#;
         assert!(!super::runs_program(other, exe));
@@ -6397,24 +6397,27 @@ pub fn play_sound(file: &str) {
     }
 }
 
-/// The name MDM is listed under in Windows' Default apps: its value in RegisteredApplications,
+/// The name Tufan is listed under in Windows' Default apps: its value in RegisteredApplications,
 /// the same as its Capabilities' ApplicationName (Microsoft: "ApplicationName must always match
-/// the name that is registered under RegisteredApplications"). tools/installer/mdm.iss writes
+/// the name that is registered under RegisteredApplications"). tools/installer/tufan.iss writes
 /// the same.
 pub const REGISTERED_NAME: &str = "Tufan Download Manager";
-/// MDM's Capabilities (Default apps' list of what it can open), under HKCU or HKLM.
-const CAPABILITIES: &str = r"Software\MisterDownloadManager\Capabilities";
-/// The ProgIDs MDM's Capabilities name: Default apps wants an application-specific one for each
-/// file type and protocol, never the generic `magnet` class.
-const TORRENT_PROGID: &str = "MisterDownloadManager.Torrent";
-const MAGNET_PROGID: &str = "MisterDownloadManager.Magnet";
+/// The installer's settings key (tufan.iss writes its install-time values here). The legacy
+/// Mister Download Manager one is [`legacy_mdm::KEY`], which migration moves to this.
+pub(crate) const TDM_KEY: &str = r"Software\TufanDownloadManager";
+/// Tufan's Capabilities (Default apps' list of what it can open), under HKCU or HKLM.
+const CAPABILITIES: &str = r"Software\TufanDownloadManager\Capabilities";
+/// The ProgIDs Tufan's Capabilities name: Default apps wants an application-specific one for
+/// each file type and protocol, never the generic `magnet` class.
+const TORRENT_PROGID: &str = "TufanDownloadManager.Torrent";
+const MAGNET_PROGID: &str = "TufanDownloadManager.Magnet";
 
-/// Make MDM (on) or stop it being (off) what Windows opens magnet links and .torrent files
+/// Make Tufan (on) or stop it being (off) what Windows opens magnet links and .torrent files
 /// with, for the current user (HKCU; no admin). Off removes only what points at us.
 ///
 /// On writes the classes (`magnet`, `.torrent`), which Windows follows while no one has chosen
-/// in Default apps, and registers MDM with Default apps (#1091: Capabilities and
-/// RegisteredApplications, so MDM is listed for MAGNET and .torrent). A choice recorded there
+/// in Default apps, and registers Tufan with Default apps (#1091: Capabilities and
+/// RegisteredApplications, so Tufan is listed for MAGNET and .torrent). A choice recorded there
 /// (UserChoice, hash-protected) stays first: no program can set it, only the user, in Settings →
 /// Default apps (`torrent_defaults_elsewhere` tells, `default_apps_page` opens it). An all-users
 /// install that registered this program (the installer's HKLM) isn't registered twice.
@@ -6552,7 +6555,7 @@ pub fn set_torrent_handlers(on: bool) {
     }
 }
 
-/// Does everyone's registration (an all-users install, tools/installer/mdm.iss's HKLM) list this
+/// Does everyone's registration (an all-users install, tools/installer/tufan.iss's HKLM) list this
 /// program with Default apps? Its magnet ProgID's command starts `exe`.
 fn registered_for_everyone(exe: &str) -> bool {
     use windows_sys::Win32::System::Registry::HKEY_LOCAL_MACHINE;
@@ -6683,16 +6686,16 @@ mod default_apps_tests {
         }
     }
 
-    /// #1091: Settings opens at MDM's page, by the hive its registration is in.
+    /// #1091: Settings opens at TDM's page, by the hive its registration is in.
     #[test]
     fn the_settings_page_names_the_registration() {
         assert_eq!(
             default_apps_uri(false),
-            "ms-settings:defaultapps?registeredAppUser=Mister%20Download%20Manager"
+            "ms-settings:defaultapps?registeredAppUser=Tufan%20Download%20Manager"
         );
         assert_eq!(
             default_apps_uri(true),
-            "ms-settings:defaultapps?registeredAppMachine=Mister%20Download%20Manager"
+            "ms-settings:defaultapps?registeredAppMachine=Tufan%20Download%20Manager"
         );
     }
 
@@ -6715,9 +6718,9 @@ mod default_apps_tests {
     }
 
     /// #1091, run by hand only, as it redirects this process's HKEY_CURRENT_USER, which other
-    /// tests read: `cargo test -p mdm-app --bin misterdownloadmanager scratch_hive -- --ignored
+    /// tests read: `cargo test -p tufan-app --bin tufandownloadmanager scratch_hive -- --ignored
     /// --test-threads=1`. `set_torrent_handlers` writes into a scratch key standing for HKCU
-    /// (RegOverridePredefKey), never the account's own associations: on, the classes and MDM's
+    /// (RegOverridePredefKey), never the account's own associations: on, the classes and Tufan's
     /// Default apps registration as Microsoft documents it; off, all of it gone.
     #[test]
     #[ignore]
@@ -6730,7 +6733,7 @@ mod default_apps_tests {
             HKEY, HKEY_CURRENT_USER, KEY_ALL_ACCESS, REG_OPTION_NON_VOLATILE, RegCloseKey,
             RegCreateKeyExW, RegDeleteKeyW, RegDeleteTreeW, RegOverridePredefKey,
         };
-        let scratch: Vec<u16> = r"Software\MisterDownloadManagerTest1091"
+        let scratch: Vec<u16> = r"Software\TufanDownloadManagerTest1091"
             .encode_utf16()
             .chain(Some(0))
             .collect();
@@ -6760,23 +6763,17 @@ mod default_apps_tests {
                 (r"Software\Classes\magnet\shell\open\command", ""),
                 (r"Software\Classes\.torrent", ""),
                 (
-                    r"Software\Classes\MisterDownloadManager.Magnet",
+                    &format!(r"Software\Classes\{MAGNET_PROGID}"),
                     "URL Protocol",
                 ),
                 (
-                    r"Software\Classes\MisterDownloadManager.Magnet\shell\open\command",
+                    &format!(r"Software\Classes\{MAGNET_PROGID}\shell\open\command"),
                     "",
                 ),
                 (CAPABILITIES, "ApplicationName"),
                 (CAPABILITIES, "ApplicationDescription"),
-                (
-                    r"Software\MisterDownloadManager\Capabilities\UrlAssociations",
-                    "magnet",
-                ),
-                (
-                    r"Software\MisterDownloadManager\Capabilities\FileAssociations",
-                    ".torrent",
-                ),
+                (&format!(r"{CAPABILITIES}\UrlAssociations"), "magnet"),
+                (&format!(r"{CAPABILITIES}\FileAssociations"), ".torrent"),
                 (r"Software\RegisteredApplications", REGISTERED_NAME),
             ]
             .map(|(k, n)| reg_string(k, n))
@@ -6809,21 +6806,21 @@ mod default_apps_tests {
     }
 }
 
-/// The Run key's value MDM keeps its startup entry in (Options → "Launch on startup", the
+/// The Run key's value Tufan keeps its startup entry in (Options → "Launch on startup", the
 /// installer's "Start when Windows starts"). An off-screen test copy never touches the user's:
-/// it uses `MDM_TEST_RUN_VALUE`'s name when given one, else none at all (#226's checks).
+/// it uses `TDM_TEST_RUN_VALUE`'s name when given one, else none at all (#226's checks).
 fn run_value() -> Option<String> {
     if crate::offscreen() {
-        return std::env::var("MDM_TEST_RUN_VALUE")
+        return std::env::var("TDM_TEST_RUN_VALUE")
             .ok()
-            .filter(|v| v.starts_with("MisterDownloadManagerTest"));
+            .filter(|v| v.starts_with("TufanDownloadManagerTest"));
     }
-    Some("MisterDownloadManager".to_owned())
+    Some("TufanDownloadManager".to_owned())
 }
 
 const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 
-/// The startup entry's command for the program `exe`: started with the session, MDM waits in
+/// The startup entry's command for the program `exe`: started with the session, Tufan waits in
 /// the notification area (`/startup`, #226).
 fn startup_command(exe: &std::path::Path) -> String {
     format!("\"{}\" {}", exe.display(), tufan_ipc::STARTUP)
@@ -6923,21 +6920,290 @@ pub fn set_run_at_startup(on: bool) {
     }
 }
 
+/// Legacy Mister Download Manager registry data, with its constants exactly as the old
+/// installers wrote them: migration finds old installs by these, so they are never renamed or
+/// reused for Tufan's own keys.
+pub(crate) mod legacy_mdm {
+    /// The legacy installer's settings key (tools/installer/mdm.iss wrote it; tufan.iss writes
+    /// [`super::TDM_KEY`] now).
+    pub const KEY: &str = r"Software\MisterDownloadManager";
+    /// The legacy startup entry's name in the Run key.
+    pub const RUN_NAME: &str = "MisterDownloadManager";
+    /// The legacy installer's language value (its wizard's language).
+    pub const INSTALL_LANGUAGE: &str = "InstallLanguage";
+    /// The legacy installer's task value: open .torrent files and magnet links.
+    pub const INSTALL_TORRENTS: &str = "InstallTorrents";
+    /// The legacy application ProgIDs.
+    pub const TORRENT_PROGID: &str = "MisterDownloadManager.Torrent";
+    pub const MAGNET_PROGID: &str = "MisterDownloadManager.Magnet";
+    /// The legacy Capabilities key.
+    pub const CAPABILITIES: &str = r"Software\MisterDownloadManager\Capabilities";
+    /// The legacy program's name in RegisteredApplications.
+    pub const REGISTERED_AS: &str = "Mister Download Manager";
+}
+
+/// Does a key (not a value) exist under HKEY_CURRENT_USER?
+fn reg_key_exists(key: &str) -> bool {
+    use windows_sys::Win32::System::Registry::{
+        HKEY, HKEY_CURRENT_USER, KEY_READ, RegCloseKey, RegOpenKeyExW,
+    };
+    let w: Vec<u16> = key.encode_utf16().chain(Some(0)).collect();
+    let mut handle: HKEY = std::ptr::null_mut();
+    // SAFETY: a NUL-terminated path; `handle` receives the opened key.
+    let opened = unsafe { RegOpenKeyExW(HKEY_CURRENT_USER, w.as_ptr(), 0, KEY_READ, &mut handle) };
+    if opened == 0 {
+        // SAFETY: `handle` is open.
+        unsafe { RegCloseKey(handle) };
+        true
+    } else {
+        false
+    }
+}
+
+/// Write a REG_SZ value under HKEY_CURRENT_USER and read it back: true only when what came back
+/// is what went in (a value the registry accepted but did not keep counts as not written, and
+/// the caller then keeps the data it was replacing).
+pub(crate) fn reg_write_verified(key: &str, name: &str, value: &str) -> bool {
+    use windows_sys::Win32::System::Registry::{HKEY_CURRENT_USER, REG_SZ, RegSetKeyValueW};
+    let w = |s: &str| -> Vec<u16> { s.encode_utf16().chain(Some(0)).collect() };
+    let (k, n, v) = (w(key), w(name), w(value));
+    // SAFETY: NUL-terminated key, name and value; the size covers the value's bytes.
+    let written = unsafe {
+        RegSetKeyValueW(
+            HKEY_CURRENT_USER,
+            k.as_ptr(),
+            n.as_ptr(),
+            REG_SZ,
+            v.as_ptr() as *const c_void,
+            (v.len() * 2) as u32,
+        )
+    } == 0;
+    written && reg_string_in(HKEY_CURRENT_USER, key, name).is_some_and(|got| got == value)
+}
+
+/// Whether any legacy Mister Download Manager data was moved to Tufan Download Manager: the
+/// installer's settings, the torrent/magnet registrations and the startup entry, in that order.
+/// Each part is removed only once its Tufan side is in place and reads back, so a failed step
+/// keeps the legacy data for a later run; a run with nothing left to move does nothing, which
+/// makes the whole thing idempotent. An upgraded install runs this once per start, before the
+/// installer-era values are taken. Off-screen test copies and portable copies never touch the
+/// registry.
+pub fn migrate_legacy_mdm() -> bool {
+    if crate::offscreen() || tufan_ipc::portable_dir().is_some() {
+        return false;
+    }
+    let settings = migrate_installer_settings();
+    let handlers = migrate_handlers();
+    let startup = migrate_startup_entry();
+    if settings || handlers || startup {
+        tracing::info!("legacy Mister Download Manager data migrated to Tufan");
+    }
+    settings || handlers || startup
+}
+
+fn migrate_installer_settings() -> bool {
+    use windows_sys::Win32::System::Registry::{HKEY_CURRENT_USER, RegDeleteKeyValueW};
+    let w = |s: &str| -> Vec<u16> { s.encode_utf16().chain(Some(0)).collect() };
+    let delete_legacy_value = |name: &str| {
+        let (k, n) = (w(legacy_mdm::KEY), w(name));
+        // SAFETY: NUL-terminated key and value name.
+        unsafe { RegDeleteKeyValueW(HKEY_CURRENT_USER, k.as_ptr(), n.as_ptr()) };
+    };
+    let mut moved = false;
+    for (legacy_name, tdm_name) in [
+        (legacy_mdm::INSTALL_LANGUAGE, "InstallLanguage"),
+        (legacy_mdm::INSTALL_TORRENTS, "InstallTorrents"),
+    ] {
+        let Some(value) = reg_string_in(HKEY_CURRENT_USER, legacy_mdm::KEY, legacy_name) else {
+            continue;
+        };
+        // A value the Tufan installer itself wrote wins; a copy goes in only when the slot is
+        // free, and the legacy value goes only once the copy reads back (a failed copy leaves
+        // it, for a later run to retry).
+        if reg_string_in(HKEY_CURRENT_USER, TDM_KEY, tdm_name).is_some()
+            || reg_write_verified(TDM_KEY, tdm_name, &value)
+        {
+            delete_legacy_value(legacy_name);
+            moved = true;
+        }
+    }
+    moved
+}
+
+/// What to do with a legacy Run entry (pure, so tests cover every case).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum StartupMigration {
+    /// No legacy entry: nothing to do.
+    None,
+    /// A legacy entry and no Tufan one: write Tufan's (verified), then drop the legacy one.
+    Adopt,
+    /// Both exist (the installer already wrote Tufan's): drop the legacy one only.
+    Retire,
+}
+
+fn startup_migration_plan(legacy_present: bool, tdm_present: bool) -> StartupMigration {
+    match (legacy_present, tdm_present) {
+        (false, _) => StartupMigration::None,
+        (true, true) => StartupMigration::Retire,
+        (true, false) => StartupMigration::Adopt,
+    }
+}
+
+fn migrate_startup_entry() -> bool {
+    use windows_sys::Win32::System::Registry::{HKEY_CURRENT_USER, RegDeleteKeyValueW};
+    let w = |s: &str| -> Vec<u16> { s.encode_utf16().chain(Some(0)).collect() };
+    let delete_legacy_run = || {
+        let (k, n) = (w(RUN_KEY), w(legacy_mdm::RUN_NAME));
+        // SAFETY: NUL-terminated key and value name.
+        unsafe { RegDeleteKeyValueW(HKEY_CURRENT_USER, k.as_ptr(), n.as_ptr()) };
+    };
+    let legacy_present =
+        reg_string_in(HKEY_CURRENT_USER, RUN_KEY, legacy_mdm::RUN_NAME).is_some();
+    if !legacy_present {
+        // MDM's "start with Windows" was off: Tufan's stays as it is.
+        return false;
+    }
+    let tdm_present = run_value().is_some_and(|name| {
+        reg_string_in(HKEY_CURRENT_USER, RUN_KEY, &name).is_some()
+    });
+    match startup_migration_plan(legacy_present, tdm_present) {
+        StartupMigration::None => false,
+        StartupMigration::Retire => {
+            delete_legacy_run();
+            tracing::info!("legacy startup entry removed: Tufan's was already in place");
+            true
+        }
+        StartupMigration::Adopt => {
+            // The legacy entry points at the old program; Tufan's own gets the same job, with
+            // the argument that starts it in the notification area (#226). The legacy entry is
+            // kept until the write reads back: it is the only record of the setting.
+            let (Some(name), Ok(exe)) = (run_value(), std::env::current_exe()) else {
+                return false;
+            };
+            if !reg_write_verified(RUN_KEY, &name, &startup_command(&exe)) {
+                return false;
+            }
+            delete_legacy_run();
+            tracing::info!("startup entry moved to Tufan's");
+            true
+        }
+    }
+}
+
+fn migrate_handlers() -> bool {
+    use windows_sys::Win32::System::Registry::{HKEY_CURRENT_USER, RegDeleteTreeW};
+    let w = |s: &str| -> Vec<u16> { s.encode_utf16().chain(Some(0)).collect() };
+    let delete_tree = |key: &str| {
+        let k = w(key);
+        // SAFETY: a NUL-terminated path.
+        unsafe { RegDeleteTreeW(HKEY_CURRENT_USER, k.as_ptr()) };
+    };
+    let legacy_torrent = reg_key_exists(&format!(r"Software\Classes\{}", legacy_mdm::TORRENT_PROGID));
+    let legacy_magnet = reg_key_exists(&format!(r"Software\Classes\{}", legacy_mdm::MAGNET_PROGID));
+    let legacy_capabilities = reg_key_exists(legacy_mdm::CAPABILITIES);
+    // A legacy per-user install registered the program under the user's own hive; an all-users
+    // one wrote HKEY_LOCAL_MACHINE, which the (elevated) installer handles: not ours to touch.
+    let legacy_registered = reg_string_in(
+        HKEY_CURRENT_USER,
+        r"Software\RegisteredApplications",
+        legacy_mdm::REGISTERED_AS,
+    )
+    .is_some();
+    if !legacy_torrent && !legacy_magnet && !legacy_capabilities && !legacy_registered {
+        return false;
+    }
+    // Write Tufan's own handlers first, and only remove the legacy data once they read back: a
+    // registration that cannot be verified leaves the old one in place, so the user keeps
+    // working associations either way.
+    set_torrent_handlers(true);
+    let verified = [TORRENT_PROGID, MAGNET_PROGID].iter().all(|progid| {
+        reg_string_in(
+            HKEY_CURRENT_USER,
+            &format!(r"Software\Classes\{progid}\shell\open\command"),
+            "",
+        )
+        .is_some()
+    });
+    if !verified {
+        return false;
+    }
+    if legacy_torrent {
+        delete_tree(&format!(r"Software\Classes\{}", legacy_mdm::TORRENT_PROGID));
+    }
+    if legacy_magnet {
+        delete_tree(&format!(r"Software\Classes\{}", legacy_mdm::MAGNET_PROGID));
+    }
+    if legacy_capabilities {
+        delete_tree(legacy_mdm::CAPABILITIES);
+    }
+    if legacy_registered {
+        use windows_sys::Win32::System::Registry::RegDeleteKeyValueW;
+        let (k, n) = (w(r"Software\RegisteredApplications"), w(legacy_mdm::REGISTERED_AS));
+        // SAFETY: NUL-terminated key and value name.
+        unsafe { RegDeleteKeyValueW(HKEY_CURRENT_USER, k.as_ptr(), n.as_ptr()) };
+    }
+    // The legacy settings key itself, once its install-time values are gone with them (the
+    // settings migration above either moved or removed them; a value it could not verify keeps
+    // the key, and a later run retries).
+    let settings_left = ["InstallLanguage", "InstallTorrents"].iter().any(|name| {
+        reg_string_in(HKEY_CURRENT_USER, legacy_mdm::KEY, name).is_some()
+    });
+    if !settings_left {
+        delete_tree(legacy_mdm::KEY);
+    }
+    tracing::info!("torrent and magnet registrations moved from the legacy ones");
+    true
+}
+
+#[cfg(test)]
+mod legacy_mdm_migration_tests {
+    use super::{legacy_mdm, startup_migration_plan, StartupMigration, TDM_KEY};
+
+    /// The plan covers every combination: without a legacy entry nothing happens; with one and
+    /// no Tufan entry yet, Tufan's is written before the legacy one goes; with both, only the
+    /// legacy one goes (Tufan's is already verified present).
+    #[test]
+    fn the_startup_plan_covers_every_case() {
+        assert_eq!(startup_migration_plan(false, false), StartupMigration::None);
+        assert_eq!(startup_migration_plan(false, true), StartupMigration::None);
+        assert_eq!(startup_migration_plan(true, false), StartupMigration::Adopt);
+        assert_eq!(startup_migration_plan(true, true), StartupMigration::Retire);
+    }
+
+    /// The legacy constants are the historical ones exactly: migration finds old installs by
+    /// them, so a rename would silently leave every upgraded user's data unmigrated.
+    #[test]
+    fn the_legacy_constants_are_mdm_ones() {
+        assert_eq!(legacy_mdm::KEY, r"Software\MisterDownloadManager");
+        assert_eq!(legacy_mdm::RUN_NAME, "MisterDownloadManager");
+        assert_eq!(legacy_mdm::INSTALL_LANGUAGE, "InstallLanguage");
+        assert_eq!(legacy_mdm::INSTALL_TORRENTS, "InstallTorrents");
+        assert_eq!(legacy_mdm::TORRENT_PROGID, "MisterDownloadManager.Torrent");
+        assert_eq!(legacy_mdm::MAGNET_PROGID, "MisterDownloadManager.Magnet");
+        assert_eq!(
+            legacy_mdm::CAPABILITIES,
+            r"Software\MisterDownloadManager\Capabilities"
+        );
+        assert_eq!(legacy_mdm::REGISTERED_AS, "Mister Download Manager");
+        // ...and Tufan's keys are elsewhere, never the legacy ones.
+        assert_ne!(legacy_mdm::KEY, TDM_KEY);
+    }
+}
 #[cfg(test)]
 mod startup_tests {
     use super::{startup_command, startup_outdated};
     use std::path::Path;
 
-    const EXE: &str = r"C:\Program Files\Tufan Download Manager\misterdownloadmanager.exe";
+    const EXE: &str = r"C:\Program Files\Tufan Download Manager\tufandownloadmanager.exe";
 
     /// The entry Options and the installer write (#226): the program, quoted, then `/startup`.
     #[test]
-    fn the_startup_entry_starts_mdm_in_the_tray() {
+    fn the_startup_entry_starts_tufan_in_the_tray() {
         let cmd = startup_command(Path::new(EXE));
         assert_eq!(
             cmd,
             format!("\"{EXE}\" /startup"),
-            "as tools/installer/mdm.iss writes it too"
+            "as tools/installer/tufan.iss writes it too"
         );
         let args = tufan_ipc::parse_args(&["/startup".to_owned()]).unwrap();
         assert!(args.startup);
@@ -6945,7 +7211,7 @@ mod startup_tests {
     }
 
     /// An entry of a version before 0.5.0, or of its installer, is written again; one for another
-    /// copy of MDM, or one already up to date, is left alone.
+    /// copy of the program, or one already up to date, is left alone.
     #[test]
     fn old_startup_entries_are_rewritten() {
         let exe = Path::new(EXE);
@@ -6953,7 +7219,7 @@ mod startup_tests {
         assert!(startup_outdated(&format!("\"{EXE}\""), exe));
         // Written by hand: unquoted, in another case, with other slashes.
         assert!(startup_outdated(
-            r"c:\program files\mister download manager\MISTERDOWNLOADMANAGER.EXE",
+            r"c:\program files\tufan download manager\TUFANDOWNLOADMANAGER.EXE",
             exe
         ));
         assert!(startup_outdated(
@@ -6966,7 +7232,7 @@ mod startup_tests {
         assert!(!startup_outdated(&format!("\"{EXE}\" /STARTUP"), exe));
         // Another copy's (a portable one, a build elsewhere).
         assert!(!startup_outdated(
-            r#""D:\mdm\misterdownloadmanager.exe""#,
+            r#""D:\tdm\tufandownloadmanager.exe""#,
             exe
         ));
         assert!(!startup_outdated("", exe));
@@ -6975,10 +7241,188 @@ mod startup_tests {
     /// The installer's "Start when Windows starts" writes the entry Options writes.
     #[test]
     fn the_installer_writes_the_same_entry() {
-        let iss = include_str!("../../../tools/installer/mdm.iss");
+        let iss = include_str!("../../../tools/installer/tufan.iss");
         assert!(iss.contains(
-            r#"ValueName: "MisterDownloadManager"; ValueData: """{app}\{#AppExe}"" /startup""#
+            r#"ValueName: "TufanDownloadManager"; ValueData: "{app}\\{#AppExe}" /startup"#
         ));
+    }
+}
+
+
+/// Legacy migration, run by hand only, as it redirects this process's HKEY_CURRENT_USER, which
+/// other tests read: `cargo test -p tufan-app --lib legacy_mdm_scratch --
+/// --ignored --test-threads=1`. A scratch key stands for HKEY_CURRENT_USER
+/// (RegOverridePredefKey): the migration's writes land in it, never in the account's own hive.
+#[cfg(test)]
+mod legacy_mdm_scratch_tests {
+    use super::{
+        legacy_mdm, migrate_legacy_mdm, reg_key_exists, reg_string, reg_write_verified,
+        run_value, startup_command, MAGNET_PROGID, REGISTERED_NAME, RUN_KEY, TDM_KEY, TORRENT_PROGID,
+    };
+    use std::ffi::c_void;
+    use windows_sys::Win32::System::Registry::{
+        HKEY, HKEY_CURRENT_USER, KEY_ALL_ACCESS, KEY_READ, REG_OPTION_NON_VOLATILE, REG_SZ,
+        RegCloseKey, RegCreateKeyExW, RegDeleteKeyW, RegDeleteTreeW, RegOpenKeyExW,
+        RegOverridePredefKey, RegSetKeyValueW,
+    };
+
+    /// Open (creating) `key` under `root`, writable.
+    fn open_key(root: HKEY, key: &str) -> HKEY {
+        let w: Vec<u16> = key.encode_utf16().chain(Some(0)).collect();
+        let mut handle: HKEY = std::ptr::null_mut();
+        // SAFETY: a NUL-terminated path; `handle` receives the opened key.
+        let created = unsafe {
+            RegCreateKeyExW(
+                root,
+                w.as_ptr(),
+                0,
+                std::ptr::null_mut(),
+                REG_OPTION_NON_VOLATILE,
+                KEY_ALL_ACCESS,
+                std::ptr::null(),
+                &mut handle,
+                std::ptr::null_mut(),
+            )
+        };
+        assert_eq!(created, 0, "create {key}");
+        handle
+    }
+
+    /// Write a REG_SZ value (`name`, the default when empty) into `key` under `root`.
+    fn put(root: HKEY, key: &str, name: &str, value: &str) {
+        let handle = open_key(root, key);
+        let w = |s: &str| -> Vec<u16> { s.encode_utf16().chain(Some(0)).collect() };
+        // SAFETY: NUL-terminated name and value; the size covers the value's bytes.
+        let written = unsafe {
+            RegSetKeyValueW(
+                handle,
+                std::ptr::null(),
+                w(name).as_ptr(),
+                REG_SZ,
+                w(value).as_ptr() as *const c_void,
+                ((value.len() + 1) * 2) as u32,
+            )
+        };
+        assert_eq!(written, 0, "write {key}\\{name}");
+    }
+
+    /// Legacy Mister Download Manager data exactly as the old installers left it.
+    fn seed_legacy(root: HKEY) {
+        put(root, legacy_mdm::KEY, legacy_mdm::INSTALL_LANGUAGE, "pt-br");
+        put(root, legacy_mdm::KEY, legacy_mdm::INSTALL_TORRENTS, "1");
+        put(
+            root,
+            legacy_mdm::CAPABILITIES,
+            "ApplicationName",
+            legacy_mdm::REGISTERED_AS,
+        );
+        put(
+            root,
+            legacy_mdm::CAPABILITIES,
+            "ApplicationDescription",
+            "Download manager",
+        );
+        put(
+            root,
+            &format!(r"{}\UrlAssociations", legacy_mdm::CAPABILITIES),
+            "magnet",
+            legacy_mdm::MAGNET_PROGID,
+        );
+        put(
+            root,
+            &format!(r"{}\FileAssociations", legacy_mdm::CAPABILITIES),
+            ".torrent",
+            legacy_mdm::TORRENT_PROGID,
+        );
+        put(
+            root,
+            &format!(r"Software\Classes\{}", legacy_mdm::TORRENT_PROGID),
+            "",
+            r#""C:\Program Files\Mister Download Manager\MisterDownloadManager.exe" "%1""#,
+        );
+        put(
+            root,
+            &format!(r"Software\Classes\{}", legacy_mdm::MAGNET_PROGID),
+            "URL Protocol",
+            "",
+        );
+        put(
+            root,
+            r"Software\RegisteredApplications",
+            legacy_mdm::REGISTERED_AS,
+            legacy_mdm::CAPABILITIES,
+        );
+        put(
+            root,
+            RUN_KEY,
+            legacy_mdm::RUN_NAME,
+            r#""C:\Program Files\Mister Download Manager\MisterDownloadManager.exe" /startup"#,
+        );
+    }
+
+    /// The migration in a scratch hive: everything legacy moves to Tufan's, the legacy data is
+    /// gone after it, and a second run does nothing (idempotent).
+    #[test]
+    #[ignore]
+    fn migrates_legacy_data_in_a_scratch_hive() {
+        let scratch_name = r"Software\TufanDownloadManagerTestLegacyMigration";
+        let scratch = open_key(HKEY_CURRENT_USER, scratch_name);
+        seed_legacy(scratch);
+        // SAFETY: `scratch` is open; from here HKEY_CURRENT_USER is the scratch key here.
+        let overridden = unsafe { RegOverridePredefKey(HKEY_CURRENT_USER, scratch) };
+        assert_eq!(overridden, 0, "not redirected");
+
+        let moved = migrate_legacy_mdm();
+        assert!(moved, "the first run moves something: {moved}");
+        // The Tufan side has what the legacy side had.
+        assert_eq!(reg_string(TDM_KEY, "InstallLanguage").as_deref(), Some("pt-br"));
+        assert_eq!(reg_string(TDM_KEY, "InstallTorrents").as_deref(), Some("1"));
+        let exe = std::env::current_exe().unwrap();
+        assert_eq!(
+            reg_string(RUN_KEY, &run_value().unwrap()).as_deref(),
+            Some(startup_command(&exe).as_str())
+        );
+        assert_eq!(reg_string(RUN_KEY, legacy_mdm::RUN_NAME), None);
+        assert!(reg_string(
+            &format!(r"Software\Classes\{TORRENT_PROGID}\shell\open\command"),
+            ""
+        )
+        .is_some());
+        assert_eq!(
+            reg_string(&format!(r"Software\Classes\{MAGNET_PROGID}"), "URL Protocol")
+                .as_deref(),
+            Some("")
+        );
+        assert!(reg_string(r"Software\RegisteredApplications", REGISTERED_NAME).is_some());
+        // The legacy side is gone.
+        assert_eq!(reg_string(legacy_mdm::KEY, "InstallLanguage"), None);
+        assert!(!reg_key_exists(legacy_mdm::KEY), "legacy key gone");
+        assert!(
+            !reg_key_exists(&format!(r"Software\Classes\{}", legacy_mdm::TORRENT_PROGID)),
+            "legacy torrent class gone"
+        );
+        assert!(
+            !reg_key_exists(&format!(r"Software\Classes\{}", legacy_mdm::MAGNET_PROGID)),
+            "legacy magnet class gone"
+        );
+        assert!(!reg_key_exists(legacy_mdm::CAPABILITIES), "legacy capabilities gone");
+        assert_eq!(
+            reg_string(r"Software\RegisteredApplications", legacy_mdm::REGISTERED_AS),
+            None
+        );
+        // A second run has nothing left to move, and does not undo what moved.
+        let again = migrate_legacy_mdm();
+        assert!(!again, "the second run moves nothing: {again}");
+        assert_eq!(reg_string(TDM_KEY, "InstallLanguage").as_deref(), Some("pt-br"));
+        assert_eq!(reg_string(TDM_KEY, "InstallTorrents").as_deref(), Some("1"));
+        // SAFETY: back to the real HKEY_CURRENT_USER, then the scratch key is removed.
+        unsafe {
+            RegOverridePredefKey(HKEY_CURRENT_USER, std::ptr::null_mut());
+            RegCloseKey(scratch);
+            let w: Vec<u16> = scratch_name.encode_utf16().chain(Some(0)).collect();
+            RegDeleteTreeW(HKEY_CURRENT_USER, w.as_ptr());
+            RegDeleteKeyW(HKEY_CURRENT_USER, w.as_ptr());
+        }
     }
 }
 
@@ -7885,7 +8329,7 @@ pub mod ole {
 /// with the process.
 pub fn mark_running() {
     use windows_sys::Win32::System::Threading::CreateMutexW;
-    let name: Vec<u16> = "MisterDownloadManager.Running\0".encode_utf16().collect();
+    let name: Vec<u16> = "TufanDownloadManager.Running\0".encode_utf16().collect();
     // SAFETY: NUL-terminated name; the handle is deliberately kept for the process's life.
     unsafe {
         CreateMutexW(std::ptr::null(), 0, name.as_ptr());

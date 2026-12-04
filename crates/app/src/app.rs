@@ -2176,6 +2176,13 @@ impl App {
         if settings.limiter_on_startup {
             settings.speed_limit_on = true;
         }
+        // Legacy Mister Download Manager data (the installer's settings, the startup entry, the
+        // torrent/magnet registrations) moves to Tufan once, before the installer-era values
+        // below are taken, so an upgraded install reads on this very start what its old installer
+        // wrote. Off-screen test copies and portable copies never touch the registry
+        // (migrate_legacy_mdm checks both and does nothing).
+        #[cfg(windows)]
+        crate::win32::migrate_legacy_mdm();
         // The language (D-019): the installer's wizard says which on its first start (it always
         // leaves the value; take it so an upgrade's can't override a later choice); a portable
         // copy writes nothing to the registry. With neither, the first start asks.
@@ -2193,6 +2200,7 @@ impl App {
             settings.language = (code != crate::i18n::system_code()).then_some(code);
             settings.language_asked = true;
         }
+
         crate::i18n::set_lang(settings.language.as_deref());
         crate::theme::language_fonts(ctx);
         crate::regional::set(&settings.regional);
