@@ -7,7 +7,7 @@ name: Website
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - "website/**"
       - "docs/**"

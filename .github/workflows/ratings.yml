@@ -5,7 +5,7 @@ name: Ratings service
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - "website/ratings/**"
       - ".github/workflows/ratings.yml"

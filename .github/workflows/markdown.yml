@@ -5,7 +5,7 @@ name: Website Markdown
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - "website/markdown/**"
       - "tools/website/pagemd.py"

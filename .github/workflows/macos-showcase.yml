@@ -1,10 +1,10 @@
-# MDM on macOS, run for real on GitHub's macOS runners: Apple Silicon (macos-latest) and Intel
+# Tufan on macOS, run for real on GitHub's macOS runners: Apple Silicon (macos-latest) and Intel
 # (macos-15-intel, the last Intel image GitHub offers). Nobody watches their screens and nothing
 # personal is on them. Three jobs (tools/lab/macos/):
 #
 # - app: builds the commit the run is on, then verify.sh (a
 #   download from the lab server to its end and its SHA-256, the automation API, `--cli get`, the
-#   main and progress windows' pictures, MDM's log, /exit timed) and showcase.sh (light and dark,
+#   main and progress windows' pictures, Tufan's log, /exit timed) and showcase.sh (light and dark,
 #   the style themes, Options, the menu bar item, a screen recording). Its artifact:
 #   macos-<arch>. What a pull request says as "Verified: macOS runner" (.claude/skills/verify).
 # - dmg: the latest release's .dmg for each processor (and, with `dmg_from_commit`, this commit's,
@@ -17,8 +17,8 @@
 #
 # A run builds only the commit it runs on: there is no input naming other code. A pull request is
 # checked by pushing its commit to a macos-showcase/pr-<n> branch (.claude/skills/verify), so its
-# code runs in that branch's own cache scope, which main never reads: it can't plant anything in
-# main's caches. Runs on main build main's own code. Caches are only read here (CI's), never saved.
+# code runs in that branch's own cache scope, which master never reads: it can't plant anything in
+# master's caches. Runs on master build master's own code. Caches are only read here (CI's), never saved.
 name: macOS showcase
 
 on:
@@ -70,7 +70,7 @@ jobs:
       - name: Toolchain
         run: rustup show active-toolchain || rustup toolchain install
 
-      # CI's own cache of this runner's build (ci.yml saves it on main), read only: these runs add
+      # CI's own cache of this runner's build (ci.yml saves it on master), read only: these runs add
       # none of their own to the repository's 10 GB.
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -84,17 +84,17 @@ jobs:
       - name: Build
         id: build
         run: |
-          cargo build -p mdm-app -p mdm-cli -p mdm-nmhost -p mdm-labserver
-          bash tools/lab/macos/bundle.sh target/debug "$RUNNER_TEMP/Mister Download Manager.app"
+          cargo build -p tufan-app -p tufan-cli -p tufan-nmhost -p tufan-labserver
+          bash tools/lab/macos/bundle.sh target/debug "$RUNNER_TEMP/Tufan Download Manager.app"
 
       - name: Verify (a download to its end, the API, the windows, /exit)
         if: inputs.jobs != 'showcase'
-        run: bash tools/lab/macos/verify.sh "$RUNNER_TEMP/Mister Download Manager.app" target/debug/labserver "$RUNNER_TEMP/out/verify"
+        run: bash tools/lab/macos/verify.sh "$RUNNER_TEMP/Tufan Download Manager.app" target/debug/labserver "$RUNNER_TEMP/out/verify"
 
       - name: Showcase (light and dark, themes, the menu bar item, a recording)
         if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.jobs != 'verify' }}
         timeout-minutes: 30
-        run: bash tools/lab/macos/showcase.sh "$RUNNER_TEMP/Mister Download Manager.app" target/debug/labserver "$RUNNER_TEMP/out/showcase"
+        run: bash tools/lab/macos/showcase.sh "$RUNNER_TEMP/Tufan Download Manager.app" target/debug/labserver "$RUNNER_TEMP/out/showcase"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -115,9 +115,9 @@ jobs:
         run: rustup show active-toolchain || rustup toolchain install
       - name: Apple Silicon and Intel .dmg
         env:
-          # Signed-in downloads of the build's helpers (fetch_release.py) on main only; elsewhere
+          # Signed-in downloads of the build's helpers (fetch_release.py) on master only; elsewhere
           # (a pull request's commit on a macos-showcase/ branch) anonymous: no token for its code.
-          GH_TOKEN: ${{ github.ref == 'refs/heads/main' && github.token || '' }}
+          GH_TOKEN: ${{ github.ref == 'refs/heads/master' && github.token || '' }}
         run: bash tools/installer/build-macos.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -141,7 +141,7 @@ jobs:
 
       # The release's .dmg (source: release), and in every case its symbols zip: the HTTPS
       # download's file, from github.com as a browser gets it (a redirect to GitHub's storage),
-      # checked against the copy gh brought. The built .dmg is checked by MDM's own engine, so
+      # checked against the copy gh brought. The built .dmg is checked by Tufan's own engine, so
       # the HTTPS file needn't come from the same build.
       - name: The release's files
         env:

@@ -33,8 +33,8 @@ if [ "${1:-}" != "--no-build" ]; then
   # The build machine's paths out of the programs (#25): panic locations and debug info say
   # "cargo/..." for cargo's folder and "mdm/..." for this checkout. Encoded flags (unit separators),
   # as those paths may hold spaces.
-  CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=cargo"$'\x1f'"--remap-path-prefix=$root=mdm" \
-    cargo build --release -p mdm-app -p mdm-nmhost -p mdm-cli -p mdm-mcp
+  CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=cargo"$'\x1f'"--remap-path-prefix=$root=tufan" \
+    cargo build --release -p tufan-app -p tufan-nmhost -p tufan-cli -p tufan-mcp
 fi
 pwsh -NoProfile -File "$root/tools/extension/pack.ps1"
 
@@ -62,7 +62,7 @@ glibc=$(for p in "${programs[@]}"; do objdump -T "$tree/usr/bin/$p"; done \
 [ -n "$glibc" ] || { echo "no glibc version found in the programs" >&2; exit 1; }
 echo "the programs need glibc $glibc or newer"
 cp -r "$root/target/extension/chromium" "$tree/usr/share/tufandownloadmanager/extension-chromium"
-cp "$root/target/extension/mdm-firefox.xpi" "$tree/usr/share/tufandownloadmanager/"
+cp "$root/target/extension/tufan-firefox.xpi" "$tree/usr/share/tufandownloadmanager/"
 cp "$root/LICENSE" "$root/ATTRIBUTION.md" "$tree/usr/share/doc/tufandownloadmanager/"
 python3 - "$root/art/Tufan Download Manager.png" \
   "$tree/usr/share/icons/hicolor/256x256/apps/tufandownloadmanager.png" <<'EOF'
@@ -91,7 +91,7 @@ plain="$stage/$name"
 mkdir -p "$plain"
 for p in "${programs[@]}"; do cp "$tree/usr/bin/$p" "$plain/"; done
 cp -r "$tree/usr/share/tufandownloadmanager/extension-chromium" "$plain/extension-chromium"
-cp "$tree/usr/share/tufandownloadmanager/mdm-firefox.xpi" "$plain/"
+cp "$tree/usr/share/tufandownloadmanager/tufan-firefox.xpi" "$plain/"
 cp "$root/LICENSE" "$root/ATTRIBUTION.md" "$plain/"
 tar -C "$stage" -czf "$dist/$name.tar.gz" "$name"
 
@@ -116,11 +116,11 @@ cat > "$deb/DEBIAN/control" <<EOF
 Package: tufandownloadmanager
 Version: $version
 Architecture: $deb_arch
-Maintainer: Tufan Download Manager <https://github.com/anefzaoui/tufandownloadmanager>
+Maintainer: Tufan Download Manager <https://github.com/sakimlabs/tufan-download-manager>
 Depends: libc6 (>= $glibc), libgtk-3-0, libgl1, libegl1, libxkbcommon0, libxkbcommon-x11-0, ca-certificates
 Section: net
 Priority: optional
-Homepage: https://github.com/anefzaoui/tufandownloadmanager
+Homepage: https://github.com/sakimlabs/tufan-download-manager
 Description: Download manager
  Speeds up downloads with several connections at once, resumes them, catches them from the
  browser, and downloads videos and torrents.
@@ -136,7 +136,7 @@ Version: $version
 Release: 1
 Summary: Download manager
 License: GPL-3.0-or-later
-URL: https://github.com/anefzaoui/tufandownloadmanager
+URL: https://github.com/sakimlabs/tufan-download-manager
 Requires: glibc >= $glibc, gtk3, mesa-libGL, mesa-libEGL, libxkbcommon, libxkbcommon-x11, ca-certificates
 AutoReqProv: no
 
@@ -152,7 +152,6 @@ cp -a "$system/." %{buildroot}/
 /usr/bin/tufandownloadmanager
 /usr/bin/tufandownloadmanager-nmhost
 /usr/bin/tufandownloadmanager-cli
-/usr/bin/tufandownloadmanager-mcp
 /usr/share/applications/tufandownloadmanager.desktop
 /usr/share/icons/hicolor/256x256/apps/tufandownloadmanager.png
 /usr/share/tufandownloadmanager
@@ -193,7 +192,7 @@ chmod +x "$tool"
 # Update information (#24): AppImageLauncher, Gear Lever and AppImageUpdate read it from the
 # AppImage, find the latest release's .zsync and download only the parts that changed. MDM's own
 # Update now doesn't need it. The pattern also matches the names up to 0.2.4, with "-experimental".
-update="gh-releases-zsync|anefzaoui|tufandownloadmanager|latest|TufanDownloadManager-*-linux-$arch*.AppImage.zsync"
+update="gh-releases-zsync|sakimlabs|tufan-download-manager|latest|TufanDownloadManager-*-linux-$arch*.AppImage.zsync"
 # No FUSE on CI runners: the tool runs from its own extracted copy.
 # zstd at its strongest level (#25; unpacking is as fast): the tool's 128K blocks stay, as 1M
 # blocks make the AppImage start slower (AppImage/appimagetool#64).

@@ -1,5 +1,5 @@
 # Fuzzing (ClusterFuzzLite, fuzz/), weekly: each target runs for 15 minutes with AddressSanitizer
-# on main, growing the corpus that the pull requests' runs start from (kept as an artifact), and
+# on master, growing the corpus that the pull requests' runs start from (kept as an artifact), and
 # the corpus is then pruned of the inputs that add no coverage. A crash fails the run, with the
 # input that caused it as an artifact.
 name: Fuzzing (weekly)

@@ -220,11 +220,11 @@ jobs:
           node tools/extension/check-pack.mjs
           $v = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
           New-Item -ItemType Directory -Force target/dist | Out-Null
-          Copy-Item target/extension/mdm-chromium.zip "target/dist/TufanDownloadManager-$v-extension-chromium.zip"
+          Copy-Item target/extension/tufan-chromium.zip "target/dist/TufanDownloadManager-$v-extension-chromium.zip"
           # For the Chrome Web Store (the next step, or its dashboard by hand): kept with the
           # build, not the release.
           New-Item -ItemType Directory -Force target/store | Out-Null
-          Copy-Item target/extension/mdm-chrome-store.zip "target/store/TufanDownloadManager-$v-chrome-web-store.zip"
+          Copy-Item target/extension/tufan-chrome-store.zip "target/store/TufanDownloadManager-$v-chrome-web-store.zip"
 
       # The stores' tools, at the exact versions and hashes of tools/release/package-lock.json.
       - name: Store tools
@@ -243,7 +243,7 @@ jobs:
         shell: pwsh
         run: |
           $log = & ./tools/release/node_modules/.bin/web-ext sign --source-dir target/extension/firefox --artifacts-dir target/signed `
-            --channel listed --approval-timeout 0 --api-key $env:AMO_JWT_ISSUER --api-secret $env:AMO_JWT_SECRET 2>&1
+            --channel unlisted --approval-timeout 0 --api-key $env:AMO_JWT_ISSUER --api-secret $env:AMO_JWT_SECRET 2>&1
           $log | Write-Output
           if ($LASTEXITCODE -ne 0) {
             # A re-run: Mozilla refuses a version it has already. Anything else fails here.
@@ -267,7 +267,7 @@ jobs:
           REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
           PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
           EXTENSION_ID: ejoleppdfgjdndddcjoehopknmlglojp
-        run: ./tools/release/node_modules/.bin/chrome-webstore-upload --source target/extension/mdm-chrome-store.zip
+        run: ./tools/release/node_modules/.bin/chrome-webstore-upload --source target/extension/tufan-chrome-store.zip
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -513,7 +513,7 @@ jobs:
           }
           # The website links to the latest published release: rebuild it now that the files are
           # there (a release made with this token starts no workflow by itself).
-          gh workflow run pages.yml --ref main
+          gh workflow run pages.yml --ref master
 
   docker:
     # A published Docker image for servers and NAS systems (docs/server.md, Dockerfile).

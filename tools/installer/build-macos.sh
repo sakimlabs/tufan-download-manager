@@ -25,8 +25,8 @@ if [ "${1:-}" != "--no-build" ]; then
     t="${pair%%:*}"
     rustup target add "$t"
     # The build machine's paths out of the programs (#25), as build-linux.sh does.
-    CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=cargo"$'\x1f'"--remap-path-prefix=$root=mdm" \
-      cargo build --release --target "$t" -p mdm-app -p mdm-nmhost -p mdm-cli -p mdm-mcp
+    CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=cargo"$'\x1f'"--remap-path-prefix=$root=tufan" \
+      cargo build --release --target "$t" -p tufan-app -p tufan-nmhost -p tufan-cli -p tufan-mcp
   done
 fi
 pwsh -NoProfile -File "$root/tools/extension/pack.ps1"
@@ -74,7 +74,7 @@ for pair in "${targets[@]}"; do
     strip -S -x "$app/Contents/MacOS/$p"
   done
   cp -r "$root/target/extension/chromium" "$app/Contents/Resources/extension-chromium"
-  cp "$root/target/extension/mdm-firefox.xpi" "$root/LICENSE" "$root/ATTRIBUTION.md" "$app/Contents/Resources/"
+  cp "$root/target/extension/tufan-firefox.xpi" "$root/LICENSE" "$root/ATTRIBUTION.md" "$app/Contents/Resources/"
   cp "$stage/AppIcon.icns" "$app/Contents/Resources/AppIcon.icns"
 
   cat > "$app/Contents/Info.plist" <<EOF
@@ -84,7 +84,7 @@ for pair in "${targets[@]}"; do
 <dict>
   <key>CFBundleName</key><string>Tufan Download Manager</string>
     <key>CFBundleDisplayName</key><string>Tufan Download Manager</string>
-  <key>CFBundleIdentifier</key><string>io.github.anefzaoui.tufandownloadmanager</string>
+  <key>CFBundleIdentifier</key><string>io.github.sakimlabs.tufan-download-manager</string>
   <key>CFBundleVersion</key><string>$version</string>
   <key>CFBundleShortVersionString</key><string>$version</string>
   <key>CFBundlePackageType</key><string>APPL</string>

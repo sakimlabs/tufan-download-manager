@@ -61,9 +61,13 @@ def main():
         for key, m in english.items():
             # The catalogs write Chrome's $name$ placeholders as {name}.
             source = re.sub(r"\$(\w+)\$", r"{\1}", m["message"])
-            if source not in have:
-                continue
-            entry = {"message": re.sub(r"\{(\w+)\}", r"$\1$", have[source])}
+            if source in have:
+                entry = {"message": re.sub(r"\{(\w+)\}", r"$\1$", have[source])}
+            else:
+                # Not translated yet: show English (the browser does this for a key a
+                # locale folder lacks, and every locale must carry every key, which the
+                # tests check).
+                entry = {"message": m["message"]}
             if "placeholders" in m:
                 entry["placeholders"] = m["placeholders"]
             messages[key] = entry
