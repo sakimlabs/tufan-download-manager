@@ -324,7 +324,7 @@
 #. message or event log entry in the main window
 #. event log, at start: MDM was closed while this download was being moved to another folder; {folder} is where its file is now
 #, machine
-	A move was cut short when Tufan Download Manager closed: the download is in {folder}	Przenoszenie przerwano po zamknięciu programu MDM: pobieranie znajduje się w folderze {folder}
+	A move was cut short when Tufan Download Manager closed: the download is in {folder}	Przenoszenie przerwano po zamknięciu programu TDM: pobieranie znajduje się w folderze {folder}
 #. text in the settings
 #. Options → DNS: the NextDNS configuration ID typed isn't one
 #, machine
@@ -611,7 +611,7 @@
 	All the uploader's	Wszystkie od przesyłającego
 #. text in helpers.rs
 #, machine
-	All three are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.	Wszystkie trzy są open source. Tufan Download Manager pobiera je z ich oficjalnych wydań za pomocą własnego menedżera pobierania i sprawdza podpis każdego pliku przed jego uruchomieniem. Około 140 MB, jednorazowo.
+	All three are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 140 MB, once.	Wszystkie trzy są open source. Tufan Download Manager pobiera je z ich oficjalnych wydań za pomocą własnego menedżera pobierania i sprawdza podpis każdego pliku przed jego uruchomieniem. Około 140 MB, jednorazowo.
 #. text in cnl.rs
 #. button in the Click'n'Load window: let this site send links (remembered)
 #, machine
@@ -931,7 +931,7 @@
 	Bosnia and Herzegovina	Bośnia i Hercegowina
 #. text in helpers.rs
 #, machine
-	Both are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	Oba są oprogramowaniem open source. Tufan Download Manager pobiera je z ich oficjalnych wydań za pomocą własnego menedżera pobierania i sprawdza podpis każdego pliku przed uruchomieniem. Około 100 MB, jednorazowo.
+	Both are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 100 MB, once.	Oba są oprogramowaniem open source. Tufan Download Manager pobiera je z ich oficjalnych wydań za pomocą własnego menedżera pobierania i sprawdza podpis każdego pliku przed uruchomieniem. Około 100 MB, jednorazowo.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1134,15 +1134,15 @@
 #. text in the Options window
 #. tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
 #, machine
-	Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Po zaznaczeniu tej opcji kliknięcie ikony Tufan Download Manager wyświetla listę pobieranych plików z opcjami Wstrzymaj i Anuluj, a dwukrotne kliknięcie otwiera okno. Po odznaczeniu tej opcji kliknięcie wyświetla lub ukrywa okno.
+	Checked, a click on TDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Po zaznaczeniu tej opcji kliknięcie ikony Tufan Download Manager wyświetla listę pobieranych plików z opcjami Wstrzymaj i Anuluj, a dwukrotne kliknięcie otwiera okno. Po odznaczeniu tej opcji kliknięcie wyświetla lub ukrywa okno.
 #. text in the Options window
 #. tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
-	Checked, closing the window keeps Tufan Download Manager running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits Tufan Download Manager	Zaznaczenie tej opcji powoduje, że po zamknięciu okna program Tufan Download Manager nadal działa: ukrywa się w obszarze powiadomień (jeśli jest dostępny) lub minimalizuje do paska zadań, a pobieranie jest kontynuowane. Odznaczenie tej opcji powoduje zamknięcie programu MDM.
+	Checked, closing the window keeps Tufan Download Manager running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits Tufan Download Manager	Zaznaczenie tej opcji powoduje, że po zamknięciu okna program Tufan Download Manager nadal działa: ukrywa się w obszarze powiadomień (jeśli jest dostępny) lub minimalizuje do paska zadań, a pobieranie jest kontynuowane. Odznaczenie tej opcji powoduje zamknięcie programu TDM.
 #. text in the Options window
 #. tooltip of "Keep private-window downloads in the list": checked, downloads from a browser's private (incognito) window are saved in the list and survive MDM closing or restarting; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved.
 #, machine
-	Checked, downloads from a browser's private window are saved in the list and are still there when Tufan Download Manager restarts; unchecked, they are kept in memory only and are gone when Tufan Download Manager closes. Their cookies are never saved	Zaznaczenie tej opcji powoduje, że pobieranie z okna prywatnego przeglądarki jest zapisywane na liście i pozostaje dostępne po ponownym uruchomieniu MDM; odznaczenie powoduje, że pobieranie jest przechowywane tylko w pamięci i znika po zamknięciu MDM. Pliki cookie nigdy nie są zapisywane.
+	Checked, downloads from a browser's private window are saved in the list and are still there when Tufan Download Manager restarts; unchecked, they are kept in memory only and are gone when Tufan Download Manager closes. Their cookies are never saved	Zaznaczenie tej opcji powoduje, że pobieranie z okna prywatnego przeglądarki jest zapisywane na liście i pozostaje dostępne po ponownym uruchomieniu TDM; odznaczenie powoduje, że pobieranie jest przechowywane tylko w pamięci i znika po zamknięciu TDM. Pliki cookie nigdy nie są zapisywane.
 #. message or event log entry in the main window
 #. event log entry after Recheck: {have} and {total} are sizes ("1.2 GB of 4 GB there")
 #, machine
@@ -1479,13 +1479,13 @@
 	Customize "Download progress" dialog	Dostosuj okno dialogowe „Postęp pobierania”
 #. text in the Options window
 #, machine
-	Customize keys to prevent or force downloading with Tufan Download Manager	Dostosuj klawisze, aby zapobiec pobieraniu lub wymusić pobieranie za pomocą MDM
+	Customize keys to prevent or force downloading with TDM	Dostosuj klawisze, aby zapobiec pobieraniu lub wymusić pobieranie za pomocą TDM
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager Download panels in browsers	Dostosuj panele pobierania Tufan Download Manager w przeglądarkach
+	Customize TDM download panels in browsers	Dostosuj panele pobierania Tufan Download Manager w przeglądarkach
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager menu items in context menu of browsers	Dostosuj elementy menu Tufan Download Manager w menu kontekstowym przeglądarek
+	Customize TDM menu items in browser context menus	Dostosuj elementy menu Tufan Download Manager w menu kontekstowym przeglądarek
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1695,7 +1695,7 @@
 #. text in the Options window
 #. Options, Downloads, under "Show download complete dialog": snoozed with "Until MDM restarts"
 #, machine
-	Download complete is snoozed until Tufan Download Manager restarts	Okno „Pobieranie ukończone” nie będzie wyświetlane do ponownego uruchomienia MDM
+	Download complete is snoozed until Tufan Download Manager restarts	Okno „Pobieranie ukończone” nie będzie wyświetlane do ponownego uruchomienia TDM
 #. text in the Options window
 #. Options, Downloads, under "Show download complete dialog": {time} when the snooze ends, like "14:30"
 #. {time} = a time of day (keep the braces as they are)
@@ -1820,11 +1820,11 @@
 #. Video helpers: MDM's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading MDM's own copy...	Pobieranie własnej kopii MDM...
+	Downloading TDM's own copy...	Pobieranie własnej kopii TDM...
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
 #, machine
-	Downloading MDM's own copy... {percent}%	Pobieranie własnej kopii MDM... {percent}%
+	Downloading TDM's own copy... {percent}%	Pobieranie własnej kopii TDM... {percent}%
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1862,7 +1862,7 @@
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after Tufan Download Manager restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Pobrania z prywatnego okna przeglądarki pozostają na liście Tufan Download Manager jak pozostałe, również po ponownym uruchomieniu MDM; ich pliki cookie nigdy nie są zapisywane. Aby przechowywać je tylko w pamięci, odznacz {options} → {general} → {checkbox}.
+	Downloads from a browser's private window stay in TDM's list like any other, also after TDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Pobrania z prywatnego okna przeglądarki pozostają na liście Tufan Download Manager jak pozostałe, również po ponownym uruchomieniu TDM; ich pliki cookie nigdy nie są zapisywane. Aby przechowywać je tylko w pamięci, odznacz {options} → {general} → {checkbox}.
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -1974,7 +1974,7 @@
 #. text in crashui.rs
 #. crash report window button: end the frozen MDM and start it again
 #, machine
-	End and restart Tufan Download Manager	Zakończ i uruchom ponownie MDM
+	End and restart Tufan Download Manager	Zakończ i uruchom ponownie TDM
 #. text in the Add torrent window
 #, machine
 	Enter a magnet link or choose a .torrent file	Wprowadź łącze magnet lub wybierz plik .torrent
@@ -2401,7 +2401,7 @@
 #. text in the download list (sizes, speeds, status)
 #. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and it is in memory only, gone from the list when MDM closes
 #, machine
-	From a private window: in memory only, gone from the list when Tufan Download Manager closes	Z okna prywatnego: tylko w pamięci, zniknie z listy po zamknięciu MDM
+	From a private window: in memory only, gone from the list when Tufan Download Manager closes	Z okna prywatnego: tylko w pamięci, zniknie z listy po zamknięciu TDM
 #. text in the download list (sizes, speeds, status)
 #. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and MDM's list keeps it after a restart (Options → General → Keep private-window downloads in the list)
 #, machine
@@ -2929,7 +2929,7 @@
 #. text in helpers.rs
 #. Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 #, machine
-	Keep MDM's helpers up to date automatically	Automatycznie aktualizuj programy pomocnicze MDM
+	Keep TDM's helpers up to date automatically	Automatycznie aktualizuj programy pomocnicze TDM
 #. message or event log entry in the main window; text in the Options window
 #. checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
 #, machine
@@ -3026,7 +3026,7 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control Tufan Download Manager	Zezwalaj telefonom i komputerom w sieci lokalnej na sterowanie MDM
+	Let phones and computers on the local network control Tufan Download Manager	Zezwalaj telefonom i komputerom w sieci lokalnej na sterowanie TDM
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -3364,45 +3364,45 @@
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked ffmpeg builds can't be read ({detail})	Nie można odczytać listy sprawdzonych kompilacji ffmpeg przez Tufan Download Manager ({detail})
+	TDM's list of checked ffmpeg builds can't be read ({detail})	Nie można odczytać listy sprawdzonych kompilacji ffmpeg przez Tufan Download Manager ({detail})
 #. text in errors.rs
 #. error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked ffmpeg builds could not be downloaded: {error}	Nie można pobrać listy sprawdzonych kompilacji ffmpeg przez MDM: {error}
+	TDM's list of checked ffmpeg builds could not be downloaded: {error}	Nie można pobrać listy sprawdzonych kompilacji ffmpeg przez TDM: {error}
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked ffmpeg builds has none for this computer	Lista sprawdzonych kompilacji ffmpeg przez Tufan Download Manager nie zawiera żadnej dla tego komputera
+	TDM's list of checked ffmpeg builds has none for this computer	Lista sprawdzonych kompilacji ffmpeg przez Tufan Download Manager nie zawiera żadnej dla tego komputera
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Lista sprawdzonych kompilacji ffmpeg przez Tufan Download Manager jest starsza niż już używana, więc ffmpeg nie został zainstalowany
+	TDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Lista sprawdzonych kompilacji ffmpeg przez Tufan Download Manager jest starsza niż już używana, więc ffmpeg nie został zainstalowany
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed	Lista sprawdzonych kompilacji ffmpeg przez Tufan Download Manager nie jest podpisana kluczem MDM, więc ffmpeg nie został zainstalowany
+	TDM's list of checked ffmpeg builds isn't signed by TDM's key, so ffmpeg wasn't installed	Lista sprawdzonych kompilacji ffmpeg przez Tufan Download Manager nie jest podpisana kluczem TDM, więc ffmpeg nie został zainstalowany
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked software renderers can't be read ({detail})	Nie można odczytać listy sprawdzonych rendererów programowych Tufan Download Manager ({detail})
+	TDM's list of checked software renderers can't be read ({detail})	Nie można odczytać listy sprawdzonych rendererów programowych Tufan Download Manager ({detail})
 #. text in errors.rs
 #. error installing Mesa's software renderer (it draws MDM's windows where there is no graphics card): MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked software renderers could not be downloaded: {error}	Nie można pobrać listy sprawdzonych rendererów programowych MDM: {error}
+	TDM's list of checked software renderers could not be downloaded: {error}	Nie można pobrać listy sprawdzonych rendererów programowych TDM: {error}
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked software renderers has none for this computer	Lista sprawdzonych rendererów programowych Tufan Download Manager nie zawiera kompilacji przeznaczonej dla tego komputera
+	TDM's list of checked software renderers has none for this computer	Lista sprawdzonych rendererów programowych Tufan Download Manager nie zawiera kompilacji przeznaczonej dla tego komputera
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked software renderers is older than one already used, so nothing was installed	Lista sprawdzonych rendererów programowych Tufan Download Manager jest starsza niż już używana, więc nic nie zainstalowano
+	TDM's list of checked software renderers is older than one already used, so nothing was installed	Lista sprawdzonych rendererów programowych Tufan Download Manager jest starsza niż już używana, więc nic nie zainstalowano
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed	Lista sprawdzonych rendererów programowych Tufan Download Manager nie jest podpisana kluczem MDM, więc nic nie zainstalowano
+	TDM's list of checked software renderers isn't signed by TDM's key, so nothing was installed	Lista sprawdzonych rendererów programowych Tufan Download Manager nie jest podpisana kluczem TDM, więc nic nie zainstalowano
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 #, machine
@@ -3900,7 +3900,7 @@
 #. text in the Options window
 #. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Systemowy pęk kluczy nie odpowiedział, więc dane logowania i hasła są przechowywane w ustawieniach MDM, które tylko Ty możesz odczytać.
+	No system keyring answered, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Systemowy pęk kluczy nie odpowiedział, więc dane logowania i hasła są przechowywane w ustawieniach TDM, które tylko Ty możesz odczytać.
 #. text in the Add torrent window
 #. Add torrent: the title in the empty list of files, before a torrent is read
 #, machine
@@ -4076,7 +4076,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach MDM.	Wyłączone: nic w sieci nie może dotrzeć do MDM.
+	Off: nothing on the network can reach TDM.	Wyłączone: nic w sieci nie może dotrzeć do TDM.
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
 #, machine
@@ -4161,7 +4161,7 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.	Tylko sparowane urządzenia widzą lub zmieniają cokolwiek. Za pierwszym razem przeglądarka telefonu ostrzega o certyfikacie MDM: jego odcisk palca jest tym powyżej.
+	Only paired devices see or change anything. The first time, the phone's browser warns about TDM's own certificate: its fingerprint is the one above.	Tylko sparowane urządzenia widzą lub zmieniają cokolwiek. Za pierwszym razem przeglądarka telefonu ostrzega o certyfikacie TDM: jego odcisk palca jest tym powyżej.
 #. text in playlistdlg.rs
 #. in Download video, a list longer than MDM lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
@@ -4683,7 +4683,7 @@
 #. text in crashui.rs
 #. crash report window button: start MDM again
 #, machine
-	Restart Tufan Download Manager	Uruchom ponownie MDM
+	Restart Tufan Download Manager	Uruchom ponownie TDM
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	Przywróć wbudowane kategorie
@@ -5770,7 +5770,7 @@
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	The download list could not be saved: {error}. Changes are kept while Tufan Download Manager runs.	Nie można zapisać listy pobierania: {error}. Zmiany są zachowywane podczas działania MDM.
+	The download list could not be saved: {error}. Changes are kept while Tufan Download Manager runs.	Nie można zapisać listy pobierania: {error}. Zmiany są zachowywane podczas działania TDM.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Tufan Download Manager is a modern, powerful, and easy-to-use download manager designed to organize and accelerate your downloads. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.	Menedżer pobierania, którego już znasz, przebudowany, aby był szybszy. Bezpłatny i open source na licencji GNU GPL, wersja 3 lub nowsza. Filmy są znajdowane przez yt-dlp; torrenty działają na librqbit.
@@ -5780,14 +5780,14 @@
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed	Pobrany ffmpeg nie jest kompilacją wymienioną na liście sprawdzonych kompilacji MDM, więc nie został zainstalowany
+	the downloaded ffmpeg isn't the build TDM's list of checked builds names, so it wasn't installed	Pobrany ffmpeg nie jest kompilacją wymienioną na liście sprawdzonych kompilacji TDM, więc nie został zainstalowany
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	pobrany program nie pasuje do jego podpisanego pliku sumy kontrolnej
 #. text in errors.rs
 #. error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed	Pobrany renderer programowy nie jest kompilacją wymienioną na liście sprawdzonych kompilacji MDM, więc nie został zainstalowany
+	the downloaded software renderer isn't the build TDM's list of checked builds names, so it wasn't installed	Pobrany renderer programowy nie jest kompilacją wymienioną na liście sprawdzonych kompilacji TDM, więc nie został zainstalowany
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5993,7 +5993,7 @@
 #. text in errors.rs
 #. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
 #, machine
-	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	witryna wysłała stronę internetową zamiast pliku (stronę oczekiwania, CAPTCHA lub stronę logowania): otwórz link w przeglądarce, dokończ tam, a pobieranie wróci do MDM
+	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	witryna wysłała stronę internetową zamiast pliku (stronę oczekiwania, CAPTCHA lub stronę logowania): otwórz link w przeglądarce, dokończ tam, a pobieranie wróci do TDM
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
@@ -6060,7 +6060,7 @@
 #. text in the Options window
 #. Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and Tufan Download Manager doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Systemowy pęk kluczy jest zablokowany, a Tufan Download Manager go nie odblokowuje, więc dane logowania i hasła są przechowywane w ustawieniach MDM, które tylko Ty możesz odczytać.
+	The system keyring is locked and TDM doesn't unlock it, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Systemowy pęk kluczy jest zablokowany, a Tufan Download Manager go nie odblokowuje, więc dane logowania i hasła są przechowywane w ustawieniach TDM, które tylko Ty możesz odczytać.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -6629,7 +6629,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).	Wpisz ten kod na stronie {page} i zezwól MDM; czekam na Ciebie (kod wygasa za {time}).
+	Type this code at {page} and allow TDM; waiting for you (the code expires in {time}).	Wpisz ten kod na stronie {page} i zezwól TDM; czekam na Ciebie (kod wygasa za {time}).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -6687,7 +6687,7 @@
 #. text in finish.rs
 #. Snooze menu of the Download complete window: show no Download complete window until MDM is started again
 #, machine
-	Until Tufan Download Manager restarts	Do ponownego uruchomienia MDM
+	Until Tufan Download Manager restarts	Do ponownego uruchomienia TDM
 #. button in the Options window
 #. button (short): move the account up the list (accounts are asked in the list's order)
 #, machine
@@ -6768,13 +6768,13 @@
 #. text in helpers.rs
 #. Video helpers: button: go back to the copy MDM downloads and checks itself
 #, machine
-	Use MDM's own copy	Użyj własnej kopii MDM
+	Use TDM's own copy	Użyj własnej kopii TDM
 #. text in helpers.rs
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Use MDM's own copy of {name}	Użyj kopii programu {name} należącej do MDM
+	Use TDM's own copy of {name}	Użyj kopii programu {name} należącej do TDM
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 #, machine
@@ -7034,7 +7034,7 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.	Menedżer poświadczeń systemu Windows nie odpowiedział, więc dane logowania i hasła są przechowywane w ustawieniach MDM, zaszyfrowanych dla Twojego konta Windows.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in TDM's settings, encrypted for your Windows account.	Menedżer poświadczeń systemu Windows nie odpowiedział, więc dane logowania i hasła są przechowywane w ustawieniach TDM, zaszyfrowanych dla Twojego konta Windows.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -7122,7 +7122,7 @@
 	Your browser	Twoja przeglądarka
 #. text in the Options window
 #, machine
-	Your default browser isn't one Tufan Download Manager knows: a current Chrome's User-Agent	Twoja domyślna przeglądarka nie jest znana MDM: User-Agent bieżącej wersji Chrome
+	Your default browser isn't one Tufan Download Manager knows: a current Chrome's User-Agent	Twoja domyślna przeglądarka nie jest znana TDM: User-Agent bieżącej wersji Chrome
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
@@ -7269,7 +7269,7 @@
 #. text in the Options window
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
-	{device} is paired. It can control Tufan Download Manager now.	{device} jest sparowane. Może teraz sterować MDM.
+	{device} is paired. It can control Tufan Download Manager now.	{device} jest sparowane. Może teraz sterować TDM.
 #. text in remote.rs; text in traypanel.rs
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -7319,7 +7319,7 @@
 	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	Plik {file} jest zbyt duży, aby mógł być listą adresów ({size}). Import odczytuje pliki tekstowe, strony internetowe i eksporty .ef2 o rozmiarze do {limit}.
 #. text in a dialog box
 #, machine
-	{file} was moved elsewhere by dragging it out of MDM, and Tufan Download Manager couldn't learn where. Look for it where you dropped it.	Plik {file} został przeniesiony w inne miejsce przez przeciągnięcie go poza MDM, a Tufan Download Manager nie mógł się dowiedzieć, gdzie. Poszukaj go tam, gdzie go upuściłeś.
+	{file} was moved elsewhere by dragging it out of TDM, and TDM couldn't learn where. Look for it where you dropped it.	Plik {file} został przeniesiony w inne miejsce przez przeciągnięcie go poza TDM, a Tufan Download Manager nie mógł się dowiedzieć, gdzie. Poszukaj go tam, gdzie go upuściłeś.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -7502,7 +7502,7 @@
 #. text in helpers.rs
 #. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
 #, machine
-	{runtime}, MDM's earlier copy: Node.js takes its place at the next update	{runtime}, wcześniejsza kopia MDM: Node.js zastąpi ją przy następnej aktualizacji
+	{runtime}, TDM's earlier copy: Node.js takes its place at the next update	{runtime}, wcześniejsza kopia TDM: Node.js zastąpi ją przy następnej aktualizacji
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
@@ -7730,7 +7730,7 @@ extension	Add it from the Chrome Web Store	Dodaj ją ze sklepu Chrome Web Store
 #. text in the browser extension
 #. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; MDM is the app's short name, keep it; short
 #, machine
-extension	Added to Tufan Download Manager	Dodano do MDM
+extension	Added to Tufan	Dodano do TDM
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 #, machine
@@ -7977,7 +7977,7 @@ extension	Forget	Zapomnij
 #. text in the browser extension
 #. button on the download button over a video when the app didn't answer: opens the app's download page; MDM is the app's short name, keep it; very short
 #, machine
-extension	Get Tufan Download Manager	Pobierz MDM
+extension	Get Tufan	Pobierz TDM
 #. text in the browser extension
 #. the extension's description in the browser's list of extensions; keep the name Tufan Download Manager as it is
 #, machine
@@ -8101,7 +8101,7 @@ extension	Looking up took too long	Wyszukiwanie trwało zbyt długo
 #. text in the browser extension
 #. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
 #, machine
-extension	Tufan Download Manager didn't answer	Tufan Download Managernie odpowiada
+extension	Tufan didn't answer	Tufan Download Managernie odpowiada
 #. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 #, machine
@@ -8367,7 +8367,7 @@ extension	Send to Link grabber	Wyślij do narzędzia do pobierania linków
 #. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Tufan Download Manager's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Sending to MDM...	Wysyłanie do MDM...
+extension	Sending to Tufan...	Wysyłanie do TDM...
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: downloads go to another Tufan Download Manager, a server, at this address; short
 #, machine
@@ -8444,7 +8444,7 @@ extension	Starting...	Uruchamianie...
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
-extension	Support Tufan Download Manager	Wesprzyj MDM
+extension	Support Tufan	Wesprzyj TDM
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
 #, machine
@@ -8934,7 +8934,7 @@ menu	Aero	Aero
 #. menu command in the main window
 #. View → Draw with: a greyed note under the choices; the choice takes effect when MDM is started again
 #, machine
-menu	Applies the next time Tufan Download Manager starts	Zostanie zastosowane przy następnym uruchomieniu programu MDM
+menu	Applies the next time Tufan Download Manager starts	Zostanie zastosowane przy następnym uruchomieniu programu TDM
 #. menu command in the main window
 #. View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
 #, machine
@@ -9227,7 +9227,7 @@ menu	OpenGL froze inside the graphics driver here	OpenGL zawiesił się w sterow
 #. menu command in the main window
 #. View → Draw with: a greyed note; this computer's OpenGL (its graphics driver) is too old, so MDM doesn't draw with it
 #, machine
-menu	OpenGL here is too old to draw Tufan Download Manager	Sterownik OpenGL jest zbyt stary, aby rysować MDM
+menu	OpenGL here is too old to draw Tufan Download Manager	Sterownik OpenGL jest zbyt stary, aby rysować TDM
 #. menu command in the main window
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window stayed empty for 10 seconds, so MDM started again another way
 #, machine
@@ -9321,7 +9321,7 @@ menu	Software (llvmpipe) draws from the next start	Renderer programowy (llvmpipe
 #. menu command in the main window
 #. View → Draw with: a greyed note; what draws the windows: Mesa's software renderer, llvmpipe (keep the name), because no graphics card here has a driver MDM can draw with
 #, machine
-menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	Renderer programowy (llvmpipe): żadna karta graficzna nie ma sterownika dla MDM
+menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	Renderer programowy (llvmpipe): żadna karta graficzna nie ma sterownika dla TDM
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9343,7 +9343,7 @@ menu	Stop Download	Zatrzymaj pobieranie
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &MDM	Wesprzyj &MDM
+menu	Support Tufan Download Manager	Wesprzyj &TDM
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

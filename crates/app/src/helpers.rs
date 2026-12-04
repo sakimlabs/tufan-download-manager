@@ -557,7 +557,7 @@ fn row_text(t: Tool, dir: Option<&std::path::Path>) -> (Icon, &'static str, Stri
                     .to_owned()
                 } else {
                     crate::i18n::t(
-                        "Sites send their best quality as separate video and audio, and ffmpeg joins them. On this system MDM uses yours: install ffmpeg with your package manager.",
+                        "Sites send their best quality as separate video and audio, and ffmpeg joins them. On this system Tufan Download Manager uses yours: install ffmpeg with your package manager.",
                     )
                     .to_owned()
                 },
@@ -583,11 +583,11 @@ fn promise(node: bool) -> (Icon, &'static str, &'static str) {
         "Free, official and checked",
         if node {
             crate::i18n::t(
-                "All three are open source. MDM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.",
+                "All three are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 140 MB, once.",
             )
         } else {
             crate::i18n::t(
-                "Both are open source. MDM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.",
+                "Both are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 100 MB, once.",
             )
         },
     )
@@ -707,11 +707,11 @@ impl OwnButton {
     }
 
     /// Its label (translated by the button): "Install yt-dlp" (or its tool's) where there is
-    /// nothing yet, else "Use MDM's own copy".
+    /// nothing yet, else "Use TDM's own copy".
     fn label(self, t: Tool) -> &'static str {
         if self != (OwnButton::Install { first: true }) {
             // i18n: Video helpers: button: go back to the copy MDM downloads and checks itself
-            return crate::i18n::mark("Use MDM's own copy");
+            return crate::i18n::mark("Use TDM's own copy");
         }
         match t {
             // i18n: button: download and install the yt-dlp program
@@ -736,11 +736,11 @@ fn downloading_own(dir: Option<&std::path::Path>, tool: Tool) -> String {
     {
         Some(f) => fmt(
             // i18n: Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
-            t("Downloading MDM's own copy... {percent}%"),
+            t("Downloading TDM's own copy... {percent}%"),
             &[("percent", &format!("{:.0}", f * 100.0))],
         ),
         // i18n: Video helpers: MDM's own yt-dlp is being downloaded
-        None => t("Downloading MDM's own copy...").to_owned(),
+        None => t("Downloading TDM's own copy...").to_owned(),
     }
 }
 
@@ -1075,7 +1075,7 @@ impl Programs {
         }
         if state.failed.is_some() {
             // i18n: Helpers: the last update check failed (no network...); MDM checks again later by itself
-            return Some(t("Couldn't check for updates: MDM tries again later").to_owned());
+            return Some(t("Couldn't check for updates: Tufan Download Manager tries again later").to_owned());
         }
         match &state.latest {
             Some(latest) if tufan_tools::autoupdate::is_newer(latest, &current.version) => {
@@ -1140,7 +1140,7 @@ impl Programs {
                 (Some(old), _) => crate::i18n::fmt(
                     // i18n: Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest MDM can use
                     crate::i18n::t(
-                        "Your own program ({version}) is too old: MDM needs {oldest} or newer",
+                        "Your own program ({version}) is too old: Tufan Download Manager needs {oldest} or newer",
                     ),
                     &[
                         ("version", &old.version),
@@ -1173,7 +1173,7 @@ impl Programs {
                 }
                 // i18n: Video helpers: MDM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
                 (None, None) => crate::i18n::t(
-                    "MDM has no copy for this system: install it, or use another program",
+                    "Tufan Download Manager has no copy for this system: install it, or use another program",
                 )
                 .to_owned(),
             };
@@ -1255,14 +1255,14 @@ impl Programs {
                 false,
                 None,
             );
-            // "Use MDM's own copy" on every row: said with its helper's name (#1407); the
+            // "Use TDM's own copy" on every row: said with its helper's name (#1407); the
             // Install labels already carry it.
-            if own_label == "Use MDM's own copy" {
+            if own_label == "Use TDM's own copy" {
                 winui::name(
                     &own_b,
                     &crate::i18n::fmt(
-                        // i18n: Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
-                        crate::i18n::t("Use MDM's own copy of {name}"),
+                        // i18n: Helpers: the "Use TDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
+                        crate::i18n::t("Use TDM's own copy of {name}"),
                         &[("name", h.name())],
                     ),
                 );
@@ -1299,7 +1299,7 @@ impl Programs {
             o + egui::vec2(14.0, 332.0),
             &mut auto,
             // i18n: Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
-            "Keep MDM's helpers up to date automatically",
+            "Keep TDM's helpers up to date automatically",
             enabled,
         );
         if auto != self.updates.auto
@@ -1517,7 +1517,7 @@ impl Programs {
     /// JavaScript challenge, and without a runtime its look-ups are slow, list few qualities or
     /// fail. It says which runtime yt-dlp uses and where it comes from: one the person chose
     /// (**Use another program...**, any runtime yt-dlp supports: YairDies' idea, #1541), the
-    /// computer's own, or MDM's own Node.js, which **Use MDM's own copy** downloads where the
+    /// computer's own, or MDM's own Node.js, which **Use TDM's own copy** downloads where the
     /// computer has none (and which replaces the Deno earlier versions of MDM installed).
     fn runtime_row(
         &mut self,
@@ -1608,9 +1608,9 @@ impl Programs {
                     }
                 }
                 (Origin::Own, _) => crate::i18n::fmt(
-                    // i18n: Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
+                    // i18n: Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use TDM's own copy); {runtime} = "Deno" and its version
                     crate::i18n::t(
-                        "{runtime}, MDM's earlier copy: Node.js takes its place at the next update",
+                        "{runtime}, TDM's earlier copy: Node.js takes its place at the next update",
                     ),
                     &[("runtime", &named(r))],
                 ),
@@ -1620,7 +1620,7 @@ impl Programs {
         } else {
             // i18n: Video helpers: MDM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
             crate::i18n::t(
-                "MDM has no copy for this system: install Node.js or Deno, or use another program",
+                "Tufan Download Manager has no copy for this system: install Node.js or Deno, or use another program",
             )
             .to_owned()
         };
@@ -1702,14 +1702,14 @@ impl Programs {
             false,
             None,
         );
-        // "Use MDM's own copy" on every row: said with its helper's name (#1407); the
+        // "Use TDM's own copy" on every row: said with its helper's name (#1407); the
         // Install labels already carry it.
-        if own_label == "Use MDM's own copy" {
+        if own_label == "Use TDM's own copy" {
             winui::name(
                 &own_b,
                 &crate::i18n::fmt(
-                    // i18n: Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
-                    crate::i18n::t("Use MDM's own copy of {name}"),
+                    // i18n: Helpers: the "Use TDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
+                    crate::i18n::t("Use TDM's own copy of {name}"),
                     &[("name", Kind::Node.label())],
                 ),
             );
@@ -1723,7 +1723,7 @@ impl Programs {
                     .map(|e| crate::errors::tools(&e));
                 self.look();
                 // Nothing found once the choice is gone: MDM's own is downloaded (once the
-                // computer's runtimes, if they must be asked, have answered: Use MDM's own copy
+                // computer's runtimes, if they must be asked, have answered: Use TDM's own copy
                 // again then).
                 if self.runtime.is_none() && !self.probe.wanted && available {
                     self.install_runtime(dir, rt, ui.ctx());
@@ -1840,14 +1840,14 @@ mod tests {
             assert_eq!(OwnButton::of(true, found, false), Forget);
         }
         // Labels: each tool's own Install, already in the catalogs (gallery-dl's window, Download
-        // video), else Use MDM's own copy.
+        // video), else Use TDM's own copy.
         let install = Install { first: true };
         assert_eq!(install.label(Tool::GalleryDl), "Install gallery-dl");
         assert_eq!(install.label(Tool::YtDlp), "Install yt-dlp");
         assert_eq!(install.label(Tool::Ffmpeg), "Install ffmpeg");
         assert_eq!(install.label(Tool::Node), "Install Node.js");
         for b in [Install { first: false }, Forget, Off] {
-            assert_eq!(b.label(Tool::GalleryDl), "Use MDM's own copy");
+            assert_eq!(b.label(Tool::GalleryDl), "Use TDM's own copy");
         }
     }
 
@@ -1898,11 +1898,11 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         assert_eq!(
             downloading_own(Some(dir.path()), Tool::GalleryDl),
-            "Downloading MDM's own copy..."
+            "Downloading TDM's own copy..."
         );
         assert_eq!(
             downloading_own(None, Tool::Node),
-            "Downloading MDM's own copy..."
+            "Downloading TDM's own copy..."
         );
     }
 }

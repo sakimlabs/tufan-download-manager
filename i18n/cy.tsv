@@ -302,7 +302,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Mae gwasanaeth dadfridio yn lawrlwytho dolen gwesteiwr ffeil gyda'ch cyfrif taledig eich hun ac yn rhoi dolen uniongyrchol i MDM. Defnyddiwch eich cyfrif eich hun yn unig: mae rhannu cyfrif neu ei ddolenni yn torri telerau'r gwasanaethau a gall arwain at ei atal. Mae lawrlwythiadau y mae'r porwr eisoes wedi'u cychwyn yn aros fel y maent.
+	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Mae gwasanaeth dadfridio yn lawrlwytho dolen gwesteiwr ffeil gyda'ch cyfrif taledig eich hun ac yn rhoi dolen uniongyrchol i TDM. Defnyddiwch eich cyfrif eich hun yn unig: mae rhannu cyfrif neu ei ddolenni yn torri telerau'r gwasanaethau a gall arwain at ei atal. Mae lawrlwythiadau y mae'r porwr eisoes wedi'u cychwyn yn aros fel y maent.
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -324,7 +324,7 @@
 #. message or event log entry in the main window
 #. event log, at start: MDM was closed while this download was being moved to another folder; {folder} is where its file is now
 #, machine
-	A move was cut short when Tufan Download Manager closed: the download is in {folder}	Cafodd symud ei dorri'n fyr pan gaeodd MDM: mae'r lawrlwythiad yn {folder}
+	A move was cut short when Tufan Download Manager closed: the download is in {folder}	Cafodd symud ei dorri'n fyr pan gaeodd TDM: mae'r lawrlwythiad yn {folder}
 #. text in the settings
 #. Options → DNS: the NextDNS configuration ID typed isn't one
 #, machine
@@ -611,7 +611,7 @@
 	All the uploader's	Pob un o eiddo'r uwchlwythwr
 #. text in helpers.rs
 #, machine
-	All three are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.	Mae pob un o'r tri yn ffynhonnell agored. Mae Tufan Download Manager yn eu cael o'u datganiadau swyddogol gyda'i lawrlwythydd ei hun ac yn gwirio llofnod pob ffeil cyn ei redeg. Tua 140 MB, unwaith.
+	All three are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 140 MB, once.	Mae pob un o'r tri yn ffynhonnell agored. Mae Tufan Download Manager yn eu cael o'u datganiadau swyddogol gyda'i lawrlwythydd ei hun ac yn gwirio llofnod pob ffeil cyn ei redeg. Tua 140 MB, unwaith.
 #. text in cnl.rs
 #. button in the Click'n'Load window: let this site send links (remembered)
 #, machine
@@ -931,7 +931,7 @@
 	Bosnia and Herzegovina	Bosnia a Herzegovina
 #. text in helpers.rs
 #, machine
-	Both are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	Mae'r ddau yn ffynhonnell agored. Mae Tufan Download Manager yn eu cael o'u datganiadau swyddogol gyda'i lawrlwythwr ei hun ac yn gwirio llofnod pob ffeil cyn ei redeg. Tua 100 MB, unwaith.
+	Both are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 100 MB, once.	Mae'r ddau yn ffynhonnell agored. Mae Tufan Download Manager yn eu cael o'u datganiadau swyddogol gyda'i lawrlwythwr ei hun ac yn gwirio llofnod pob ffeil cyn ei redeg. Tua 100 MB, unwaith.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1134,11 +1134,11 @@
 #. text in the Options window
 #. tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
 #, machine
-	Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Pan fydd wedi'i dicio, mae clicio ar eicon Tufan Download Manager yn dangos beth sy'n cael ei lawrlwytho, gydag Oedi a Diddymu, ac mae clicio ddwywaith yn agor y ffenestr; pan nad yw wedi'i dicio, mae clicio yn dangos neu'n cuddio'r ffenestr
+	Checked, a click on TDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Pan fydd wedi'i dicio, mae clicio ar eicon Tufan Download Manager yn dangos beth sy'n cael ei lawrlwytho, gydag Oedi a Diddymu, ac mae clicio ddwywaith yn agor y ffenestr; pan nad yw wedi'i dicio, mae clicio yn dangos neu'n cuddio'r ffenestr
 #. text in the Options window
 #. tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
-	Checked, closing the window keeps Tufan Download Manager running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits Tufan Download Manager	Os caiff ei wirio, mae cau'r ffenestr yn cadw Tufan Download Manager i redeg: mae'n cuddio yn yr ardal hysbysu pan fydd ar gael, neu'n lleihau i'r bar tasgau fel arall, ac mae lawrlwythiadau'n parhau; os na chaiff ei wirio, mae cau'n rhoi'r gorau i MDM.
+	Checked, closing the window keeps Tufan Download Manager running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits Tufan Download Manager	Os caiff ei wirio, mae cau'r ffenestr yn cadw Tufan Download Manager i redeg: mae'n cuddio yn yr ardal hysbysu pan fydd ar gael, neu'n lleihau i'r bar tasgau fel arall, ac mae lawrlwythiadau'n parhau; os na chaiff ei wirio, mae cau'n rhoi'r gorau i TDM.
 #. text in the Options window
 #. tooltip of "Keep private-window downloads in the list": checked, downloads from a browser's private (incognito) window are saved in the list and survive MDM closing or restarting; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved.
 #, machine
@@ -1479,13 +1479,13 @@
 	Customize "Download progress" dialog	Addasu blwch deialog "Cynnydd lawrlwytho"
 #. text in the Options window
 #, machine
-	Customize keys to prevent or force downloading with Tufan Download Manager	Addasu allweddi i atal neu orfodi lawrlwytho gyda MDM
+	Customize keys to prevent or force downloading with TDM	Addasu allweddi i atal neu orfodi lawrlwytho gyda TDM
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager Download panels in browsers	Addasu paneli Lawrlwytho Tufan Download Manager mewn porwyr
+	Customize TDM download panels in browsers	Addasu paneli Lawrlwytho Tufan Download Manager mewn porwyr
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager menu items in context menu of browsers	Addasu eitemau dewislen Tufan Download Manager yn newislen cyd-destun porwyr
+	Customize TDM menu items in browser context menus	Addasu eitemau dewislen Tufan Download Manager yn newislen cyd-destun porwyr
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1820,11 +1820,11 @@
 #. Video helpers: MDM's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading MDM's own copy...	Wrthi'n lawrlwytho copi Tufan Download Manager ei hun...
+	Downloading TDM's own copy...	Wrthi'n lawrlwytho copi Tufan Download Manager ei hun...
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
 #, machine
-	Downloading MDM's own copy... {percent}%	Wrthi'n lawrlwytho copi Tufan Download Manager ei hun... {percent}%
+	Downloading TDM's own copy... {percent}%	Wrthi'n lawrlwytho copi Tufan Download Manager ei hun... {percent}%
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1862,7 +1862,7 @@
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after Tufan Download Manager restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Mae lawrlwythiadau o ffenestr breifat porwr yn aros yn rhestr Tufan Download Manager fel unrhyw lawrlwythiad arall, hyd yn oed ar ôl ailgychwyn MDM; ni chaiff eu cwcis byth eu cadw. I'w cadw yn y cof yn unig, dad-diciwch {options} → {general} → {checkbox}.
+	Downloads from a browser's private window stay in TDM's list like any other, also after TDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Mae lawrlwythiadau o ffenestr breifat porwr yn aros yn rhestr Tufan Download Manager fel unrhyw lawrlwythiad arall, hyd yn oed ar ôl ailgychwyn TDM; ni chaiff eu cwcis byth eu cadw. I'w cadw yn y cof yn unig, dad-diciwch {options} → {general} → {checkbox}.
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -1974,7 +1974,7 @@
 #. text in crashui.rs
 #. crash report window button: end the frozen MDM and start it again
 #, machine
-	End and restart Tufan Download Manager	Terfynu ac ailgychwyn MDM
+	End and restart Tufan Download Manager	Terfynu ac ailgychwyn TDM
 #. text in the Add torrent window
 #, machine
 	Enter a magnet link or choose a .torrent file	Rhowch ddolen magnet neu dewiswch ffeil .torrent
@@ -2848,7 +2848,7 @@
 #. text in the Batch download window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to Tufan Download Manager download queue. Use the asterisk wildcard for the file name pattern.	Mae'n bosibl ychwanegu grŵp o enwau ffeiliau dilyniannol fel img001.jpg, img002.jpg, ac ati,\nimg100.jpg i giw lawrlwytho MDM. Defnyddiwch y nod gwyllt seren ar gyfer y patrwm enw ffeil.
+	It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to Tufan Download Manager download queue. Use the asterisk wildcard for the file name pattern.	Mae'n bosibl ychwanegu grŵp o enwau ffeiliau dilyniannol fel img001.jpg, img002.jpg, ac ati,\nimg100.jpg i giw lawrlwytho TDM. Defnyddiwch y nod gwyllt seren ar gyfer y patrwm enw ffeil.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2929,7 +2929,7 @@
 #. text in helpers.rs
 #. Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 #, machine
-	Keep MDM's helpers up to date automatically	Cadw cynorthwywyr Tufan Download Manager yn gyfredol yn awtomatig
+	Keep TDM's helpers up to date automatically	Cadw cynorthwywyr Tufan Download Manager yn gyfredol yn awtomatig
 #. message or event log entry in the main window; text in the Options window
 #. checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
 #, machine
@@ -3026,7 +3026,7 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control Tufan Download Manager	Gadewch i ffonau a chyfrifiaduron ar y rhwydwaith lleol reoli MDM
+	Let phones and computers on the local network control Tufan Download Manager	Gadewch i ffonau a chyfrifiaduron ar y rhwydwaith lleol reoli TDM
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -3364,45 +3364,45 @@
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked ffmpeg builds can't be read ({detail})	Ni ellir darllen rhestr Tufan Download Manager o fersiynau ffmpeg wedi'u gwirio ({detail})
+	TDM's list of checked ffmpeg builds can't be read ({detail})	Ni ellir darllen rhestr Tufan Download Manager o fersiynau ffmpeg wedi'u gwirio ({detail})
 #. text in errors.rs
 #. error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked ffmpeg builds could not be downloaded: {error}	Ni ellid lawrlwytho rhestr Tufan Download Manager o fersiynau ffmpeg wedi'u gwirio: {error}
+	TDM's list of checked ffmpeg builds could not be downloaded: {error}	Ni ellid lawrlwytho rhestr Tufan Download Manager o fersiynau ffmpeg wedi'u gwirio: {error}
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked ffmpeg builds has none for this computer	Nid oes gan restr Tufan Download Manager o fersiynau ffmpeg wedi'u gwirio unrhyw rai ar gyfer system a phrosesydd y cyfrifiadur hwn
+	TDM's list of checked ffmpeg builds has none for this computer	Nid oes gan restr Tufan Download Manager o fersiynau ffmpeg wedi'u gwirio unrhyw rai ar gyfer system a phrosesydd y cyfrifiadur hwn
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Mae rhestr Tufan Download Manager o adeiladau ffmpeg a wiriwyd yn hŷn na'r rhestr a ddefnyddiwyd eisoes, felly ni osodwyd ffmpeg
+	TDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Mae rhestr Tufan Download Manager o adeiladau ffmpeg a wiriwyd yn hŷn na'r rhestr a ddefnyddiwyd eisoes, felly ni osodwyd ffmpeg
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed	Nid yw rhestr Tufan Download Manager o fersiynau ffmpeg wedi'u gwirio wedi'i llofnodi gan allwedd MDM, felly ni osodwyd ffmpeg
+	TDM's list of checked ffmpeg builds isn't signed by TDM's key, so ffmpeg wasn't installed	Nid yw rhestr Tufan Download Manager o fersiynau ffmpeg wedi'u gwirio wedi'i llofnodi gan allwedd TDM, felly ni osodwyd ffmpeg
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked software renderers can't be read ({detail})	Ni ellir darllen rhestr Tufan Download Manager o rendrwyr meddalwedd wedi'u gwirio ({detail})
+	TDM's list of checked software renderers can't be read ({detail})	Ni ellir darllen rhestr Tufan Download Manager o rendrwyr meddalwedd wedi'u gwirio ({detail})
 #. text in errors.rs
 #. error installing Mesa's software renderer (it draws MDM's windows where there is no graphics card): MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked software renderers could not be downloaded: {error}	Ni ellid lawrlwytho rhestr Tufan Download Manager o rendrwyr meddalwedd wedi'u gwirio: {error}
+	TDM's list of checked software renderers could not be downloaded: {error}	Ni ellid lawrlwytho rhestr Tufan Download Manager o rendrwyr meddalwedd wedi'u gwirio: {error}
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked software renderers has none for this computer	Nid oes gan restr Tufan Download Manager o rendrwyr meddalwedd wedi'u gwirio unrhyw rai ar gyfer system a phrosesydd y cyfrifiadur hwn
+	TDM's list of checked software renderers has none for this computer	Nid oes gan restr Tufan Download Manager o rendrwyr meddalwedd wedi'u gwirio unrhyw rai ar gyfer system a phrosesydd y cyfrifiadur hwn
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked software renderers is older than one already used, so nothing was installed	Mae rhestr Tufan Download Manager o rendrwyr meddalwedd wedi'u gwirio yn hŷn nag un a ddefnyddiwyd eisoes, felly ni osodwyd unrhyw beth
+	TDM's list of checked software renderers is older than one already used, so nothing was installed	Mae rhestr Tufan Download Manager o rendrwyr meddalwedd wedi'u gwirio yn hŷn nag un a ddefnyddiwyd eisoes, felly ni osodwyd unrhyw beth
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed	Nid yw rhestr Tufan Download Manager o rendrwyr meddalwedd wedi'u gwirio wedi'i llofnodi gan allwedd MDM, felly ni osodwyd unrhyw beth
+	TDM's list of checked software renderers isn't signed by TDM's key, so nothing was installed	Nid yw rhestr Tufan Download Manager o rendrwyr meddalwedd wedi'u gwirio wedi'i llofnodi gan allwedd TDM, felly ni osodwyd unrhyw beth
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 #, machine
@@ -3900,7 +3900,7 @@
 #. text in the Options window
 #. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Ni ymatebodd unrhyw gylch allweddi system, felly cedwir mewngofnodion a chyfrineiriau yng ngosodiadau MDM, na all ond chi eu darllen.
+	No system keyring answered, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Ni ymatebodd unrhyw gylch allweddi system, felly cedwir mewngofnodion a chyfrineiriau yng ngosodiadau TDM, na all ond chi eu darllen.
 #. text in the Add torrent window
 #. Add torrent: the title in the empty list of files, before a torrent is read
 #, machine
@@ -4076,7 +4076,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach MDM.	I ffwrdd: ni all unrhyw beth ar y rhwydwaith gyrraedd MDM.
+	Off: nothing on the network can reach TDM.	I ffwrdd: ni all unrhyw beth ar y rhwydwaith gyrraedd TDM.
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
 #, machine
@@ -4161,7 +4161,7 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.	Dim ond dyfeisiau pâr sy'n gweld neu'n newid unrhyw beth. Y tro cyntaf, mae porwr y ffôn yn rhybuddio am dystysgrif Tufan Download Manager ei hun: ei hôl bys yw'r un uchod.
+	Only paired devices see or change anything. The first time, the phone's browser warns about TDM's own certificate: its fingerprint is the one above.	Dim ond dyfeisiau pâr sy'n gweld neu'n newid unrhyw beth. Y tro cyntaf, mae porwr y ffôn yn rhybuddio am dystysgrif Tufan Download Manager ei hun: ei hôl bys yw'r un uchod.
 #. text in playlistdlg.rs
 #. in Download video, a list longer than MDM lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
@@ -4683,7 +4683,7 @@
 #. text in crashui.rs
 #. crash report window button: start MDM again
 #, machine
-	Restart Tufan Download Manager	Ailgychwyn MDM
+	Restart Tufan Download Manager	Ailgychwyn TDM
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	Adfer y categorïau adeiledig
@@ -5780,14 +5780,14 @@
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed	nid y ffmpeg a lawrlwythwyd yw'r fersiwn y mae rhestr Tufan Download Manager o fersiynau wedi'u gwirio yn ei enwi, felly ni chafodd ei osod
+	the downloaded ffmpeg isn't the build TDM's list of checked builds names, so it wasn't installed	nid y ffmpeg a lawrlwythwyd yw'r fersiwn y mae rhestr Tufan Download Manager o fersiynau wedi'u gwirio yn ei enwi, felly ni chafodd ei osod
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	nid yw'r rhaglen a lawrlwythwyd yn cyd-fynd â'i swm gwirio wedi'i lofnodi
 #. text in errors.rs
 #. error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed	nid yr adeilad y mae rhestr Tufan Download Manager o adeiladau wedi'u gwirio yn ei enwi yw'r rendrwr meddalwedd a lawrlwythwyd, felly ni chafodd ei osod
+	the downloaded software renderer isn't the build TDM's list of checked builds names, so it wasn't installed	nid yr adeilad y mae rhestr Tufan Download Manager o adeiladau wedi'u gwirio yn ei enwi yw'r rendrwr meddalwedd a lawrlwythwyd, felly ni chafodd ei osod
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5993,7 +5993,7 @@
 #. text in errors.rs
 #. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
 #, machine
-	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	Anfonodd y wefan dudalen we yn lle'r ffeil (tudalen aros, CAPTCHA neu dudalen mewngofnodi): agorwch y ddolen yn eich porwr, cwblhewch y camau yno, ac yna bydd y lawrlwythiad yn cael ei drosglwyddo'n ôl i MDM
+	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	Anfonodd y wefan dudalen we yn lle'r ffeil (tudalen aros, CAPTCHA neu dudalen mewngofnodi): agorwch y ddolen yn eich porwr, cwblhewch y camau yno, ac yna bydd y lawrlwythiad yn cael ei drosglwyddo'n ôl i TDM
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
@@ -6060,7 +6060,7 @@
 #. text in the Options window
 #. Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and Tufan Download Manager doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Mae'r cylch allweddi system wedi'i gloi ac nid yw Tufan Download Manager yn ei ddatgloi, felly cedwir mewngofnodion a chyfrineiriau yn ngyfluniadau MDM, na all ond chi eu darllen.
+	The system keyring is locked and TDM doesn't unlock it, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Mae'r cylch allweddi system wedi'i gloi ac nid yw Tufan Download Manager yn ei ddatgloi, felly cedwir mewngofnodion a chyfrineiriau yn ngyfluniadau TDM, na all ond chi eu darllen.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -6629,7 +6629,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).	Teipiwch y cod hwn yn {page} a chaniatáu MDM; yn aros amdanoch chi (mae'r cod yn dod i ben mewn {time}).
+	Type this code at {page} and allow TDM; waiting for you (the code expires in {time}).	Teipiwch y cod hwn yn {page} a chaniatáu TDM; yn aros amdanoch chi (mae'r cod yn dod i ben mewn {time}).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -6768,13 +6768,13 @@
 #. text in helpers.rs
 #. Video helpers: button: go back to the copy MDM downloads and checks itself
 #, machine
-	Use MDM's own copy	Defnyddio copi Tufan Download Manager ei hun
+	Use TDM's own copy	Defnyddio copi Tufan Download Manager ei hun
 #. text in helpers.rs
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Use MDM's own copy of {name}	Defnyddio copi Tufan Download Manager ei hun o {name}
+	Use TDM's own copy of {name}	Defnyddio copi Tufan Download Manager ei hun o {name}
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 #, machine
@@ -7034,7 +7034,7 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.	Ni ymatebodd Rheolwr Manylion Windows, felly cedwir mewngofnodion a chyfrineiriau yng ngosodiadau MDM, wedi'u hamgryptio ar gyfer eich cyfrif Windows.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in TDM's settings, encrypted for your Windows account.	Ni ymatebodd Rheolwr Manylion Windows, felly cedwir mewngofnodion a chyfrineiriau yng ngosodiadau TDM, wedi'u hamgryptio ar gyfer eich cyfrif Windows.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -7139,7 +7139,7 @@
 #. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest MDM can use
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Your own program ({version}) is too old: Tufan Download Manager needs {oldest} or newer	Mae eich rhaglen eich hun ({version}) yn rhy hen: mae angen {oldest} neu fwy newydd ar MDM
+	Your own program ({version}) is too old: Tufan Download Manager needs {oldest} or newer	Mae eich rhaglen eich hun ({version}) yn rhy hen: mae angen {oldest} neu fwy newydd ar TDM
 #. text in helpers.rs
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
@@ -7319,7 +7319,7 @@
 	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	Mae {file} yn rhy fawr i fod yn rhestr o gyfeiriadau ({size}). Mae Mewnforio yn darllen ffeiliau testun, tudalennau gwe ac allforion .ef2 hyd at {limit}.
 #. text in a dialog box
 #, machine
-	{file} was moved elsewhere by dragging it out of MDM, and Tufan Download Manager couldn't learn where. Look for it where you dropped it.	Symudwyd {file} i rywle arall drwy ei lusgo allan o MDM, ac ni allai Tufan Download Manager ganfod i ble. Chwiliwch amdano lle gwnaethoch ei ollwng.
+	{file} was moved elsewhere by dragging it out of TDM, and TDM couldn't learn where. Look for it where you dropped it.	Symudwyd {file} i rywle arall drwy ei lusgo allan o TDM, ac ni allai Tufan Download Manager ganfod i ble. Chwiliwch amdano lle gwnaethoch ei ollwng.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -7449,7 +7449,7 @@
 #. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one MDM can use
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
 #, machine
-	{name} {version} is too old: Tufan Download Manager needs {oldest} or newer	Mae {name} {version} yn rhy hen: mae angen {oldest} neu fwy newydd ar MDM
+	{name} {version} is too old: Tufan Download Manager needs {oldest} or newer	Mae {name} {version} yn rhy hen: mae angen {oldest} neu fwy newydd ar TDM
 #. message or event log entry in the main window
 #. a video's or gallery's log: it failed in a way that usually means yt-dlp (or gallery-dl) is out of date with the site; {name} = yt-dlp or gallery-dl, {version} = the version used
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -7507,7 +7507,7 @@
 #. text in helpers.rs
 #. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
 #, machine
-	{runtime}, MDM's earlier copy: Node.js takes its place at the next update	{runtime}, copi cynharach MDM: bydd Node.js yn cymryd ei le yn y diweddariad nesaf
+	{runtime}, TDM's earlier copy: Node.js takes its place at the next update	{runtime}, copi cynharach TDM: bydd Node.js yn cymryd ei le yn y diweddariad nesaf
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
@@ -7735,7 +7735,7 @@ extension	Add it from the Chrome Web Store	Ychwanegwch ef o'r Chrome Web Store
 #. text in the browser extension
 #. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; MDM is the app's short name, keep it; short
 #, machine
-extension	Added to Tufan Download Manager	Ychwanegwyd at MDM
+extension	Added to Tufan	Ychwanegwyd at TDM
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 #, machine
@@ -7982,7 +7982,7 @@ extension	Forget	Anghofio
 #. text in the browser extension
 #. button on the download button over a video when the app didn't answer: opens the app's download page; MDM is the app's short name, keep it; very short
 #, machine
-extension	Get Tufan Download Manager	Cael MDM
+extension	Get Tufan	Cael TDM
 #. text in the browser extension
 #. the extension's description in the browser's list of extensions; keep the name Tufan Download Manager as it is
 #, machine
@@ -8106,7 +8106,7 @@ extension	Looking up took too long	Cymerodd edrych i fyny'n rhy hir
 #. text in the browser extension
 #. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
 #, machine
-extension	Tufan Download Manager didn't answer	Ni ymatebodd MDM
+extension	Tufan didn't answer	Ni ymatebodd TDM
 #. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 #, machine
@@ -8372,7 +8372,7 @@ extension	Send to Link grabber	Anfon i'r grabber cyswllt
 #. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Tufan Download Manager's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Sending to MDM...	Yn anfon i MDM...
+extension	Sending to Tufan...	Yn anfon i TDM...
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: downloads go to another Tufan Download Manager, a server, at this address; short
 #, machine
@@ -8449,7 +8449,7 @@ extension	Starting...	Wrthi'n cychwyn...
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
-extension	Support Tufan Download Manager	Cefnogi MDM
+extension	Support Tufan	Cefnogi TDM
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
 #, machine
@@ -9232,7 +9232,7 @@ menu	OpenGL froze inside the graphics driver here	Rhewodd OpenGL yma o fewn y gy
 #. menu command in the main window
 #. View → Draw with: a greyed note; this computer's OpenGL (its graphics driver) is too old, so MDM doesn't draw with it
 #, machine
-menu	OpenGL here is too old to draw Tufan Download Manager	Mae OpenGL yma'n rhy hen i dynnu MDM
+menu	OpenGL here is too old to draw Tufan Download Manager	Mae OpenGL yma'n rhy hen i dynnu TDM
 #. menu command in the main window
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window stayed empty for 10 seconds, so MDM started again another way
 #, machine
@@ -9348,7 +9348,7 @@ menu	Stop Download	Stopio Lawrlwytho
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &MDM	Cefnogi &MDM
+menu	Support Tufan Download Manager	Cefnogi &TDM
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

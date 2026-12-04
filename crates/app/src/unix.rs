@@ -149,13 +149,13 @@ fn spawn(cmd: &mut Command) {
 fn startup_file() -> Option<PathBuf> {
     let home = PathBuf::from(std::env::var_os("HOME")?);
     if cfg!(target_os = "macos") {
-        Some(home.join("Library/LaunchAgents/io.github.anefzaoui.misterdownloadmanager.plist"))
+        Some(home.join("Library/LaunchAgents/io.github.sakimlabs.tufan-download-manager.plist"))
     } else {
         let config = std::env::var_os("XDG_CONFIG_HOME")
             .map(PathBuf::from)
             .filter(|p| p.is_absolute())
             .unwrap_or_else(|| home.join(".config"));
-        Some(config.join("autostart/misterdownloadmanager.desktop"))
+        Some(config.join("autostart/tufandownloadmanager.desktop"))
     }
 }
 
@@ -250,7 +250,7 @@ pub fn session_ending() -> Option<SessionEnd> {
     SessionEnd::of_code(END_ASKED.load(std::sync::atomic::Ordering::Acquire))
 }
 
-/// How long the window's thread has, once the end is asked for, before MDM ends without it: a
+/// How long the window's thread has, once the end is asked for, before TDM ends without it: a
 /// frame that never comes (the window's thread held up) must not hold the session's end until
 /// logind's SIGKILL. The end itself takes at most `App::end_session`'s 4 s and the log's 2 s.
 #[cfg(target_os = "linux")]
@@ -280,7 +280,7 @@ fn hear_signals(
     for why in SessionEnd::ALL {
         let Some(sig) = why.signal() else { continue };
         if ignored(sig) {
-            tracing::info!("{why:?}: its signal is ignored, as when MDM was started");
+            tracing::info!("{why:?}: its signal is ignored, as when TDM was started");
             continue;
         }
         let wake = wake.clone();
@@ -304,7 +304,7 @@ fn hear_signals(
 fn end_asked(why: SessionEnd, wake: &dyn Fn(), grace: Option<std::time::Duration>) {
     if !ask_end(why) {
         if again_ends_now(why) {
-            tracing::warn!("asked again to end ({why:?}): MDM ends now");
+            tracing::warn!("asked again to end ({why:?}): TDM ends now");
             end_now();
         }
         tracing::info!("asked again to end ({why:?}): the end is under way");
@@ -332,7 +332,7 @@ fn wait_for_the_window(wake: &dyn Fn(), grace: Option<std::time::Duration>) {
         .name("session end".into())
         .spawn(move || {
             std::thread::sleep(grace);
-            tracing::warn!("the window didn't end within {grace:?}: MDM ends without it");
+            tracing::warn!("the window didn't end within {grace:?}: TDM ends without it");
             end_now();
         });
 }
@@ -643,7 +643,7 @@ fn startup_entry(exe: &Path, macos: bool) -> String {
              <!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \
              \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n\
              <plist version=\"1.0\">\n<dict>\n\
-             \x20 <key>Label</key><string>io.github.anefzaoui.misterdownloadmanager</string>\n\
+             \x20 <key>Label</key><string>io.github.sakimlabs.tufan-download-manager</string>\n\
              \x20 <key>ProgramArguments</key><array><string>{exe}</string>\
              <string>{arg}</string></array>\n\
              \x20 <key>RunAtLoad</key><true/>\n\
@@ -739,9 +739,9 @@ pub fn update_run_at_startup() {
     }
 }
 /// The browsers' helper program (crates/nmhost), beside this one.
-const HOST: &str = "misterdownloadmanager-nmhost";
+const HOST: &str = "tufandownloadmanager-nmhost";
 /// The manifest it writes in each browser's folder.
-const MANIFEST: &str = "com.misterdownloadmanager.host.json";
+const MANIFEST: &str = "com.tufandownloadmanager.host.json";
 /// How long the helper's `--repair` has at a start (it writes a few small files).
 const REGISTER_LIMIT: std::time::Duration = std::time::Duration::from_secs(20);
 
@@ -1216,7 +1216,7 @@ pub fn set_torrent_handlers(on: bool) {
     #[cfg(not(target_os = "macos"))]
     spawn(Command::new("xdg-mime").args([
         "default",
-        "misterdownloadmanager.desktop",
+        "tufandownloadmanager.desktop",
         "x-scheme-handler/magnet",
         "application/x-bittorrent",
     ]));
@@ -1235,7 +1235,7 @@ pub fn torrent_handler_is_ours() -> bool {
         .stdin(Stdio::null())
         .stderr(Stdio::null())
         .output()
-        .is_ok_and(|o| String::from_utf8_lossy(&o.stdout).trim() == "misterdownloadmanager.desktop")
+        .is_ok_and(|o| String::from_utf8_lossy(&o.stdout).trim() == "tufandownloadmanager.desktop")
 }
 
 /// `win32::assistive_technology_listening`: Linux's AT-SPI adapter answers a screen reader with
@@ -2926,7 +2926,7 @@ fn launcher_entry_loop(rx: &std::sync::mpsc::Receiver<Option<u32>>) -> zbus::Res
         .collect();
         conn.emit_signal(
             None::<&str>,
-            "/com/canonical/unity/launcherentry/misterdownloadmanager",
+            "/com/canonical/unity/launcherentry/tufandownloadmanager",
             "com.canonical.Unity.LauncherEntry",
             "Update",
             &(uri.as_str(), properties),
@@ -2935,7 +2935,7 @@ fn launcher_entry_loop(rx: &std::sync::mpsc::Receiver<Option<u32>>) -> zbus::Res
     }
 }
 
-/// The desktop entry the docks know MDM by: `misterdownloadmanager.desktop`, the one the packages
+/// The desktop entry the docks know MDM by: `tufandownloadmanager.desktop`, the one the packages
 /// install (tools/installer/build-linux.sh), unless the launcher that started this very process
 /// named another (GLib's launchers, GNOME's among them, say which entry they started: an AppImage
 /// manager's renamed copy, for one). Only for this process: a terminal opened from the dock passes
@@ -3526,7 +3526,7 @@ pub mod open_events {
 
     /// The app's identifier and the .torrent file type, as Info.plist names them
     /// (tools/installer/build-macos.sh).
-    pub const BUNDLE_ID: &str = "io.github.anefzaoui.misterdownloadmanager";
+    pub const BUNDLE_ID: &str = "io.github.sakimlabs.tufan-download-manager";
     pub const TORRENT_TYPE: &str = "org.bittorrent.torrent";
 
     #[link(name = "CoreServices", kind = "framework")]
@@ -3575,7 +3575,7 @@ pub mod open_events {
         };
         if magnet != 0 || file != 0 {
             tracing::info!(
-                "torrents: Launch Services didn't take MDM for magnet links ({magnet}) or                  .torrent files ({file})"
+                "torrents: Launch Services didn't take TDM for magnet links ({magnet}) or                  .torrent files ({file})"
             );
         }
     }
@@ -5568,14 +5568,14 @@ mod host_copy_tests {
         let t = tempfile::tempdir().unwrap();
         let from = program(t.path(), "mount-host", "echo one");
         let dir = t.path().join("data/browser-host");
-        let image = Path::new("/home/u/Apps/MDM.AppImage");
+        let image = Path::new("/home/u/Apps/TDM.AppImage");
         let copy = install_host_copy(&from, &dir, image).unwrap();
         assert_eq!(copy, dir.join(HOST));
         assert!(runs(&copy));
         assert_eq!(std::fs::read(&copy).unwrap(), std::fs::read(&from).unwrap());
         assert_eq!(
             std::fs::read_to_string(dir.join("app-path")).unwrap(),
-            "/home/u/Apps/MDM.AppImage"
+            "/home/u/Apps/TDM.AppImage"
         );
         // Moved by an AppImage manager, and the copy deleted: both put right.
         std::fs::remove_file(&copy).unwrap();
@@ -5657,7 +5657,7 @@ mod host_copy_tests {
         }
         let write = |dir: &Path, path: &Path| {
             let json =
-                serde_json::json!({ "name": "com.misterdownloadmanager.host", "path": path });
+                serde_json::json!({ "name": "com.tufandownloadmanager.host", "path": path });
             std::fs::write(dir.join(MANIFEST), json.to_string()).unwrap();
         };
         let dirs = || vec![(a.clone(), Family::Chromium), (b.clone(), Family::Gecko)];
@@ -5676,7 +5676,7 @@ mod host_copy_tests {
         );
         write(&b, &helper);
         assert_eq!(registration_in(dirs(), false), Registration::Ready);
-        let gone = t.path().join("gone/misterdownloadmanager-nmhost");
+        let gone = t.path().join("gone/tufandownloadmanager-nmhost");
         write(&b, &gone);
         assert_eq!(
             registration_in(dirs(), false),
@@ -5694,7 +5694,7 @@ mod host_copy_tests {
         let helper = program(t.path(), HOST, "true");
         let (a, b) = (t.path().join("a"), t.path().join("b"));
         std::fs::create_dir_all(&a).unwrap();
-        let json = serde_json::json!({ "name": "com.misterdownloadmanager.host", "path": helper });
+        let json = serde_json::json!({ "name": "com.tufandownloadmanager.host", "path": helper });
         std::fs::write(a.join(MANIFEST), json.to_string()).unwrap();
         let dirs = || vec![(a.clone(), Family::Chromium), (b.clone(), Family::Chromium)];
         let refuses_b = |d: &Path| d == b;
@@ -5920,11 +5920,11 @@ mod startup_tests {
                 assert_eq!(state(&text, exe, macos), StartupState::Ours, "{text}");
             }
         }
-        let desktop = startup_entry(Path::new("/opt/mdm/misterdownloadmanager"), false);
-        assert!(desktop.contains("Exec=\"/opt/mdm/misterdownloadmanager\" /startup\n"));
-        let plist = startup_entry(Path::new("/opt/mdm/misterdownloadmanager"), true);
+        let desktop = startup_entry(Path::new("/opt/mdm/tufandownloadmanager"), false);
+        assert!(desktop.contains("Exec=\"/opt/mdm/tufandownloadmanager\" /startup\n"));
+        let plist = startup_entry(Path::new("/opt/mdm/tufandownloadmanager"), true);
         assert!(plist.contains(
-            "<array><string>/opt/mdm/misterdownloadmanager</string><string>/startup</string></array>"
+            "<array><string>/opt/mdm/tufandownloadmanager</string><string>/startup</string></array>"
         ));
     }
 
@@ -5949,11 +5949,11 @@ mod startup_tests {
     /// again at the next start, or when Options turns it on); so is one naming no program.
     #[test]
     fn an_entry_naming_a_program_that_is_gone_is_stale() {
-        let exe = "/usr/bin/misterdownloadmanager";
+        let exe = "/usr/bin/tufandownloadmanager";
         let replaced = format!("{exe}{DELETED}");
         let text = startup_entry(Path::new(&replaced), false);
         assert_eq!(state(&text, exe, false), StartupState::Stale, "{text}");
-        let moved = "/home/ana/Apps/MDM-0.5.1.AppImage";
+        let moved = "/home/ana/Apps/TDM-0.5.1.AppImage";
         let gone = |p: &str| (p != moved).then(|| PathBuf::from(p));
         for macos in [false, true] {
             let text = startup_entry(Path::new(moved), macos);
@@ -5972,10 +5972,10 @@ mod startup_tests {
     /// The program named through a link (/usr/bin to /opt) is this one all the same.
     #[test]
     fn a_link_to_this_program_is_this_program() {
-        let exe = "/opt/mdm/misterdownloadmanager";
-        let text = startup_entry(Path::new("/usr/bin/misterdownloadmanager"), false);
+        let exe = "/opt/mdm/tufandownloadmanager";
+        let text = startup_entry(Path::new("/usr/bin/tufandownloadmanager"), false);
         let links = |p: &str| {
-            Some(PathBuf::from(if p == "/usr/bin/misterdownloadmanager" {
+            Some(PathBuf::from(if p == "/usr/bin/tufandownloadmanager" {
                 exe
             } else {
                 p
@@ -5992,7 +5992,7 @@ mod startup_tests {
     /// off, whatever it starts; only the [Desktop Entry] group counts.
     #[test]
     fn an_entry_turned_off_in_the_desktops_settings_is_off() {
-        let exe = "/usr/bin/misterdownloadmanager";
+        let exe = "/usr/bin/tufandownloadmanager";
         let on = startup_entry(Path::new(exe), false);
         assert!(on.contains("X-GNOME-Autostart-enabled=true"));
         let off = on.replace(
@@ -6035,8 +6035,8 @@ mod startup_tests {
             PathBuf::from("/nowhere/mdm-test-program")
         );
         assert_eq!(
-            present(PathBuf::from("/usr/bin/misterdownloadmanager")),
-            PathBuf::from("/usr/bin/misterdownloadmanager")
+            present(PathBuf::from("/usr/bin/tufandownloadmanager")),
+            PathBuf::from("/usr/bin/tufandownloadmanager")
         );
         // A file that really is named so stays as it is.
         let dir = tempfile::tempdir().unwrap();
@@ -6088,7 +6088,7 @@ mod secret_service {
     const ITEM: &str = "org.freedesktop.Secret.Item";
     const SESSION: &str = "org.freedesktop.Secret.Session";
     /// Groups MDM's entries in Seahorse and the like.
-    const SCHEMA: &str = "io.github.anefzaoui.misterdownloadmanager.Secret";
+    const SCHEMA: &str = "io.github.sakimlabs.tufan-download-manager.Secret";
 
     /// The D-Bus error's kind; its text (the service's own words) is never kept.
     fn fault(e: zbus::Error) -> Fault {

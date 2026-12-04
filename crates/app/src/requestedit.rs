@@ -541,7 +541,7 @@ mod tests {
         assert_eq!(headers.get("x-own").unwrap(), "1", "replaces the rule's");
         assert!(
             headers.get("range").is_none(),
-            "MDM's own header isn't taken"
+            "TDM's own header isn't taken"
         );
         assert!(
             headers.get("user-agent").is_none(),

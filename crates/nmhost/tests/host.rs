@@ -407,9 +407,9 @@ fn a_host_in_a_temporary_folder_is_not_registered() {
     let home = data_dir("temporary", serde_json::json!({}));
     let (chrome, hosts) = chrome_dirs(&home);
     std::fs::create_dir_all(&chrome).unwrap();
-    let extracted = home.join("Rar$EXa34720.17029.rartemp/MisterDownloadManager");
+    let extracted = home.join("Rar$EXa34720.17029.rartemp/TufanDownloadManager");
     std::fs::create_dir_all(&extracted).unwrap();
-    let copy = extracted.join("misterdownloadmanager-nmhost");
+    let copy = extracted.join("tufandownloadmanager-nmhost");
     std::fs::copy(HOST, &copy).unwrap();
     std::fs::set_permissions(&copy, std::fs::Permissions::from_mode(0o755)).unwrap();
     for arg in ["--register", "--repair"] {

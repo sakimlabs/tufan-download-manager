@@ -32,7 +32,7 @@
 //! software renderer (WARP) once OpenGL fails here (#847), remembered (`opengl-unfit.txt`, tried
 //! again as above): it can't start, it is too old to draw MDM ([`gl_unfit`], #835), its
 //! first frame doesn't come within [`FIRST_FRAME_WITHIN`], its last start ended before its first
-//! frame, or the window froze or MDM crashed inside its driver ([`gl_driver_frame`],
+//! frame, or the window froze or TDM crashed inside its driver ([`gl_driver_frame`],
 //! [`gl_crash_frame`]: the crash report's window reads that from the freeze's or the crash's
 //! stack; the cards of #847 froze or crashed there while showing a frame, #1659's crashed).
 //! WARP draws right on those cards, but keeps the processor busier, so OpenGL comes
@@ -244,7 +244,7 @@ pub struct Known {
     pub card_failed: bool,
     /// ... and on its software renderer (`direct3d-software-failed.txt`: WARP).
     pub software_failed: bool,
-    /// OpenGL can't draw MDM here (`opengl-unfit.txt`): it failed to start, is too old
+    /// OpenGL can't draw TDM here (`opengl-unfit.txt`): it failed to start, is too old
     /// ([`gl_unfit`]), drew no first frame, or froze inside its driver (Windows, #835, #847).
     pub gl_failed: bool,
     /// Mesa's llvmpipe is in the data folder (#476, Windows: `tools/mesa/`).
@@ -322,7 +322,7 @@ pub enum Because {
     /// The system's API is the choice, but it failed here before on the card: OpenGL until it is
     /// chosen again.
     FailedBefore,
-    /// OpenGL can't draw MDM here (remembered): the system's API, on a software renderer if it
+    /// OpenGL can't draw TDM here (remembered): the system's API, on a software renderer if it
     /// failed on the card, until OpenGL is chosen again.
     OpenGlUnfit,
 }
@@ -342,7 +342,7 @@ impl Because {
             Because::Chosen => "chosen in View → Draw with".into(),
             Because::Default => "the default here".into(),
             Because::Override => "the testing override (/renderer, MDM_RENDERER)".into(),
-            Because::OpenGlUnfit => format!("OpenGL can't draw MDM here: {}", said(Way::OpenGl)),
+            Because::OpenGlUnfit => format!("OpenGL can't draw TDM here: {}", said(Way::OpenGl)),
             Because::FailedBefore => format!("{api} failed here before: {}", said(Way::Card)),
         }
     }
@@ -392,7 +392,7 @@ pub fn plan(setting: Option<Api>, overridden: Option<&str>, known: Known) -> Pla
         Attempt::Gpu(Adapters::Any),
     );
     let wants_gpu = Some(chosen(setting)) == GPU;
-    // OpenGL passed over: it can't draw MDM here, and the software renderer is left to try.
+    // OpenGL passed over: it can't draw TDM here, and the software renderer is left to try.
     let skip_gl = gl_failed && GPU.is_some() && !software_failed;
     // Only this system's own choices count as chosen (chosen()).
     let as_set = if setting.is_some_and(|s| s == chosen(setting)) {
@@ -412,7 +412,7 @@ pub fn plan(setting: Option<Api>, overridden: Option<&str>, known: Known) -> Pla
                 ways.push(card);
             }
             if skip_gl {
-                // OpenGL can't draw MDM here: the software renderer (what drew #835's card
+                // OpenGL can't draw TDM here: the software renderer (what drew #835's card
                 // right), OpenGL only if that can't start.
                 ways.extend([soft, gl]);
             } else if card_failed {
@@ -519,7 +519,7 @@ const FAILED: &str = "failed.txt";
 /// The same two for its software renderer (WARP: `direct3d-software-failed.txt`).
 const SOFTWARE_STARTING: &str = "software-starting";
 const SOFTWARE_FAILED: &str = "software-failed.txt";
-/// The same two for OpenGL (Windows): why it can't draw MDM here; while it is there, OpenGL is
+/// The same two for OpenGL (Windows): why it can't draw TDM here; while it is there, OpenGL is
 /// the last way (#835, #847).
 const GL_STARTING: &str = "opengl-starting";
 const GL_FAILED: &str = "opengl-unfit.txt";
@@ -611,7 +611,7 @@ pub enum Why {
     TooOld,
     /// The window froze inside OpenGL's driver ([`gl_driver_frame`], #847).
     FrozeInDriver,
-    /// MDM crashed inside OpenGL's driver ([`gl_crash_frame`], #1659).
+    /// TDM crashed inside OpenGL's driver ([`gl_crash_frame`], #1659).
     CrashedInDriver,
     /// Anything else (the log has eframe's error).
     Other,
@@ -658,7 +658,7 @@ impl Why {
 /// The system's API failed here (before this start, or in it) and wasn't chosen again since:
 /// why (the first failure: the card's, when it was tried).
 static GPU_FAILED: Mutex<Option<Why>> = Mutex::new(None);
-/// OpenGL can't draw MDM here (remembered, or found in this start) and wasn't chosen again since:
+/// OpenGL can't draw TDM here (remembered, or found in this start) and wasn't chosen again since:
 /// why.
 static GL_FAILED_WHY: Mutex<Option<Why>> = Mutex::new(None);
 /// Mesa's llvmpipe can't draw here (remembered, or found in this start): why.
@@ -703,7 +703,7 @@ pub fn gpu_failed() -> Option<Why> {
     GPU_FAILED.lock().ok().and_then(|f| *f)
 }
 
-/// For View → Draw with's note: why OpenGL can't draw MDM here, if it can't.
+/// For View → Draw with's note: why OpenGL can't draw TDM here, if it can't.
 #[cfg(gpu)]
 pub fn gl_failed() -> Option<Why> {
     GL_FAILED_WHY.lock().ok().and_then(|f| *f)
@@ -1428,7 +1428,7 @@ pub fn gl_driver_frame<'a>(
 }
 
 /// Where a crashed thread's stack (its frames' modules, top first; a frame of no known module
-/// skipped) shows MDM crashed inside OpenGL's driver, in a session that drew with OpenGL (#1659):
+/// skipped) shows TDM crashed inside OpenGL's driver, in a session that drew with OpenGL (#1659):
 /// as a frozen window's ([`gl_driver_frame`]: #1658's thread all in Intel's `ig9icd64.dll`,
 /// #1759's in AMD's `atio6axx.dll`), or on a thread of Direct3D 11's own with nothing of the
 /// program's on it. A laptop with two graphics chips shows OpenGL's frames on the other chip
@@ -1451,7 +1451,7 @@ pub fn gl_crash_frame<'a>(
     gl_driver_frame(known.into_iter().map(Some), testing)
 }
 
-/// MDM crashed inside OpenGL's driver (the crash report's window read it from the crash's stack,
+/// TDM crashed inside OpenGL's driver (the crash report's window read it from the crash's stack,
 /// [`gl_crash_frame`]): remembered, so the next starts draw with the system's API on its software
 /// renderer when the card has none (#1659). Windows only ([`WATCH_GL`]). `llvmpipe`: the session
 /// drew with Mesa's llvmpipe ([`drew_with_llvmpipe`]), whose failure is remembered instead (WARP
@@ -1461,8 +1461,8 @@ pub fn remember_gl_crashed(module: &str, llvmpipe: bool) {
         return;
     }
     let (way, name) = gl_way(llvmpipe);
-    let details = format!("MDM crashed inside {module} as {name} drew");
-    tracing::warn!("{name} can't draw MDM here: {details}; passed over from the next start");
+    let details = format!("TDM crashed inside {module} as {name} drew");
+    tracing::warn!("{name} can't draw TDM here: {details}; passed over from the next start");
     remember_failure(way, Why::CrashedInDriver, &details);
 }
 
@@ -1476,7 +1476,7 @@ pub fn remember_gl_froze(module: &str, seconds: u64, llvmpipe: bool) {
     }
     let (way, name) = gl_way(llvmpipe);
     let details = format!("the window froze for {seconds} s inside {module} as {name} drew");
-    tracing::warn!("{name} can't draw MDM here: {details}; passed over from the next start");
+    tracing::warn!("{name} can't draw TDM here: {details}; passed over from the next start");
     remember_failure(way, Why::FrozeInDriver, &details);
 }
 
@@ -1528,7 +1528,7 @@ fn crash_test() {
     {
         return;
     }
-    tracing::warn!("testing: MDM crashes while OpenGL draws");
+    tracing::warn!("testing: TDM crashes while OpenGL draws");
     // WATCH_GL is Windows' only (above): no other system gets here.
     #[cfg(windows)]
     crate::win32::crash_now();
@@ -1577,7 +1577,7 @@ fn check_gl(gl: &eframe::glow::Context, checked: bool, driver: &str) {
     };
     let known = GL_FAILED_WHY.lock().is_ok_and(|u| u.is_some());
     if known || !checked || GPU.is_none() {
-        tracing::warn!("{why}: it may draw MDM wrong, but nothing else could start");
+        tracing::warn!("{why}: it may draw TDM wrong, but nothing else could start");
         return;
     }
     let details = format!("{why} ({driver})");
@@ -1587,7 +1587,7 @@ fn check_gl(gl: &eframe::glow::Context, checked: bool, driver: &str) {
         let _ = std::fs::remove_file(starting);
     }
     #[cfg(gpu)]
-    start_again(&format!("OpenGL can't draw MDM here: {details}"));
+    start_again(&format!("OpenGL can't draw TDM here: {details}"));
 }
 
 /// A test's failure asked for (`name`=1), honoured only by off-screen test copies.
@@ -1833,7 +1833,7 @@ fn gl_paint_failed(main: bool, error: &str, in_a_row: u32, failing_for: std::tim
         // Mesa's llvmpipe drew (#476): its own failure, and WARP draws next.
         if llvmpipe() {
             tracing::warn!(
-                "{LLVMPIPE_NAME} can't draw MDM here: {details}; passed over from the next start"
+                "{LLVMPIPE_NAME} can't draw TDM here: {details}; passed over from the next start"
             );
             remember_failure(Way::Llvmpipe, Why::LostTwice, &details);
             start_again(&why);
@@ -1843,7 +1843,7 @@ fn gl_paint_failed(main: bool, error: &str, in_a_row: u32, failing_for: std::tim
             tracing::error!("{details}: not started again (it would draw with OpenGL again)");
             return;
         }
-        tracing::warn!("OpenGL can't draw MDM here: {details}; passed over from the next start");
+        tracing::warn!("OpenGL can't draw TDM here: {details}; passed over from the next start");
         remember_failure(Way::OpenGl, Why::LostTwice, &details);
     } else if let Some(f) = &file {
         let _ = std::fs::write(f, now.to_string());
@@ -1854,7 +1854,7 @@ fn gl_paint_failed(main: bool, error: &str, in_a_row: u32, failing_for: std::tim
 /// End this copy and start MDM again: the new one waits for this one to be gone (as after
 /// an update), and draws as the failure markers now say.
 fn start_again(why: &str) {
-    tracing::warn!("{why}: starting MDM again");
+    tracing::warn!("{why}: starting TDM again");
     // The AppImage file itself on Linux (this program sits in its temporary mount).
     #[cfg(windows)]
     let program = std::env::current_exe().ok();
@@ -1869,7 +1869,7 @@ fn start_again(why: &str) {
             .ok()
     });
     if started.is_none() {
-        tracing::error!("MDM couldn't start again");
+        tracing::error!("TDM couldn't start again");
     }
     crate::crash::clean_exit();
     // The window thread may be stuck in the driver: end at once, without unwinding.
@@ -1911,11 +1911,11 @@ fn pacing_known(cc: &eframe::CreationContext<'_>) {
     };
     if gl && swaps == Swaps::MainOnly {
         tracing::info!(
-            "frame pacing ({vendor}, {system}): only the main window waits for the screen's refresh, while it's shown; while it isn't, MDM spaces the frames itself, {at_most} a second at most"
+            "frame pacing ({vendor}, {system}): only the main window waits for the screen's refresh, while it's shown; while it isn't, TDM spaces the frames itself, {at_most} a second at most"
         );
     } else {
         tracing::info!(
-            "frame pacing ({vendor}, {system}): frames don't wait for the screen's refresh; MDM spaces them itself, {at_most} a second at most"
+            "frame pacing ({vendor}, {system}): frames don't wait for the screen's refresh; TDM spaces them itself, {at_most} a second at most"
         );
     }
 }
@@ -2990,7 +2990,7 @@ mod tests {
         // Mesa's own DLLs count as OpenGL's driver in a freeze's or a crash's stack.
         let stack = [
             Some("libgallium_wgl.dll"),
-            Some("misterdownloadmanager.exe"),
+            Some("tufandownloadmanager.exe"),
         ];
         assert_eq!(
             gl_driver_frame(stack, None).as_deref(),
@@ -3014,7 +3014,7 @@ mod tests {
     #[test]
     fn a_freeze_inside_an_opengl_driver() {
         let at = |modules: &[&'static str]| modules.iter().map(|m| Some(*m)).collect::<Vec<_>>();
-        let mdm = "misterdownloadmanager.exe";
+        let mdm = "tufandownloadmanager.exe";
         // Intel HD 5500 (#871), AMD (#860), Windows' own OpenGL showing a frame, NVIDIA: above
         // MDM's own code.
         for (stack, driver) in [
@@ -3066,7 +3066,7 @@ mod tests {
     /// anywhere else.
     #[test]
     fn a_crash_inside_an_opengl_driver() {
-        let mdm = "misterdownloadmanager.exe";
+        let mdm = "tufandownloadmanager.exe";
         let at = |modules: &[&'static str]| {
             modules
                 .iter()

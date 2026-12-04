@@ -213,7 +213,7 @@
 #. text in the Options window
 #. tooltip of "Don't show pop-ups while a full-screen app or presentation is running"
 #, machine
-	"Download complete" and the other windows Tufan Download Manager opens by itself wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when you're back. The windows you open yourself, and links from your browser, always show	전체 화면 게임, 앱 또는 비디오, 프레젠테이션 또는 잠금 화면이 켜져 있는 동안 MDM이 자체적으로 여는 "다운로드 완료" 및 기타 창은 대기하다가 사용자가 돌아오면 표시됩니다. 사용자가 직접 여는 창과 브라우저의 링크는 항상 표시됩니다.
+	"Download complete" and the other windows Tufan Download Manager opens by itself wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when you're back. The windows you open yourself, and links from your browser, always show	전체 화면 게임, 앱 또는 비디오, 프레젠테이션 또는 잠금 화면이 켜져 있는 동안 TDM이 자체적으로 여는 "다운로드 완료" 및 기타 창은 대기하다가 사용자가 돌아오면 표시됩니다. 사용자가 직접 여는 창과 브라우저의 링크는 항상 표시됩니다.
 #. text in the settings
 #. Options → DNS: a server address typed isn't an IP address; {what} is what was typed
 #, machine
@@ -302,7 +302,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	디브리드 서비스는 사용자의 유료 계정으로 파일 호스트의 링크를 다운로드하고 MDM에 직접 링크를 제공합니다. 본인 계정만 사용하세요. 계정이나 링크를 공유하면 서비스 약관을 위반하게 되며 계정이 정지될 수 있습니다. 브라우저에서 이미 시작된 다운로드는 그대로 유지됩니다.
+	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	디브리드 서비스는 사용자의 유료 계정으로 파일 호스트의 링크를 다운로드하고 TDM에 직접 링크를 제공합니다. 본인 계정만 사용하세요. 계정이나 링크를 공유하면 서비스 약관을 위반하게 되며 계정이 정지될 수 있습니다. 브라우저에서 이미 시작된 다운로드는 그대로 유지됩니다.
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -324,7 +324,7 @@
 #. message or event log entry in the main window
 #. event log, at start: MDM was closed while this download was being moved to another folder; {folder} is where its file is now
 #, machine
-	A move was cut short when Tufan Download Manager closed: the download is in {folder}	MDM이 닫혀 이동이 중단되었습니다. 다운로드는 {folder}에 있습니다.
+	A move was cut short when Tufan Download Manager closed: the download is in {folder}	TDM이 닫혀 이동이 중단되었습니다. 다운로드는 {folder}에 있습니다.
 #. text in the settings
 #. Options → DNS: the NextDNS configuration ID typed isn't one
 #, machine
@@ -534,7 +534,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): a magnet link or .torrent file was added; MDM reads the torrent's files first
 #, machine
-	Added. Tufan Download Manager is reading the torrent: it joins the list in a moment.	추가됨. MDM이 토렌트를 읽는 중입니다. 잠시 후 목록에 추가됩니다.
+	Added. Tufan Download Manager is reading the torrent: it joins the list in a moment.	추가됨. TDM이 토렌트를 읽는 중입니다. 잠시 후 목록에 추가됩니다.
 #. text in preview.rs
 #. label in the preview pane: when the download was added to the list
 #, machine
@@ -611,7 +611,7 @@
 	All the uploader's	업로더의 모든 자막
 #. text in helpers.rs
 #, machine
-	All three are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.	세 가지 모두 오픈 소스입니다. MDM은 자체 다운로더로 공식 릴리스에서 파일을 가져오고, 실행하기 전에 각 파일의 서명을 확인합니다. 한 번에 약 140MB입니다.
+	All three are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 140 MB, once.	세 가지 모두 오픈 소스입니다. TDM은 자체 다운로더로 공식 릴리스에서 파일을 가져오고, 실행하기 전에 각 파일의 서명을 확인합니다. 한 번에 약 140MB입니다.
 #. text in cnl.rs
 #. button in the Click'n'Load window: let this site send links (remembered)
 #, machine
@@ -931,7 +931,7 @@
 	Bosnia and Herzegovina	보스니아 헤르체고비나
 #. text in helpers.rs
 #, machine
-	Both are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	둘 다 오픈 소스입니다. MDM은 자체 다운로더로 공식 릴리스에서 가져오며 실행하기 전에 각 파일의 서명을 확인합니다. 약 100MB, 한 번.
+	Both are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 100 MB, once.	둘 다 오픈 소스입니다. TDM은 자체 다운로더로 공식 릴리스에서 가져오며 실행하기 전에 각 파일의 서명을 확인합니다. 약 100MB, 한 번.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1134,15 +1134,15 @@
 #. text in the Options window
 #. tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
 #, machine
-	Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	선택하면 Tufan Download Manager 아이콘을 클릭할 때 일시 중지 및 취소 옵션과 함께 다운로드 중인 항목이 표시되고, 두 번 클릭하면 창이 열립니다. 선택하지 않으면 클릭할 때 창이 표시되거나 숨겨집니다.
+	Checked, a click on TDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	선택하면 Tufan Download Manager 아이콘을 클릭할 때 일시 중지 및 취소 옵션과 함께 다운로드 중인 항목이 표시되고, 두 번 클릭하면 창이 열립니다. 선택하지 않으면 클릭할 때 창이 표시되거나 숨겨집니다.
 #. text in the Options window
 #. tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
-	Checked, closing the window keeps Tufan Download Manager running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits Tufan Download Manager	이 옵션을 선택하면 창을 닫아도 MDM이 계속 실행됩니다. 사용 가능한 경우 알림 영역으로 숨겨지거나, 그렇지 않으면 작업 표시줄로 최소화되고 다운로드는 계속됩니다. 선택하지 않으면 창을 닫을 때 MDM이 종료됩니다.
+	Checked, closing the window keeps Tufan Download Manager running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits Tufan Download Manager	이 옵션을 선택하면 창을 닫아도 TDM이 계속 실행됩니다. 사용 가능한 경우 알림 영역으로 숨겨지거나, 그렇지 않으면 작업 표시줄로 최소화되고 다운로드는 계속됩니다. 선택하지 않으면 창을 닫을 때 TDM이 종료됩니다.
 #. text in the Options window
 #. tooltip of "Keep private-window downloads in the list": checked, downloads from a browser's private (incognito) window are saved in the list and survive MDM closing or restarting; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved.
 #, machine
-	Checked, downloads from a browser's private window are saved in the list and are still there when Tufan Download Manager restarts; unchecked, they are kept in memory only and are gone when Tufan Download Manager closes. Their cookies are never saved	선택하면 브라우저의 개인 정보 보호 창에서 다운로드한 파일이 목록에 저장되고 MDM을 다시 시작해도 유지됩니다. 선택하지 않으면 메모리에만 보관되며 MDM을 닫으면 사라집니다. 쿠키는 저장되지 않습니다.
+	Checked, downloads from a browser's private window are saved in the list and are still there when Tufan Download Manager restarts; unchecked, they are kept in memory only and are gone when Tufan Download Manager closes. Their cookies are never saved	선택하면 브라우저의 개인 정보 보호 창에서 다운로드한 파일이 목록에 저장되고 TDM을 다시 시작해도 유지됩니다. 선택하지 않으면 메모리에만 보관되며 TDM을 닫으면 사라집니다. 쿠키는 저장되지 않습니다.
 #. message or event log entry in the main window
 #. event log entry after Recheck: {have} and {total} are sizes ("1.2 GB of 4 GB there")
 #, machine
@@ -1439,7 +1439,7 @@
 #. text in helpers.rs
 #. Helpers: the last update check failed (no network...); MDM checks again later by itself
 #, machine
-	Couldn't check for updates: Tufan Download Manager tries again later	업데이트를 확인할 수 없음: MDM이 나중에 다시 시도합니다.
+	Couldn't check for updates: Tufan Download Manager tries again later	업데이트를 확인할 수 없음: TDM이 나중에 다시 시도합니다.
 #. text in extracting archives (a download's log, the Archive password window)
 #. in a download's log: {name} is the archive's file name, {why} the reason
 #. {name} = a file name (keep the braces as they are)
@@ -1479,13 +1479,13 @@
 	Customize "Download progress" dialog	"다운로드 진행률" 대화 상자 사용자 지정
 #. text in the Options window
 #, machine
-	Customize keys to prevent or force downloading with Tufan Download Manager	MDM으로 다운로드를 차단하거나 강제하는 키 사용자 지정
+	Customize keys to prevent or force downloading with TDM	TDM으로 다운로드를 차단하거나 강제하는 키 사용자 지정
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager Download panels in browsers	브라우저의 Tufan Download Manager 다운로드 패널 사용자 지정
+	Customize TDM download panels in browsers	브라우저의 Tufan Download Manager 다운로드 패널 사용자 지정
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager menu items in context menu of browsers	브라우저의 상황에 맞는 메뉴에서 Tufan Download Manager 메뉴 항목 사용자 지정
+	Customize TDM menu items in browser context menus	브라우저의 상황에 맞는 메뉴에서 Tufan Download Manager 메뉴 항목 사용자 지정
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1695,7 +1695,7 @@
 #. text in the Options window
 #. Options, Downloads, under "Show download complete dialog": snoozed with "Until MDM restarts"
 #, machine
-	Download complete is snoozed until Tufan Download Manager restarts	MDM을 다시 시작할 때까지 다운로드 완료 알림 일시 중지됨
+	Download complete is snoozed until Tufan Download Manager restarts	TDM을 다시 시작할 때까지 다운로드 완료 알림 일시 중지됨
 #. text in the Options window
 #. Options, Downloads, under "Show download complete dialog": {time} when the snooze ends, like "14:30"
 #. {time} = a time of day (keep the braces as they are)
@@ -1820,11 +1820,11 @@
 #. Video helpers: MDM's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading MDM's own copy...	Tufan Download Manager자체 복사본 다운로드 중...
+	Downloading TDM's own copy...	Tufan Download Manager자체 복사본 다운로드 중...
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
 #, machine
-	Downloading MDM's own copy... {percent}%	Tufan Download Manager자체 복사본 다운로드 중... {percent}%
+	Downloading TDM's own copy... {percent}%	Tufan Download Manager자체 복사본 다운로드 중... {percent}%
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1862,7 +1862,7 @@
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after Tufan Download Manager restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	브라우저의 비공개 창에서 다운로드한 파일은 MDM을 다시 시작한 후에도 다른 파일과 마찬가지로 Tufan Download Manager 목록에 유지됩니다. 쿠키는 저장되지 않습니다. 메모리에만 보관하려면 {options} → {general} → {checkbox}의 선택을 취소하세요.
+	Downloads from a browser's private window stay in TDM's list like any other, also after TDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	브라우저의 비공개 창에서 다운로드한 파일은 TDM을 다시 시작한 후에도 다른 파일과 마찬가지로 Tufan Download Manager 목록에 유지됩니다. 쿠키는 저장되지 않습니다. 메모리에만 보관하려면 {options} → {general} → {checkbox}의 선택을 취소하세요.
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -1893,14 +1893,14 @@
 	Drag the file into a folder or an app	파일을 폴더나 앱으로 끌어다 놓기
 #. message or event log entry in the main window
 #, machine
-	Dragged out of Download complete and moved to a place Tufan Download Manager couldn't learn	다운로드 완료 목록에서 끌어내 MDM이 알 수 없는 위치로 이동했습니다.
+	Dragged out of Download complete and moved to a place Tufan Download Manager couldn't learn	다운로드 완료 목록에서 끌어내 TDM이 알 수 없는 위치로 이동했습니다.
 #. message or event log entry in the main window
 #, machine
 	Dragged out of Download complete and moved to {folder}	다운로드 완료 목록에서 끌어내 {folder}로 이동했습니다.
 #. message or event log entry in the main window
 #. a download's note: its file was dragged out of the download list and moved somewhere MDM can't tell (a program took it, the Recycle Bin)
 #, machine
-	Dragged out of the list and moved to a place Tufan Download Manager couldn't learn	목록에서 끌어내어 MDM이 알 수 없는 위치로 이동됨
+	Dragged out of the list and moved to a place Tufan Download Manager couldn't learn	목록에서 끌어내어 TDM이 알 수 없는 위치로 이동됨
 #. message or event log entry in the main window
 #. a download's note: its file was dragged out of the download list and moved to that folder
 #, machine
@@ -2401,7 +2401,7 @@
 #. text in the download list (sizes, speeds, status)
 #. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and it is in memory only, gone from the list when MDM closes
 #, machine
-	From a private window: in memory only, gone from the list when Tufan Download Manager closes	개인 정보 보호 창에서: 메모리에만 저장되며 MDM이 닫히면 목록에서 사라집니다.
+	From a private window: in memory only, gone from the list when Tufan Download Manager closes	개인 정보 보호 창에서: 메모리에만 저장되며 TDM이 닫히면 목록에서 사라집니다.
 #. text in the download list (sizes, speeds, status)
 #. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and MDM's list keeps it after a restart (Options → General → Keep private-window downloads in the list)
 #, machine
@@ -2823,7 +2823,7 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
-	it is not an archive Tufan Download Manager extracts	MDM이 추출할 수 있는 압축 파일이 아닙니다.
+	it is not an archive Tufan Download Manager extracts	TDM이 추출할 수 있는 압축 파일이 아닙니다.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2929,7 +2929,7 @@
 #. text in helpers.rs
 #. Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 #, machine
-	Keep MDM's helpers up to date automatically	Tufan Download Manager도우미를 자동으로 최신 상태로 유지
+	Keep TDM's helpers up to date automatically	Tufan Download Manager도우미를 자동으로 최신 상태로 유지
 #. message or event log entry in the main window; text in the Options window
 #. checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
 #, machine
@@ -3026,7 +3026,7 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control Tufan Download Manager	로컬 네트워크의 휴대폰 및 컴퓨터가 MDM을 제어하도록 허용
+	Let phones and computers on the local network control Tufan Download Manager	로컬 네트워크의 휴대폰 및 컴퓨터가 TDM을 제어하도록 허용
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -3258,7 +3258,7 @@
 #. text in the Add torrent window
 #. Torrent settings: the hover text of "Connect over uTP too (UDP)"
 #, machine
-	Many peers take only uTP. Without it, Tufan Download Manager can't reach them.	많은 피어가 uTP만 사용합니다. uTP가 없으면 MDM이 해당 피어에 연결할 수 없습니다.
+	Many peers take only uTP. Without it, Tufan Download Manager can't reach them.	많은 피어가 uTP만 사용합니다. uTP가 없으면 TDM이 해당 피어에 연결할 수 없습니다.
 #. checkbox in the Add torrent window
 #. Torrent settings: ask the router (UPnP) to forward the port
 #, machine
@@ -3320,89 +3320,89 @@
 #. text in the Options window
 #. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
 #, machine
-	Tufan Download Manager can't be reached on the network now: Options → Remote says why.	MDM에 네트워크에서 연결할 수 없습니다. 옵션 → 원격에서 이유를 확인하세요.
+	Tufan Download Manager can't be reached on the network now: Options → Remote says why.	TDM에 네트워크에서 연결할 수 없습니다. 옵션 → 원격에서 이유를 확인하세요.
 #. text in remote.rs
 #. remote control page (on a phone): the address typed isn't one MDM downloads (not http, https, ftp or magnet)
 #, machine
-	Tufan Download Manager cannot download this address.	MDM이 이 주소를 다운로드할 수 없습니다.
+	Tufan Download Manager cannot download this address.	TDM이 이 주소를 다운로드할 수 없습니다.
 #. text in remote.rs
 #. remote control page (on a phone): adding a download failed
 #, machine
-	Tufan Download Manager could not add it.	MDM이 추가할 수 없습니다.
+	Tufan Download Manager could not add it.	TDM이 추가할 수 없습니다.
 #. text in remote.rs
 #. remote control page (on a phone): an action failed
 #, machine
-	Tufan Download Manager could not do it.	MDM이 수행할 수 없습니다.
+	Tufan Download Manager could not do it.	TDM이 수행할 수 없습니다.
 #. text in torrent downloads
 #. question before starting/resuming a torrent that would modify files MDM did not create; Yes authorizes writes, No leaves files unchanged
 #, machine
-	Tufan Download Manager didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?	MDM이 이 파일을 만들지 않았습니다. 토렌트를 시작하면 파일 크기가 조정되고 내용이 바뀔 수 있으며, 선택하지 않은 파일도 조각을 공유할 수 있습니다. 이 토렌트에 사용하시겠습니까?
+	Tufan Download Manager didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?	TDM이 이 파일을 만들지 않았습니다. 토렌트를 시작하면 파일 크기가 조정되고 내용이 바뀔 수 있으며, 선택하지 않은 파일도 조각을 공유할 수 있습니다. 이 토렌트에 사용하시겠습니까?
 #. text in remote.rs
 #. remote control page (on a phone): MDM can't be reached while pairing
 #, machine
-	Tufan Download Manager does not answer. Check that it is running and on the same network.	MDM이 응답하지 않습니다. 실행 중이고 동일한 네트워크에 있는지 확인하세요.
+	Tufan Download Manager does not answer. Check that it is running and on the same network.	TDM이 응답하지 않습니다. 실행 중이고 동일한 네트워크에 있는지 확인하세요.
 #. text in remote.rs
 #. remote control page (on a phone): MDM can't be reached now; the page keeps trying by itself
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Tufan Download Manager does not answer. Trying again...	MDM이 응답하지 않습니다. 다시 시도 중...
+	Tufan Download Manager does not answer. Trying again...	TDM이 응답하지 않습니다. 다시 시도 중...
 #. text in helpers.rs
 #. Video helpers: MDM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
 #, machine
-	Tufan Download Manager has no copy for this system: install it, or use another program	MDM에는 이 시스템용 복사본이 없습니다. 설치하거나 다른 프로그램을 사용하세요.
+	Tufan Download Manager has no copy for this system: install it, or use another program	TDM에는 이 시스템용 복사본이 없습니다. 설치하거나 다른 프로그램을 사용하세요.
 #. text in helpers.rs
 #. Video helpers: MDM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
 #, machine
-	Tufan Download Manager has no copy for this system: install Node.js or Deno, or use another program	MDM에 이 시스템용 복사본이 없습니다: Node.js 또는 Deno를 설치하거나 다른 프로그램을 사용하세요.
+	Tufan Download Manager has no copy for this system: install Node.js or Deno, or use another program	TDM에 이 시스템용 복사본이 없습니다: Node.js 또는 Deno를 설치하거나 다른 프로그램을 사용하세요.
 #. text in softgl.rs
 #, machine
-	Tufan Download Manager has no data folder	MDM에 데이터 폴더가 없습니다.
+	Tufan Download Manager has no data folder	TDM에 데이터 폴더가 없습니다.
 #. text in remote.rs
 #. remote control page (on a phone): no pairing code is shown in MDM; "Pair a device" is MDM's button
 #, machine
-	Tufan Download Manager shows no code now. Click Pair a device there first.	MDM에 코드가 표시되지 않습니다. 먼저 '장치 페어링'을 클릭하세요.
+	Tufan Download Manager shows no code now. Click Pair a device there first.	TDM에 코드가 표시되지 않습니다. 먼저 '장치 페어링'을 클릭하세요.
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked ffmpeg builds can't be read ({detail})	MDM의 확인된 ffmpeg 빌드 목록을 읽을 수 없습니다({detail})
+	TDM's list of checked ffmpeg builds can't be read ({detail})	TDM의 확인된 ffmpeg 빌드 목록을 읽을 수 없습니다({detail})
 #. text in errors.rs
 #. error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked ffmpeg builds could not be downloaded: {error}	MDM의 확인된 ffmpeg 빌드 목록을 다운로드할 수 없습니다: {error}
+	TDM's list of checked ffmpeg builds could not be downloaded: {error}	TDM의 확인된 ffmpeg 빌드 목록을 다운로드할 수 없습니다: {error}
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked ffmpeg builds has none for this computer	MDM의 확인된 ffmpeg 빌드 목록에 이 컴퓨터에 맞는 빌드가 없습니다.
+	TDM's list of checked ffmpeg builds has none for this computer	TDM의 확인된 ffmpeg 빌드 목록에 이 컴퓨터에 맞는 빌드가 없습니다.
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	MDM의 확인된 ffmpeg 빌드 목록이 이미 사용된 목록보다 오래되어 ffmpeg를 설치하지 않았습니다.
+	TDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	TDM의 확인된 ffmpeg 빌드 목록이 이미 사용된 목록보다 오래되어 ffmpeg를 설치하지 않았습니다.
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed	MDM의 확인된 ffmpeg 빌드 목록이 Tufan Download Manager 키로 서명되지 않아 ffmpeg를 설치하지 않았습니다.
+	TDM's list of checked ffmpeg builds isn't signed by TDM's key, so ffmpeg wasn't installed	TDM의 확인된 ffmpeg 빌드 목록이 Tufan Download Manager 키로 서명되지 않아 ffmpeg를 설치하지 않았습니다.
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked software renderers can't be read ({detail})	MDM에서 확인한 소프트웨어 렌더러 목록을 읽을 수 없습니다({detail}).
+	TDM's list of checked software renderers can't be read ({detail})	TDM에서 확인한 소프트웨어 렌더러 목록을 읽을 수 없습니다({detail}).
 #. text in errors.rs
 #. error installing Mesa's software renderer (it draws MDM's windows where there is no graphics card): MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked software renderers could not be downloaded: {error}	MDM에서 확인한 소프트웨어 렌더러 목록을 다운로드할 수 없습니다: {error}
+	TDM's list of checked software renderers could not be downloaded: {error}	TDM에서 확인한 소프트웨어 렌더러 목록을 다운로드할 수 없습니다: {error}
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked software renderers has none for this computer	MDM에서 확인한 소프트웨어 렌더러 목록에 이 컴퓨터에 맞는 항목이 없습니다.
+	TDM's list of checked software renderers has none for this computer	TDM에서 확인한 소프트웨어 렌더러 목록에 이 컴퓨터에 맞는 항목이 없습니다.
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked software renderers is older than one already used, so nothing was installed	MDM에서 확인한 소프트웨어 렌더러 목록이 이미 사용된 목록보다 오래되어 아무것도 설치되지 않았습니다.
+	TDM's list of checked software renderers is older than one already used, so nothing was installed	TDM에서 확인한 소프트웨어 렌더러 목록이 이미 사용된 목록보다 오래되어 아무것도 설치되지 않았습니다.
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed	MDM에서 확인한 소프트웨어 렌더러 목록이 Tufan Download Manager 키로 서명되지 않아 아무것도 설치되지 않았습니다.
+	TDM's list of checked software renderers isn't signed by TDM's key, so nothing was installed	TDM에서 확인한 소프트웨어 렌더러 목록이 Tufan Download Manager 키로 서명되지 않아 아무것도 설치되지 않았습니다.
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 #, machine
@@ -3427,7 +3427,7 @@
 #. text in softgl.rs
 #. the software renderer's window, once Mesa's llvmpipe is downloaded and checked
 #, machine
-	Mesa's software renderer is installed. Tufan Download Manager draws with it from its next start.	Mesa 소프트웨어 렌더러가 설치되었습니다. 다음 시작부터 MDM이 이를 사용하여 그립니다.
+	Mesa's software renderer is installed. Tufan Download Manager draws with it from its next start.	Mesa 소프트웨어 렌더러가 설치되었습니다. 다음 시작부터 TDM이 이를 사용하여 그립니다.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3785,7 +3785,7 @@
 #. text in extension.rs
 #. a check of Test browser integration (Linux, macOS): MDM found no browser it can connect to (one installed as a Flatpak isn't found)
 #, machine
-	No browser Tufan Download Manager can connect to was found	MDM이 연결할 수 있는 브라우저를 찾을 수 없습니다.
+	No browser Tufan Download Manager can connect to was found	TDM이 연결할 수 있는 브라우저를 찾을 수 없습니다.
 #. text in extension.rs
 #. a check of Test browser integration: no browser's extension has reached MDM
 #, machine
@@ -3851,7 +3851,7 @@
 #. the software renderer's window, offered once at a start where Windows' own software renderer (WARP, keep the name) draws MDM because no graphics card has a driver for it; llvmpipe (keep the name) is Mesa's software renderer; {size} = its download's size (e.g. 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
-	No graphics card here has a driver Tufan Download Manager can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? Tufan Download Manager draws with it from its next start.	여기에 MDM이 그릴 수 있는 드라이버가 있는 그래픽 카드가 없어 Windows 소프트웨어 렌더러(WARP)가 창을 그리고 프로세서를 계속 사용합니다. Mesa 소프트웨어 렌더러(llvmpipe)는 훨씬 적은 리소스로 창을 그립니다. 한 번 다운로드하시겠습니까({size}, GitHub의 Mesa 빌드에서)? MDM은 다음 시작부터 이를 사용하여 그립니다.
+	No graphics card here has a driver Tufan Download Manager can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? Tufan Download Manager draws with it from its next start.	여기에 TDM이 그릴 수 있는 드라이버가 있는 그래픽 카드가 없어 Windows 소프트웨어 렌더러(WARP)가 창을 그리고 프로세서를 계속 사용합니다. Mesa 소프트웨어 렌더러(llvmpipe)는 훨씬 적은 리소스로 창을 그립니다. 한 번 다운로드하시겠습니까({size}, GitHub의 Mesa 빌드에서)? TDM은 다음 시작부터 이를 사용하여 그립니다.
 #. tooltip (why a control is greyed) in langpick.rs
 #. tooltip of the greyed OK button in the language picker
 #, machine
@@ -3900,7 +3900,7 @@
 #. text in the Options window
 #. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.	시스템 키링이 응답하지 않아 로그인 및 암호는 사용자만 읽을 수 있는 Tufan Download Manager 설정에 보관됩니다.
+	No system keyring answered, so sign-ins and passwords are kept in TDM's settings, which only you can read.	시스템 키링이 응답하지 않아 로그인 및 암호는 사용자만 읽을 수 있는 Tufan Download Manager 설정에 보관됩니다.
 #. text in the Add torrent window
 #. Add torrent: the title in the empty list of files, before a torrent is read
 #, machine
@@ -4076,7 +4076,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach MDM.	끔: 네트워크의 어떤 것도 MDM에 연결할 수 없습니다.
+	Off: nothing on the network can reach TDM.	끔: 네트워크의 어떤 것도 TDM에 연결할 수 없습니다.
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
 #, machine
@@ -4134,7 +4134,7 @@
 #. text in the Options window
 #. Archive passwords window: how the list is used
 #, machine
-	One password per line, tried in this order on an encrypted archive before Tufan Download Manager asks. The one that fits moves to the top.	한 줄에 암호 하나씩 입력합니다. MDM이 묻기 전에 암호화된 보관 파일에 이 순서대로 암호를 시도합니다. 일치하는 암호는 맨 위로 이동합니다.
+	One password per line, tried in this order on an encrypted archive before Tufan Download Manager asks. The one that fits moves to the top.	한 줄에 암호 하나씩 입력합니다. TDM이 묻기 전에 암호화된 보관 파일에 이 순서대로 암호를 시도합니다. 일치하는 암호는 맨 위로 이동합니다.
 #. option (radio button) in the Scheduler window
 #, machine
 	One-time downloading	일회성 다운로드
@@ -4161,7 +4161,7 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.	페어링된 장치만 모든 것을 보거나 변경할 수 있습니다. 처음에는 휴대폰 브라우저가 Tufan Download Manager 자체 인증서에 대해 경고합니다. 지문은 위에 있는 것입니다.
+	Only paired devices see or change anything. The first time, the phone's browser warns about TDM's own certificate: its fingerprint is the one above.	페어링된 장치만 모든 것을 보거나 변경할 수 있습니다. 처음에는 휴대폰 브라우저가 Tufan Download Manager 자체 인증서에 대해 경고합니다. 지문은 위에 있는 것입니다.
 #. text in playlistdlg.rs
 #. in Download video, a list longer than MDM lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
@@ -5123,19 +5123,19 @@
 #. message or event log entry in the main window
 #. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries it again once the graphics driver is updated
 #, machine
-	Since {date}: Tufan Download Manager tries it again after a driver update	{date}부터: 드라이버 업데이트 후 MDM이 다시 시도합니다.
+	Since {date}: Tufan Download Manager tries it again after a driver update	{date}부터: 드라이버 업데이트 후 TDM이 다시 시도합니다.
 #. message or event log entry in the main window
 #. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries that graphics system again when it next starts
 #, machine
-	Since {date}: Tufan Download Manager tries it again at its next start	{date}부터: 다음 시작 시 MDM이 다시 시도합니다.
+	Since {date}: Tufan Download Manager tries it again at its next start	{date}부터: 다음 시작 시 TDM이 다시 시도합니다.
 #. message or event log entry in the main window
 #. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again
 #, machine
-	Since {date}: Tufan Download Manager tries it again on {retry}	{date}부터: {retry}에 MDM이 다시 시도합니다.
+	Since {date}: Tufan Download Manager tries it again on {retry}	{date}부터: {retry}에 TDM이 다시 시도합니다.
 #. message or event log entry in the main window
 #. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again, unless the graphics driver is updated before
 #, machine
-	Since {date}: Tufan Download Manager tries it again on {retry}, or after a driver update	{date}부터: {retry}에 또는 드라이버 업데이트 후 MDM이 다시 시도합니다.
+	Since {date}: Tufan Download Manager tries it again on {retry}, or after a driver update	{date}부터: {retry}에 또는 드라이버 업데이트 후 TDM이 다시 시도합니다.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -5184,7 +5184,7 @@
 	Sites Logins	사이트 로그인
 #. text in helpers.rs
 #, machine
-	Sites send their best quality as separate video and audio, and ffmpeg joins them. On this system Tufan Download Manager uses yours: install ffmpeg with your package manager.	사이트는 최고의 품질을 별도의 비디오 및 오디오로 보내고, ffmpeg가 이를 결합합니다. 이 시스템에서 MDM은 사용자의 것을 사용합니다. 패키지 관리자로 ffmpeg를 설치하세요.
+	Sites send their best quality as separate video and audio, and ffmpeg joins them. On this system Tufan Download Manager uses yours: install ffmpeg with your package manager.	사이트는 최고의 품질을 별도의 비디오 및 오디오로 보내고, ffmpeg가 이를 결합합니다. 이 시스템에서 TDM은 사용자의 것을 사용합니다. 패키지 관리자로 ffmpeg를 설치하세요.
 #. text in helpers.rs
 #, machine
 	Sites send their best quality as separate video and audio. ffmpeg puts them together into one file that plays anywhere.	사이트는 최고의 품질을 별도의 비디오 및 오디오로 보냅니다. ffmpeg는 이를 어디서든 재생할 수 있는 하나의 파일로 결합합니다.
@@ -5655,7 +5655,7 @@
 #. in Download video, on 32-bit Windows (no button: no ffmpeg build MDM can check exists for it); Helpers... is the button below
 #. the trailing ... means it is still going on: keep it
 #, machine
-	The best qualities, MP3, Opus and FLAC need ffmpeg, which Tufan Download Manager has no copy of for 32-bit Windows: choose your own with Helpers...	최고 품질(MP3, Opus, FLAC)은 ffmpeg가 필요하지만, MDM에는 32비트 Windows용 복사본이 없습니다. 도우미에서 직접 선택하세요...
+	The best qualities, MP3, Opus and FLAC need ffmpeg, which Tufan Download Manager has no copy of for 32-bit Windows: choose your own with Helpers...	최고 품질(MP3, Opus, FLAC)은 ffmpeg가 필요하지만, TDM에는 32비트 Windows용 복사본이 없습니다. 도우미에서 직접 선택하세요...
 #. text in the Download video window
 #. in Download video, on macOS and Linux (no button: the system installs it)
 #, machine
@@ -5770,7 +5770,7 @@
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	The download list could not be saved: {error}. Changes are kept while Tufan Download Manager runs.	다운로드 목록을 저장할 수 없습니다. {error}. MDM이 실행되는 동안 변경 사항이 유지됩니다.
+	The download list could not be saved: {error}. Changes are kept while Tufan Download Manager runs.	다운로드 목록을 저장할 수 없습니다. {error}. TDM이 실행되는 동안 변경 사항이 유지됩니다.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Tufan Download Manager is a modern, powerful, and easy-to-use download manager designed to organize and accelerate your downloads. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.	이미 알고 있는 다운로드 관리자를 더 빠르게 재구축했습니다. GNU GPL 버전 3 이상에 따라 무료 오픈 소스입니다. 비디오는 yt-dlp로 찾고, 토렌트는 librqbit에서 실행됩니다.
@@ -5780,14 +5780,14 @@
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed	다운로드한 ffmpeg가 MDM의 확인된 빌드 목록에 있는 빌드가 아니어서 설치하지 않았습니다.
+	the downloaded ffmpeg isn't the build TDM's list of checked builds names, so it wasn't installed	다운로드한 ffmpeg가 TDM의 확인된 빌드 목록에 있는 빌드가 아니어서 설치하지 않았습니다.
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	다운로드한 프로그램이 서명된 체크섬과 일치하지 않습니다.
 #. text in errors.rs
 #. error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed	다운로드한 소프트웨어 렌더러가 MDM의 확인된 빌드 목록에 있는 빌드가 아니므로 설치되지 않았습니다.
+	the downloaded software renderer isn't the build TDM's list of checked builds names, so it wasn't installed	다운로드한 소프트웨어 렌더러가 TDM의 확인된 빌드 목록에 있는 빌드가 아니므로 설치되지 않았습니다.
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5993,7 +5993,7 @@
 #. text in errors.rs
 #. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
 #, machine
-	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	사이트에서 파일 대신 웹 페이지(대기 페이지, CAPTCHA 또는 로그인)를 보냈습니다. 브라우저에서 링크를 열고 완료하면 다운로드가 MDM으로 돌아옵니다.
+	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	사이트에서 파일 대신 웹 페이지(대기 페이지, CAPTCHA 또는 로그인)를 보냈습니다. 브라우저에서 링크를 열고 완료하면 다운로드가 TDM으로 돌아옵니다.
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
@@ -6020,27 +6020,27 @@
 	The site's certificate isn't trusted, by yt-dlp nor by this computer: an antivirus's web filter or a proxy that reads HTTPS may be in the way. Turn its HTTPS scanning off, or add its certificate to the computer's, then look the page up again.	yt-dlp와 이 컴퓨터 모두 사이트의 인증서를 신뢰하지 않습니다. 백신 프로그램의 웹 필터 또는 HTTPS를 읽는 프록시가 방해할 수 있습니다. HTTPS 검사를 끄거나 해당 인증서를 컴퓨터의 인증서 저장소에 추가한 다음 페이지를 다시 조회하세요.
 #. text in errors.rs
 #, machine
-	the site's security certificate expired on {date}, so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	사이트의 보안 인증서가 {date}에 만료되어 MDM이 실제 사이트인지 확인할 수 없습니다(브라우저에서도 경고합니다).
+	the site's security certificate expired on {date}, so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	사이트의 보안 인증서가 {date}에 만료되어 TDM이 실제 사이트인지 확인할 수 없습니다(브라우저에서도 경고합니다).
 #. text in errors.rs
 #. why a download failed: the site's security certificate (what proves a secure, HTTPS, site is the one it says) is past its end date. Browsers warn about the same site
 #, machine
-	the site's security certificate has expired, so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	사이트의 보안 인증서가 만료되어 MDM에서 실제 사이트인지 확인할 수 없습니다(브라우저에서도 경고합니다).
+	the site's security certificate has expired, so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	사이트의 보안 인증서가 만료되어 TDM에서 실제 사이트인지 확인할 수 없습니다(브라우저에서도 경고합니다).
 #. text in errors.rs
 #. why a download failed: the site's security certificate was made for other site names than the one in the address
 #, machine
-	the site's security certificate is for another site name, so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	사이트의 보안 인증서가 다른 사이트 이름용이므로 MDM에서 실제 사이트인지 확인할 수 없습니다(브라우저에서도 경고합니다).
+	the site's security certificate is for another site name, so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	사이트의 보안 인증서가 다른 사이트 이름용이므로 TDM에서 실제 사이트인지 확인할 수 없습니다(브라우저에서도 경고합니다).
 #. text in errors.rs
 #. why a download failed: the site's security certificate is self-signed
 #, machine
-	the site's security certificate is self-signed, so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	사이트의 보안 인증서가 자체 서명되어 MDM이 실제 사이트인지 확인할 수 없습니다(브라우저에서도 경고합니다).
+	the site's security certificate is self-signed, so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	사이트의 보안 인증서가 자체 서명되어 TDM이 실제 사이트인지 확인할 수 없습니다(브라우저에서도 경고합니다).
 #. text in errors.rs
 #. why a download failed: the site's security certificate is made for other uses than a website (its "extended key usage" leaves out web servers)
 #, machine
-	the site's security certificate isn't made for websites, so Tufan Download Manager can't be sure it's the real site	사이트의 보안 인증서가 웹 사이트용으로 만들어지지 않아 MDM이 실제 사이트인지 확인할 수 없습니다.
+	the site's security certificate isn't made for websites, so Tufan Download Manager can't be sure it's the real site	사이트의 보안 인증서가 웹 사이트용으로 만들어지지 않아 TDM이 실제 사이트인지 확인할 수 없습니다.
 #. text in errors.rs
 #. why a download failed: the site's security certificate was signed by the site itself or by an issuer this computer doesn't trust. Browsers warn about the same site
 #, machine
-	the site's security certificate isn't trusted (it's self-signed or from an unknown issuer), so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	사이트의 보안 인증서를 신뢰할 수 없습니다(자체 서명되었거나 알 수 없는 발급자로부터 발급됨). MDM에서 실제 사이트인지 확인할 수 없습니다(브라우저에서도 경고합니다).
+	the site's security certificate isn't trusted (it's self-signed or from an unknown issuer), so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	사이트의 보안 인증서를 신뢰할 수 없습니다(자체 서명되었거나 알 수 없는 발급자로부터 발급됨). TDM에서 실제 사이트인지 확인할 수 없습니다(브라우저에서도 경고합니다).
 #. text in errors.rs
 #. why a download failed: the site's security certificate's validity hasn't begun; usually this computer's date or time is wrong
 #, machine
@@ -6048,11 +6048,11 @@
 #. text in errors.rs
 #. why a download failed: the site's security certificate was refused for another reason (a bad signature, a broken certificate)
 #, machine
-	the site's security certificate was refused, so Tufan Download Manager can't be sure it's the real site	사이트의 보안 인증서가 거부되어 MDM에서 실제 사이트인지 확인할 수 없습니다.
+	the site's security certificate was refused, so Tufan Download Manager can't be sure it's the real site	사이트의 보안 인증서가 거부되어 TDM에서 실제 사이트인지 확인할 수 없습니다.
 #. text in errors.rs
 #. why a download failed: the issuer of the site's security certificate took it back
 #, machine
-	the site's security certificate was revoked by its issuer, so Tufan Download Manager won't trust it	사이트의 보안 인증서가 발급자에 의해 취소되어 MDM에서 신뢰하지 않습니다.
+	the site's security certificate was revoked by its issuer, so Tufan Download Manager won't trust it	사이트의 보안 인증서가 발급자에 의해 취소되어 TDM에서 신뢰하지 않습니다.
 #. text in crashui.rs
 #. crash report window: the symbols couldn't be downloaded; the report still works
 #, machine
@@ -6060,7 +6060,7 @@
 #. text in the Options window
 #. Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and Tufan Download Manager doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.	시스템 키링이 잠겨 있고 MDM이 잠금을 해제하지 않으므로 로그인 및 암호는 사용자만 읽을 수 있는 Tufan Download Manager 설정에 보관됩니다.
+	The system keyring is locked and TDM doesn't unlock it, so sign-ins and passwords are kept in TDM's settings, which only you can read.	시스템 키링이 잠겨 있고 TDM이 잠금을 해제하지 않으므로 로그인 및 암호는 사용자만 읽을 수 있는 Tufan Download Manager 설정에 보관됩니다.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -6226,7 +6226,7 @@
 #. text in errors.rs
 #. why a file can't be taken out of a ZIP on its server (#1775): it is compressed with a method MDM doesn't unpack there; {method} is the method's name (BZIP2, LZMA, Deflate64…)
 #, machine
-	this file is packed in a way Tufan Download Manager can't unpack from the server ({method}): download the whole archive	이 파일은 MDM이 서버에서 압축을 풀 수 없는 방식으로 압축되어 있습니다({method}). 전체 아카이브를 다운로드하세요.
+	this file is packed in a way Tufan Download Manager can't unpack from the server ({method}): download the whole archive	이 파일은 TDM이 서버에서 압축을 풀 수 없는 방식으로 압축되어 있습니다({method}). 전체 아카이브를 다운로드하세요.
 #. text in remote.rs
 #. remote control page (on a phone): the file chosen is too large for a .torrent file
 #, machine
@@ -6264,7 +6264,7 @@
 #. text in errors.rs
 #. Zip preview (#1775): the address isn't a ZIP archive whose list of files MDM can read on the server
 #, machine
-	this isn't a ZIP archive Tufan Download Manager can look inside on the server: download the whole file	서버에서 MDM이 내부를 확인할 수 있는 ZIP 아카이브가 아닙니다. 전체 파일을 다운로드하세요.
+	this isn't a ZIP archive Tufan Download Manager can look inside on the server: download the whole file	서버에서 TDM이 내부를 확인할 수 있는 ZIP 아카이브가 아닙니다. 전체 파일을 다운로드하세요.
 #. text in playlistdlg.rs
 #. in Download video, a playlist or channel that lists no video
 #, machine
@@ -6381,7 +6381,7 @@
 #. message or event log entry in the main window
 #. event log: a torrent goes through the user's debrid account, not to peers; {service} its name ("Real-Debrid")
 #, machine
-	Through {service}: the service downloads the torrent, then Tufan Download Manager its files	{service}를 통해: 서비스가 토렌트를 다운로드한 다음 MDM이 해당 파일을 다운로드했습니다.
+	Through {service}: the service downloads the torrent, then Tufan Download Manager its files	{service}를 통해: 서비스가 토렌트를 다운로드한 다음 TDM이 해당 파일을 다운로드했습니다.
 #. text in the Scheduler window
 #, machine
 	Thursday	목요일
@@ -6629,7 +6629,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).	{page}에 이 코드를 입력하고 MDM을 허용하세요. 기다리는 중입니다(코드는 {time}에 만료됩니다).
+	Type this code at {page} and allow TDM; waiting for you (the code expires in {time}).	{page}에 이 코드를 입력하고 TDM을 허용하세요. 기다리는 중입니다(코드는 {time}에 만료됩니다).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -6687,7 +6687,7 @@
 #. text in finish.rs
 #. Snooze menu of the Download complete window: show no Download complete window until MDM is started again
 #, machine
-	Until Tufan Download Manager restarts	MDM을 다시 시작할 때까지
+	Until Tufan Download Manager restarts	TDM을 다시 시작할 때까지
 #. button in the Options window
 #. button (short): move the account up the list (accounts are asked in the list's order)
 #, machine
@@ -6768,13 +6768,13 @@
 #. text in helpers.rs
 #. Video helpers: button: go back to the copy MDM downloads and checks itself
 #, machine
-	Use MDM's own copy	Tufan Download Manager자체 복사본 사용
+	Use TDM's own copy	Tufan Download Manager자체 복사본 사용
 #. text in helpers.rs
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Use MDM's own copy of {name}	Tufan Download Manager자체 {name} 복사본 사용
+	Use TDM's own copy of {name}	Tufan Download Manager자체 {name} 복사본 사용
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 #, machine
@@ -7034,7 +7034,7 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.	Windows 자격 증명 관리자가 응답하지 않아 로그인 및 암호는 사용자 Windows 계정용으로 암호화된 Tufan Download Manager 설정에 보관됩니다.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in TDM's settings, encrypted for your Windows account.	Windows 자격 증명 관리자가 응답하지 않아 로그인 및 암호는 사용자 Windows 계정용으로 암호화된 Tufan Download Manager 설정에 보관됩니다.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -7070,7 +7070,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
-	Wrong code. Show a new code in Tufan Download Manager and try again.	잘못된 코드입니다. MDM에서 새 코드를 표시하고 다시 시도하세요.
+	Wrong code. Show a new code in Tufan Download Manager and try again.	잘못된 코드입니다. TDM에서 새 코드를 표시하고 다시 시도하세요.
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
@@ -7122,7 +7122,7 @@
 	Your browser	사용 중인 브라우저
 #. text in the Options window
 #, machine
-	Your default browser isn't one Tufan Download Manager knows: a current Chrome's User-Agent	기본 브라우저가 MDM이 아는 브라우저가 아닙니다. 현재 Chrome의 사용자 에이전트입니다.
+	Your default browser isn't one Tufan Download Manager knows: a current Chrome's User-Agent	기본 브라우저가 TDM이 아는 브라우저가 아닙니다. 현재 Chrome의 사용자 에이전트입니다.
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
@@ -7139,7 +7139,7 @@
 #. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest MDM can use
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Your own program ({version}) is too old: Tufan Download Manager needs {oldest} or newer	사용자 프로그램({version})이 너무 오래되었습니다. MDM에는 {oldest} 이상이 필요합니다.
+	Your own program ({version}) is too old: Tufan Download Manager needs {oldest} or newer	사용자 프로그램({version})이 너무 오래되었습니다. TDM에는 {oldest} 이상이 필요합니다.
 #. text in helpers.rs
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
@@ -7159,7 +7159,7 @@
 #. text in the Options window
 #. Options → Sites Logins → Use my yt-dlp config file: its tooltip
 #, machine
-	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Tufan Download Manager chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	yt-dlp는 자체 구성 파일도 읽습니다(Windows %APPDATA%\\yt-dlp\\config.txt, Linux 및 macOS ~/.config/yt-dlp/config). MDM이 선택하는 폴더, 이름, 품질이 여전히 우선하지만, 동영상을 건너뛰거나 필터링하는 옵션도 적용됩니다.
+	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Tufan Download Manager chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	yt-dlp는 자체 구성 파일도 읽습니다(Windows %APPDATA%\\yt-dlp\\config.txt, Linux 및 macOS ~/.config/yt-dlp/config). TDM이 선택하는 폴더, 이름, 품질이 여전히 우선하지만, 동영상을 건너뛰거나 필터링하는 옵션도 적용됩니다.
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
 #, machine
@@ -7269,7 +7269,7 @@
 #. text in the Options window
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
-	{device} is paired. It can control Tufan Download Manager now.	{device}이(가) 페어링되었습니다. 이제 MDM을 제어할 수 있습니다.
+	{device} is paired. It can control Tufan Download Manager now.	{device}이(가) 페어링되었습니다. 이제 TDM을 제어할 수 있습니다.
 #. text in remote.rs; text in traypanel.rs
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -7319,7 +7319,7 @@
 	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	{file}은(는) 주소 목록으로 사용하기에는 너무 큽니다({size}). 가져오기는 최대 {limit} 크기의 텍스트 파일, 웹 페이지 및 .ef2 내보내기를 읽습니다.
 #. text in a dialog box
 #, machine
-	{file} was moved elsewhere by dragging it out of MDM, and Tufan Download Manager couldn't learn where. Look for it where you dropped it.	{file}을(를) Tufan Download Manager 밖으로 끌어 다른 곳으로 옮겼지만 MDM에서 위치를 확인할 수 없습니다. 놓은 곳에서 찾아보세요.
+	{file} was moved elsewhere by dragging it out of TDM, and TDM couldn't learn where. Look for it where you dropped it.	{file}을(를) Tufan Download Manager 밖으로 끌어 다른 곳으로 옮겼지만 TDM에서 위치를 확인할 수 없습니다. 놓은 곳에서 찾아보세요.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -7331,7 +7331,7 @@
 #. text in torrent downloads
 #. said after Delete with files when some files stayed on the disk; {file} is the download's name; the files' paths follow it
 #, machine
-	{file}: these files stayed on the disk, because Tufan Download Manager didn't create them or another download uses them:	{file}: MDM이 만들지 않았거나 다른 다운로드에서 사용 중이므로 다음 파일이 디스크에 남아 있습니다:
+	{file}: these files stayed on the disk, because Tufan Download Manager didn't create them or another download uses them:	{file}: TDM이 만들지 않았거나 다른 다운로드에서 사용 중이므로 다음 파일이 디스크에 남아 있습니다:
 #. message or event log entry in the main window; text in the Link grabber window
 #. Link grabber's Source line, after where the links came from: a folder (an FTP folder, a web server's "Index of" page) held more files or subfolders than Link grabber lists; {folder} is its name, {n} how many of its files are listed (10,000)
 #. {n} = a number (keep the braces as they are)
@@ -7414,7 +7414,7 @@
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	{name} is a 7z or RAR archive. Tufan Download Manager extracts those with 7-Zip, which isn't installed.	{name}은 7z 또는 RAR 압축 파일입니다. MDM은 7-Zip으로 압축을 해제하지만, 7-Zip이 설치되어 있지 않습니다.
+	{name} is a 7z or RAR archive. Tufan Download Manager extracts those with 7-Zip, which isn't installed.	{name}은 7z 또는 RAR 압축 파일입니다. TDM은 7-Zip으로 압축을 해제하지만, 7-Zip이 설치되어 있지 않습니다.
 #. text in errors.rs
 #. error: a helper (yt-dlp, ffmpeg, gallery-dl, Node.js) is being downloaded already, by MDM's automatic update or another copy of MDM; {name} = its name
 #. {name} = a file name (keep the braces as they are)
@@ -7449,7 +7449,7 @@
 #. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one MDM can use
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
 #, machine
-	{name} {version} is too old: Tufan Download Manager needs {oldest} or newer	{name} {version}이(가) 너무 오래되었습니다. MDM에는 {oldest} 이상이 필요합니다.
+	{name} {version} is too old: Tufan Download Manager needs {oldest} or newer	{name} {version}이(가) 너무 오래되었습니다. TDM에는 {oldest} 이상이 필요합니다.
 #. message or event log entry in the main window
 #. a video's or gallery's log: it failed in a way that usually means yt-dlp (or gallery-dl) is out of date with the site; {name} = yt-dlp or gallery-dl, {version} = the version used
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -7507,7 +7507,7 @@
 #. text in helpers.rs
 #. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
 #, machine
-	{runtime}, MDM's earlier copy: Node.js takes its place at the next update	{runtime}, MDM의 이전 복사본: 다음 업데이트 시 Node.js로 대체됩니다.
+	{runtime}, TDM's earlier copy: Node.js takes its place at the next update	{runtime}, TDM의 이전 복사본: 다음 업데이트 시 Node.js로 대체됩니다.
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
@@ -7523,7 +7523,7 @@
 #. text in errors.rs
 #. a debrid service's error: too many requests; MDM waits and retries
 #, machine
-	{service} asks to slow down; Tufan Download Manager will try again in a minute	{service}에서 요청을 너무 많이 받아 속도를 늦춰 달라고 요청했습니다. MDM이 1분 후에 다시 시도합니다.
+	{service} asks to slow down; Tufan Download Manager will try again in a minute	{service}에서 요청을 너무 많이 받아 속도를 늦춰 달라고 요청했습니다. TDM이 1분 후에 다시 시도합니다.
 #. text in errors.rs
 #. a debrid service's error: it wants the user to allow this computer (it sent an email)
 #, machine
@@ -7533,7 +7533,7 @@
 	{service} can't get this torrent: nobody shares it, or its link can't be read	{service}에서 이 토렌트를 가져올 수 없습니다. 공유하는 사람이 없거나 링크를 읽을 수 없습니다.
 #. text in errors.rs
 #, machine
-	{service} can't reach this file host right now; Tufan Download Manager will try again later	{service}에서 현재 이 파일 호스트에 연결할 수 없습니다. MDM이 나중에 다시 시도합니다.
+	{service} can't reach this file host right now; Tufan Download Manager will try again later	{service}에서 현재 이 파일 호스트에 연결할 수 없습니다. TDM이 나중에 다시 시도합니다.
 #. text in errors.rs
 #. a torrent through a debrid service: a file ticked in Add torrent isn't among the files the service has, so nothing was downloaded (rather than every file); {service} its name, {file} the file's path in the torrent
 #, machine
@@ -7572,7 +7572,7 @@
 	{service}: this needs a premium account	{service}: 프리미엄 계정이 필요합니다.
 #. text in errors.rs
 #, machine
-	{service}: too many downloads at once through your account; Tufan Download Manager will try again	{service}: 계정을 통해 동시에 너무 많은 다운로드가 진행 중입니다. MDM이 다시 시도합니다.
+	{service}: too many downloads at once through your account; Tufan Download Manager will try again	{service}: 계정을 통해 동시에 너무 많은 다운로드가 진행 중입니다. TDM이 다시 시도합니다.
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up
 #, machine
@@ -7735,7 +7735,7 @@ extension	Add it from the Chrome Web Store	Chrome 웹 스토어에서 추가
 #. text in the browser extension
 #. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; MDM is the app's short name, keep it; short
 #, machine
-extension	Added to Tufan Download Manager	MDM에 추가됨
+extension	Added to Tufan	TDM에 추가됨
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 #, machine
@@ -7982,7 +7982,7 @@ extension	Forget	삭제
 #. text in the browser extension
 #. button on the download button over a video when the app didn't answer: opens the app's download page; MDM is the app's short name, keep it; very short
 #, machine
-extension	Get Tufan Download Manager	Tufan Download Manager받기
+extension	Get Tufan	Tufan Download Manager받기
 #. text in the browser extension
 #. the extension's description in the browser's list of extensions; keep the name Tufan Download Manager as it is
 #, machine
@@ -8106,7 +8106,7 @@ extension	Looking up took too long	찾는 데 시간이 너무 오래 걸렸습�
 #. text in the browser extension
 #. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
 #, machine
-extension	Tufan Download Manager didn't answer	MDM이 응답하지 않음
+extension	Tufan didn't answer	TDM이 응답하지 않음
 #. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 #, machine
@@ -8372,7 +8372,7 @@ extension	Send to Link grabber	링크 그래버로 보내기
 #. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Tufan Download Manager's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Sending to MDM...	MDM으로 보내는 중...
+extension	Sending to Tufan...	TDM으로 보내는 중...
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: downloads go to another Tufan Download Manager, a server, at this address; short
 #, machine
@@ -8449,7 +8449,7 @@ extension	Starting...	시작 중...
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
-extension	Support Tufan Download Manager	Tufan Download Manager지원
+extension	Support Tufan	Tufan Download Manager지원
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
 #, machine
@@ -8929,7 +8929,7 @@ menu	Aero	Aero
 #. menu command in the main window
 #. View → Draw with: a greyed note under the choices; the choice takes effect when MDM is started again
 #, machine
-menu	Applies the next time Tufan Download Manager starts	MDM을 다음에 시작할 때 적용됩니다.
+menu	Applies the next time Tufan Download Manager starts	TDM을 다음에 시작할 때 적용됩니다.
 #. menu command in the main window
 #. View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
 #, machine
@@ -9222,7 +9222,7 @@ menu	OpenGL froze inside the graphics driver here	OpenGL이 여기서 그래픽 
 #. menu command in the main window
 #. View → Draw with: a greyed note; this computer's OpenGL (its graphics driver) is too old, so MDM doesn't draw with it
 #, machine
-menu	OpenGL here is too old to draw Tufan Download Manager	이 컴퓨터의 OpenGL은 MDM을 그리기에는 너무 오래되었습니다.
+menu	OpenGL here is too old to draw Tufan Download Manager	이 컴퓨터의 OpenGL은 TDM을 그리기에는 너무 오래되었습니다.
 #. menu command in the main window
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window stayed empty for 10 seconds, so MDM started again another way
 #, machine
@@ -9316,7 +9316,7 @@ menu	Software (llvmpipe) draws from the next start	소프트웨어(llvmpipe)는 
 #. menu command in the main window
 #. View → Draw with: a greyed note; what draws the windows: Mesa's software renderer, llvmpipe (keep the name), because no graphics card here has a driver MDM can draw with
 #, machine
-menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	소프트웨어(llvmpipe): 여기에 MDM용 드라이버가 있는 그래픽 카드가 없습니다.
+menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	소프트웨어(llvmpipe): 여기에 TDM용 드라이버가 있는 그래픽 카드가 없습니다.
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9338,7 +9338,7 @@ menu	Stop Download	다운로드 중지
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &MDM	Tufan Download Manager&지원
+menu	Support Tufan Download Manager	Tufan Download Manager&지원
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

@@ -3279,7 +3279,7 @@ impl App {
             crate::i18n::fmt(
                 // i18n: the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
                 crate::i18n::t(
-                    "Downloads from a browser's private window stay in MDM's list like any other, also after MDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.",
+                    "Downloads from a browser's private window stay in TDM's list like any other, also after TDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.",
                 ),
                 &[
                     ("options", crate::i18n::t("Options")),
@@ -5669,7 +5669,7 @@ impl App {
         if self.hidden && self.tray_wait.is_none() && self.tray.as_ref().is_some_and(|t| t.rescue())
         {
             tracing::info!(
-                "hidden, and the shell has no tray icon of MDM's: back in the taskbar, minimized"
+                "hidden, and the shell has no tray icon of TDM's: back in the taskbar, minimized"
             );
             self.hidden = false;
             self.trim_when_hidden = None;
@@ -5778,7 +5778,7 @@ impl App {
             let taskbar = cfg!(not(target_os = "linux"));
             match crate::tray::on_close(quitting, keep, tray, icon, taskbar, dock) {
                 OnClose::Hide if dock => {
-                    tracing::info!("close: hidden; MDM's icon in the Dock brings it back");
+                    tracing::info!("close: hidden; TDM's icon in the Dock brings it back");
                     ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
                     self.hide_to_tray(ctx);
                 }
@@ -6345,7 +6345,7 @@ impl App {
                 (None, true) => item.note(crate::i18n::fmt(
                     // i18n: event log, at start: MDM was closed while this download was being moved to another folder; {folder} is where its file is now
                     crate::i18n::t(
-                        "A move was cut short when MDM closed: the download is in {folder}",
+                        "A move was cut short when Tufan Download Manager closed: the download is in {folder}",
                     ),
                     &[("folder", &folder)],
                 )),
@@ -7540,7 +7540,7 @@ impl App {
             item.note(crate::i18n::fmt(
                 // i18n: event log: a torrent goes through the user's debrid account, not to peers; {service} its name ("Real-Debrid")
                 crate::i18n::t(
-                    "Through {service}: the service downloads the torrent, then MDM its files",
+                    "Through {service}: the service downloads the torrent, then Tufan Download Manager its files",
                 ),
                 &[("service", service.name())],
             ));
@@ -8805,7 +8805,7 @@ impl App {
             .ok()
             .filter(tufan_engine::supported)
         else {
-            return fail("unsupported", "not an address MDM downloads");
+            return fail("unsupported", "not an address TDM downloads");
         };
         // Already in the list: no one at the computer to ask, so Options' choice, with "ask"
         // taken as "add it again" (under a numbered name).
@@ -9361,15 +9361,15 @@ impl App {
                     item.note(crate::i18n::fmt(note, &[("folder", &folder)]));
                 }
                 dialogs::DraggedOut::MovedAway => {
-                    tracing::info!("drag out: download {id}'s file moved where MDM can't follow");
+                    tracing::info!("drag out: download {id}'s file moved where TDM can't follow");
                     item.moved_away = true;
                     item.note(match dragged_from {
                         DraggedFrom::Complete => crate::i18n::t(
-                            "Dragged out of Download complete and moved to a place MDM couldn't learn",
+                            "Dragged out of Download complete and moved to a place Tufan Download Manager couldn't learn",
                         ),
                         DraggedFrom::List => crate::i18n::t(
                             // i18n: a download's note: its file was dragged out of the download list and moved somewhere MDM can't tell (a program took it, the Recycle Bin)
-                            "Dragged out of the list and moved to a place MDM couldn't learn",
+                            "Dragged out of the list and moved to a place Tufan Download Manager couldn't learn",
                         ),
                     });
                 }
@@ -10523,7 +10523,7 @@ impl App {
                                                     crate::i18n::mark("Tufan Download Manager"),
                             crate::i18n::fmt(
                                 crate::i18n::t(
-                                    "The download list could not be saved: {error}. Changes are kept while MDM runs.",
+                                    "The download list could not be saved: {error}. Changes are kept while Tufan Download Manager runs.",
                                 ),
                                 &[("error", &e)],
                             ),
@@ -10991,7 +10991,7 @@ impl App {
             items.push(Sep);
             // i18n: View → Draw with: a greyed note; what draws the windows: Mesa's software renderer, llvmpipe (keep the name), because no graphics card here has a driver MDM can draw with
             items.push(off(
-                "Software (llvmpipe): no graphics card here has a driver for MDM",
+                "Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager",
             ));
         } else if active.is_some_and(|a| a != chosen) || software {
             items.push(Sep);
@@ -11026,12 +11026,12 @@ impl App {
                 (None, None) if software => items.push(software_note),
                 (None, None) if unfit.is_some() => {}
                 // i18n: View → Draw with: a greyed note under the choices; the choice takes effect when MDM is started again
-                (None, None) => notes.push(off("Applies the next time MDM starts")),
+                (None, None) => notes.push(off("Applies the next time Tufan Download Manager starts")),
             }
             if let Some(why) = unfit {
                 notes.push(match why {
                     // i18n: View → Draw with: a greyed note; this computer's OpenGL (its graphics driver) is too old, so MDM doesn't draw with it
-                    Why::TooOld => off("OpenGL here is too old to draw MDM"),
+                    Why::TooOld => off("OpenGL here is too old to draw Tufan Download Manager"),
                     // i18n: View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window froze inside the graphics card's driver while OpenGL drew
                     Why::FrozeInDriver => off("OpenGL froze inside the graphics driver here"),
                     // i18n: View → Draw with: a greyed note; why MDM no longer draws with OpenGL: MDM crashed inside the graphics card's driver while OpenGL drew ("its": OpenGL's)
@@ -11102,15 +11102,15 @@ impl App {
         };
         let template = match (a.next_start, a.at, a.on_update) {
             // i18n: View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries that graphics system again when it next starts
-            (true, ..) => t("Since {date}: MDM tries it again at its next start"),
+            (true, ..) => t("Since {date}: Tufan Download Manager tries it again at its next start"),
             (false, Some(_), true) => {
                 // i18n: View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again, unless the graphics driver is updated before
-                t("Since {date}: MDM tries it again on {retry}, or after a driver update")
+                t("Since {date}: Tufan Download Manager tries it again on {retry}, or after a driver update")
             }
             // i18n: View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again
-            (false, Some(_), false) => t("Since {date}: MDM tries it again on {retry}"),
+            (false, Some(_), false) => t("Since {date}: Tufan Download Manager tries it again on {retry}"),
             // i18n: View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries it again once the graphics driver is updated
-            (false, None, true) => t("Since {date}: MDM tries it again after a driver update"),
+            (false, None, true) => t("Since {date}: Tufan Download Manager tries it again after a driver update"),
             // i18n: View → Draw with: a greyed note under why a graphics system doesn't draw MDM; {date}: the day that was found
             (false, None, false) => t("Since {date}"),
         };
@@ -11158,7 +11158,7 @@ impl App {
         ];
         if pick.is_some_and(|p| (p == P::Wayland) != ws.wayland) {
             // i18n: View → Draw with: a greyed note under the choices; the choice takes effect when MDM is started again
-            items.push(off("Applies the next time MDM starts"));
+            items.push(off("Applies the next time Tufan Download Manager starts"));
         }
         // i18n: View menu: submenu choosing the window system MDM's windows use on Linux (X11 through XWayland, or Wayland)
         Sub("&Window system", true, items)
@@ -14572,7 +14572,7 @@ impl App {
                 };
                 if self.settings.settle_torrent_handler(installer, registered) {
                     tracing::info!(
-                        "torrents: Open magnet links and .torrent files with MDM settled {}",
+                        "torrents: Open magnet links and .torrent files with TDM settled {}",
                         if self.settings.torrent_associations == Some(true) {
                             "on"
                         } else {

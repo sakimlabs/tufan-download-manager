@@ -38,9 +38,9 @@ const RELEASES: &str = "https://codeberg.org/api/v1/repos/mikf/gallery-dl/releas
 /// MDM as sites see it: gallery-dl's own name is refused by some (Wikimedia's servers answer
 /// 429 to unnamed tools); this one says who asks and where to read about it.
 pub const USER_AGENT: &str = concat!(
-    "MisterDownloadManager/",
+    "TufanDownloadManager/",
     env!("CARGO_PKG_VERSION"),
-    " (+https://misterdownloadmanager.com) gallery-dl"
+    " (+https://github.com/sakimlabs/tufan-download-manager) gallery-dl"
 );
 
 /// gallery-dl's program for this system and processor in its releases: see [`asset_for`].
@@ -864,7 +864,7 @@ fn finish(
         SystemTime::now(),
         if engine > 0 {
             format!(
-                "MDM saved {engine} files, gallery-dl {saved} ({} already there)",
+                "TDM saved {engine} files, gallery-dl {saved} ({} already there)",
                 there.saturating_sub(engine)
             )
         } else {

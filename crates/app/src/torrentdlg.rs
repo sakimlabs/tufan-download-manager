@@ -1416,7 +1416,7 @@ impl TorrentSettings {
                 } else {
                     utp.on_hover_text(crate::i18n::t(
                         // i18n: Torrent settings: the hover text of "Connect over uTP too (UDP)"
-                        "Many peers take only uTP. Without it, MDM can't reach them.",
+                        "Many peers take only uTP. Without it, Tufan Download Manager can't reach them.",
                     ));
                 }
                 winui::checkbox(

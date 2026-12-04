@@ -211,7 +211,7 @@ async fn install_from(
     let _ = std::fs::remove_file(&archive);
     let dll = unpacked.map_err(|e| Error::Io(std::io::Error::other(e)))??;
     tracing::info!(
-        "Mesa {} verified against MDM's signed list and installed",
+        "Mesa {} verified against TDM's signed list and installed",
         build.version
     );
     let new = Installed {

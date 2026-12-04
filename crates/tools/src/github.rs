@@ -283,11 +283,11 @@ mod tests {
 
     #[test]
     fn the_tag_is_read_from_the_release_page_address() {
-        // As github.com redirects today (checked 2026-11-17).
-        assert_eq!(
-            tag_from("https://github.com/anefzaoui/misterdownloadmanager/releases/tag/v0.5.2"),
-            Some("v0.5.2".into())
-        );
+        /// As github.com redirects today (checked 2026-11-17).
+                assert_eq!(
+                    tag_from("https://github.com/sakimlabs/tufan-download-manager/releases/tag/v0.5.2"),
+                    Some("v0.5.2".into())
+                );
         assert_eq!(
             tag_from("https://github.com/yt-dlp/yt-dlp/releases/tag/2026.10.26"),
             Some("2026.10.26".into())
@@ -332,14 +332,14 @@ mod tests {
             "https://github.com/yt-dlp/yt-dlp/releases/download/2026.10.26/SHA2-256SUMS.sig"
         );
         assert_eq!(
-            download_url(
-                WEB,
-                "anefzaoui/misterdownloadmanager",
-                "v0.6.0",
-                "MisterDownloadManager-0.6.0-setup-arm64.exe"
-            ),
-            "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-setup-arm64.exe"
-        );
+                    download_url(
+                        WEB,
+                        "sakimlabs/tufan-download-manager",
+                        "v0.6.0",
+                        "TufanDownloadManager-0.6.0-setup-arm64.exe"
+                    ),
+                    "https://github.com/sakimlabs/tufan-download-manager/releases/download/v0.6.0/TufanDownloadManager-0.6.0-setup-arm64.exe"
+                );
         assert_eq!(
             download_url(
                 WEB,
@@ -367,9 +367,9 @@ mod tests {
         }
     }
 
-    const MDM: &str = "anefzaoui/misterdownloadmanager";
-    const ZIP: &str = "MisterDownloadManager-9.9.9-x64.zip";
-    const SETUP: &str = "MisterDownloadManager-9.9.9-setup.exe";
+    const TUFAN: &str = "sakimlabs/tufan-download-manager";
+        const ZIP: &str = "TufanDownloadManager-9.9.9-x64.zip";
+        const SETUP: &str = "TufanDownloadManager-9.9.9-setup.exe";
 
     /// A release on the fake GitHub: its repository, its tag, its files as (name, fixture).
     type FakeRelease<'a> = (&'a str, &'a str, &'a [(&'a str, &'a str)]);
@@ -399,51 +399,51 @@ mod tests {
     }
 
     /// #1337 end to end: GitHub's API refuses for its rate limit, so the latest release is found
-    /// on the pages (the tag `releases/latest` redirects to), and its file is downloaded and
-    /// checked as Update now checks it, against the release's list signed by MDM's key; a file
-    /// that isn't the one the list names is still refused. yt-dlp's real signed list is fetched
-    /// the same way and passes yt-dlp's key.
-    #[tokio::test]
-    async fn a_rate_limited_api_gives_way_to_the_release_pages() {
-        let mdm_files: &[(&str, &str)] = &[
-            ("SHA256SUMS.txt", "mdm-SHA256SUMS.txt"),
-            ("SHA256SUMS.txt.sig", "mdm-SHA256SUMS.txt.sig"),
-            (ZIP, ZIP),
-            // Not what the signed list says it is.
-            (SETUP, "mdm-SHA256SUMS.txt"),
-        ];
-        let ytdlp_files: &[(&str, &str)] = &[
-            ("SHA2-256SUMS", "SHA2-256SUMS"),
-            ("SHA2-256SUMS.sig", "SHA2-256SUMS.sig"),
-        ];
-        let (lab, _dir) = fake_github(&[
-            (MDM, "v9.9.9", mdm_files),
-            ("yt-dlp/yt-dlp", "2026.10.26", ytdlp_files),
-        ])
-        .await;
-        let net = crate::net(tufan_engine::Proxy::None);
-        let api = lab.url(&format!("/gh/api/repos/{MDM}/releases/latest"));
-        let web = lab.url("/gh/web");
-        let names = ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", ZIP, SETUP];
-        let found = latest_release(&net, &api, &web, MDM, &names).await.unwrap();
-        assert_eq!(found.tag, "v9.9.9");
-        assert_eq!(
-            found.files[2],
-            (
-                ZIP.to_owned(),
-                format!("{web}/{MDM}/releases/download/v9.9.9/{ZIP}")
-            )
-        );
-        // The API first, then the release's page by its redirect, never the page itself.
-        let paths: Vec<String> = lab.log().into_iter().map(|e| e.path).collect();
-        assert_eq!(
-            paths,
-            [
-                format!("/gh/api/repos/{MDM}/releases/latest"),
-                format!("/gh/web/{MDM}/releases/latest"),
-            ]
-        );
-        // Downloaded and checked as Update now does: the signed list, then the file.
+        /// on the pages (the tag `releases/latest` redirects to), and its file is downloaded and
+        /// checked as Update now checks it, against the release's list signed by Tufan's key; a file
+        /// that isn't the one the list names is still refused. yt-dlp's real signed list is fetched
+        /// the same way and passes yt-dlp's key.
+        #[tokio::test]
+        async fn a_rate_limited_api_gives_way_to_the_release_pages() {
+            let tufan_files: &[(&str, &str)] = &[
+                ("SHA256SUMS.txt", "mdm-SHA256SUMS.txt"),
+                ("SHA256SUMS.txt.sig", "mdm-SHA256SUMS.txt.sig"),
+                (ZIP, ZIP),
+                // Not what the signed list says it is.
+                (SETUP, "mdm-SHA256SUMS.txt"),
+            ];
+            let ytdlp_files: &[(&str, &str)] = &[
+                ("SHA2-256SUMS", "SHA2-256SUMS"),
+                ("SHA2-256SUMS.sig", "SHA2-256SUMS.sig"),
+            ];
+            let (lab, _dir) = fake_github(&[
+                (TUFAN, "v9.9.9", tufan_files),
+                ("yt-dlp/yt-dlp", "2026.10.26", ytdlp_files),
+            ])
+            .await;
+            let net = crate::net(tufan_engine::Proxy::None);
+            let api = lab.url(&format!("/gh/api/repos/{TUFAN}/releases/latest"));
+            let web = lab.url("/gh/web");
+            let names = ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", ZIP, SETUP];
+            let found = latest_release(&net, &api, &web, TUFAN, &names).await.unwrap();
+            assert_eq!(found.tag, "v9.9.9");
+            assert_eq!(
+                found.files[2],
+                (
+                    ZIP.to_owned(),
+                    format!("{web}/{TUFAN}/releases/download/v9.9.9/{ZIP}")
+                )
+            );
+            // The API first, then the release's page by its redirect, never the page itself.
+            let paths: Vec<String> = lab.log().into_iter().map(|e| e.path).collect();
+            assert_eq!(
+                paths,
+                [
+                    format!("/gh/api/repos/{TUFAN}/releases/latest"),
+                    format!("/gh/web/{TUFAN}/releases/latest"),
+                ]
+            );
+            // Downloaded and checked as Update now does: the signed list, then the file.
         let dir = tempfile::tempdir().unwrap();
         let progress = crate::update::Progress::default();
         let file = crate::update::fetch(&found.files, ZIP, dir.path(), &net, &progress)

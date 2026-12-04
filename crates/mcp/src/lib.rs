@@ -18,21 +18,10 @@ pub type Ask = Arc<dyn Fn(&Command) -> Result<String, String> + Send + Sync>;
 /// Downloads listed when the assistant doesn't say how many.
 const DEFAULT_LIMIT: usize = 100;
 
-const NOT_RUNNING: &str = "Tufan Download Manager isn't running. Ask the user to start it, then \
-                           try again.";
-const API_OFF: &str = "Tufan Download Manager's automation API is off. Ask the user to turn it \
-                       on once with `tufandownloadmanager-cli api on` (it stays on), then try \
-                       again.";
+const NOT_RUNNING: &str = "Tufan Download Manager isn't running. Ask the user to start it, then try again.";
+const API_OFF: &str = "Tufan Download Manager's automation API is off. Ask the user to turn it on once with `tufandownloadmanager-cli api on` (it stays on), then try again.";
 
-const INSTRUCTIONS: &str = "Controls Tufan Download Manager, the download manager running on \
-    this computer. list_downloads shows its downloads with their ids (and optional id, status, \
-    category, queue, or search filtering); pause_downloads, resume_downloads and \
-    remove_downloads act on those ids; add_download adds an address (http, https, ftp, ftps \
-    or a magnet link); start_queue starts a download queue (the main queue by default, or \
-    by name); stop_queue stops a download queue (the main queue by default, or by name). \
-    Listing and acting on downloads, stopping a queue, and starting a named queue need \
-    the app's automation API, which the user turns on with `tufandownloadmanager-cli api on`. \
-    Sizes, free space and speeds are in bytes and bytes per second.";
+const INSTRUCTIONS: &str = "Controls Tufan Download Manager, the download manager running on this computer. list_downloads shows its downloads with their ids (and optional id, status, category, queue, or search filtering); pause_downloads, resume_downloads and remove_downloads act on those ids; add_download adds an address (http, https, ftp, ftps or a magnet link); start_queue starts a download queue (the main queue by default, or by name); stop_queue stops a download queue (the main queue by default, or by name). Listing and acting on downloads, stopping a queue, and starting a named queue need the app's automation API, which the user turns on with `tufandownloadmanager-cli api on`. Sizes, free space and speeds are in bytes and bytes per second.";
 
 #[derive(Deserialize, JsonSchema, Default)]
 pub struct ListArgs {
@@ -145,12 +134,7 @@ impl Server {
 #[tool_router]
 impl Server {
     #[tool(
-        description = "Lists Tufan Download Manager's downloads, newest first: id, file, url, \
-                               path, status (Queued, Downloading, Stopped, Complete or Error), category, \
-                               size and downloaded (bytes; size null while unknown), speed (bytes per \
-                               second), when it was added and, for a failed one, why (error); with the \
-                               total speed, free disk space (bytes, null when unknown), available \
-                               queues and categories, and how many match.",
+description = "Lists Tufan Download Manager's downloads, newest first: id, file, url, path, status (Queued, Downloading, Stopped, Complete or Error), category, size and downloaded (bytes; size null while unknown), speed (bytes per second), when it was added and, for a failed one, why (error); with the total speed, free disk space (bytes, null when unknown), available queues and categories, and how many match.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn list_downloads(
@@ -167,9 +151,7 @@ impl Server {
     }
 
     #[tool(
-        description = "Adds a download to Tufan Download Manager and starts it (or only queues \
-                               it, with later). If the list already has the address, the app asks the \
-                               user what to do.",
+description = "Adds a download to Tufan Download Manager and starts it (or only queues it, with later). If the list already has the address, the app asks the user what to do.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -180,8 +162,7 @@ impl Server {
         let url = args.url.trim().to_owned();
         if !addable(&url) {
             return Err(format!(
-                "{url:?} isn't an address Mister Download Manager downloads: it takes http, \
-                 https, ftp and ftps addresses and magnet links."
+                "{url:?} isn't an address Tufan Download Manager downloads: it takes http, https, ftp and ftps addresses and magnet links."
             ));
         }
         let queue = args.queue.filter(|q| !q.trim().is_empty());
@@ -217,8 +198,7 @@ impl Server {
     }
 
     #[tool(
-        description = "Pauses running downloads by id. Answers {\"done\": [ids], \"skipped\": \
-                       [{\"id\", \"why\"}]}.",
+description = "Pauses running downloads by id. Answers {\"done\": [ids], \"skipped\": [{\"id\", \"why\"}]}.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -233,8 +213,7 @@ impl Server {
     }
 
     #[tool(
-        description = "Starts or resumes stopped, queued or failed downloads by id. Answers \
-                       {\"done\": [ids], \"skipped\": [{\"id\", \"why\"}]}.",
+description = "Starts or resumes stopped, queued or failed downloads by id. Answers {\"done\": [ids], \"skipped\": [{\"id\", \"why\"}]}.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -249,10 +228,7 @@ impl Server {
     }
 
     #[tool(
-        description = "Removes downloads from Tufan Download Manager's list by id, keeping \
-                               their files, or deleting them from the disk too with delete_files. A \
-                               running download must be paused first. Answers {\"done\": [ids], \
-                               \"skipped\": [{\"id\", \"why\"}]}.
+description = "Removes downloads from Tufan Download Manager's list by id, keeping their files, or deleting them from the disk too with delete_files. A running download must be paused first. Answers {\"done\": [ids], \"skipped\": [{\"id\", \"why\"}]}.",
         annotations(
             read_only_hint = false,
             destructive_hint = true,
@@ -272,8 +248,7 @@ impl Server {
     }
 
     #[tool(
-        description = "Starts Tufan Download Manager's download queue (starts the main queue \
-                               if omitted, or a queue by name).",
+description = "Starts Tufan Download Manager's download queue (starts the main queue if omitted, or a queue by name).",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -304,8 +279,7 @@ impl Server {
     }
 
     #[tool(
-        description = "Stops Tufan Download Manager's download queue (stops the main queue \
-                               if omitted, or a queue by name).",
+description = "Stops Tufan Download Manager's download queue (stops the main queue if omitted, or a queue by name).",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -336,7 +310,7 @@ impl ServerHandler for Server {
                 .build(),
         )
         .with_server_info(rmcp::model::Implementation::new(
-            "misterdownloadmanager",
+            "tufandownloadmanager",
             env!("CARGO_PKG_VERSION"),
         ))
         .with_instructions(INSTRUCTIONS)
@@ -350,15 +324,13 @@ fn explain(answer: Result<String, String>) -> Result<String, String> {
     match answer.as_str() {
         "timeout" => {
             return Err(
-                "Tufan Download Manager didn't answer in time (a dialog may be open \
-                        in it); try again."
+"Tufan Download Manager didn't answer in time (a dialog may be open in it); try again."
                     .into(),
             );
         }
         "denied" => {
             return Err(
-                "Tufan Download Manager refused the request: its channel file \
-                        (ipc.json) is from another start. Ask the user to restart the app."
+"Tufan Download Manager refused the request: its channel file (ipc.json) is from another start. Ask the user to restart the app."
                     .into(),
             );
         }

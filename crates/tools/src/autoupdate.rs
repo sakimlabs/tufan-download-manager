@@ -33,7 +33,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{Error, Installed, newer};
 
-/// One of MDM's own helpers.
+/// One of TDM's own helpers.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Tool {
     YtDlp,
@@ -170,7 +170,7 @@ pub fn own(dir: &Path, tool: Tool) -> Option<Installed> {
     current_in(&tool.root(dir))
 }
 
-/// The newest version of MDM's own `tool` ready to run: the one waiting to be switched to, else
+/// The newest version of TDM's own `tool` ready to run: the one waiting to be switched to, else
 /// the current one. A download tried again after [`heal`] runs it at once.
 pub fn ready(dir: &Path, tool: Tool) -> Option<Installed> {
     let current = own(dir, tool)?;
@@ -341,7 +341,7 @@ impl Drop for Hold {
     }
 }
 
-/// Folders of MDM's own helpers that are no tool it updates any more, held all the same while a
+/// Folders of TDM's own helpers that are no tool it updates any more, held all the same while a
 /// run uses them, so that their removal waits for it: the Deno earlier versions installed (#1570).
 const RETIRED: [&str; 1] = ["deno"];
 
@@ -486,7 +486,7 @@ pub fn apply_all_staged(dir: &Path) {
 pub fn go_back(dir: &Path, tool: Tool) -> Result<Settled, Error> {
     let root = tool.root(dir);
     let current =
-        own(dir, tool).ok_or_else(|| Error::Missing(format!("{} of MDM's own", tool.name())))?;
+        own(dir, tool).ok_or_else(|| Error::Missing(format!("{} of TDM's own", tool.name())))?;
     let previous = previous_in(&root)
         .filter(|p| newer(&current.version, &p.version))
         .ok_or_else(|| Error::Missing("an earlier version to go back to".into()))?;
@@ -506,7 +506,7 @@ pub fn go_back(dir: &Path, tool: Tool) -> Result<Settled, Error> {
 /// `<tools>/updates.json`.
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct State {
-    /// "Keep MDM's helpers up to date automatically" (Helpers), on unless turned off.
+    /// "Keep TDM's helpers up to date automatically" (Helpers), on unless turned off.
     #[serde(default = "yes")]
     pub auto: bool,
     /// Each tool's, by its name.
@@ -894,7 +894,7 @@ pub async fn install_own_with(
     let got = match install(dir, net, Some(progress.as_ref()), None).await {
         Ok(got) => got,
         Err(e) => {
-            tracing::warn!("{}: installing MDM's own copy failed: {e}", tool.name());
+            tracing::warn!("{}: installing TDM's own copy failed: {e}", tool.name());
             return Err(e);
         }
     };
@@ -932,7 +932,7 @@ fn deno_to_replace(dir: &Path, tool: Tool) -> Option<Installed> {
 /// that ended elsewhere. Nothing is said: each is logged.
 pub async fn run_due(dir: &Path, net: &tufan_engine::Options, now: i64) -> Vec<(Tool, Checked)> {
     apply_all_staged(dir);
-    // A Deno of MDM's own left by a run that used it as its Node.js came (#1570).
+    // A Deno of TDM's own left by a run that used it as its Node.js came (#1570).
     crate::jsruntime::retire_deno(dir);
     let mut out = Vec::new();
     for tool in Tool::ALL {
@@ -1161,7 +1161,7 @@ mod tests {
             crate::jsruntime::own(d).unwrap().kind,
             crate::jsruntime::Kind::Node
         );
-        assert!(!deno_root.exists(), "MDM's own Deno removed");
+        assert!(!deno_root.exists(), "TDM's own Deno removed");
         assert_eq!(std::fs::read(&their_deno).unwrap(), b"theirs");
         assert_eq!(own(d, Tool::Node).unwrap().version, "26.13.1");
     }
@@ -1322,7 +1322,7 @@ mod tests {
         let net = crate::net(tufan_engine::Proxy::None);
         let t0 = 2_000_000_000;
         assert_eq!(own(d, Tool::GalleryDl), None);
-        // Nothing of MDM's own: an update check has nothing to update.
+        // Nothing of TDM's own: an update check has nothing to update.
         assert_eq!(
             check_with(d, Tool::GalleryDl, &net, Why::Asked, t0, installs)
                 .await

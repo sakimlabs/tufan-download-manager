@@ -182,7 +182,7 @@
 #. text in the Options window
 #. tooltip of "Don't show pop-ups while a full-screen app or presentation is running"
 #, machine
-	"Download complete" and the other windows Tufan Download Manager opens by itself wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when you're back. The windows you open yourself, and links from your browser, always show	当全屏游戏、应用或视频、演示文稿或锁屏界面处于活动状态时，MDM 自动打开的“下载完成”及其他窗口会等待，并在您返回时显示。您自己打开的窗口以及来自浏览器的链接始终会显示。
+	"Download complete" and the other windows Tufan Download Manager opens by itself wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when you're back. The windows you open yourself, and links from your browser, always show	当全屏游戏、应用或视频、演示文稿或锁屏界面处于活动状态时，TDM 自动打开的“下载完成”及其他窗口会等待，并在您返回时显示。您自己打开的窗口以及来自浏览器的链接始终会显示。
 #. text in the settings
 #. Options → DNS: a server address typed isn't an IP address; {what} is what was typed
 	"{what}" isn't an IP address.	“{what}”不是 IP 地址。
@@ -446,7 +446,7 @@
 	Added.	已添加。
 #. text in remote.rs
 #. remote control page (on a phone): a magnet link or .torrent file was added; MDM reads the torrent's files first
-	Added. Tufan Download Manager is reading the torrent: it joins the list in a moment.	已添加。MDM 正在读取种子，稍后加入列表。
+	Added. Tufan Download Manager is reading the torrent: it joins the list in a moment.	已添加。TDM 正在读取种子，稍后加入列表。
 #. text in preview.rs
 #. label in the preview pane: when the download was added to the list
 #, machine
@@ -506,7 +506,7 @@
 #, machine
 	All the uploader's	上传者提供的所有字幕
 #. text in helpers.rs
-	All three are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.	这三款软件都是开源的。MDM通过自带的下载器从官方发布版本中获取它们，并在运行前检查每个文件的签名。大约140 MB，一次性下载。
+	All three are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 140 MB, once.	这三款软件都是开源的。TDM通过自带的下载器从官方发布版本中获取它们，并在运行前检查每个文件的签名。大约140 MB，一次性下载。
 #. text in cnl.rs
 #. button in the Click'n'Load window: let this site send links (remembered)
 	Allow	允许
@@ -773,7 +773,7 @@
 	Bosnia and Herzegovina	波斯尼亚和黑塞哥维那
 #. text in helpers.rs
 #, machine
-	Both are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	两者均为开源软件。MDM 使用自带下载器从官方发布页获取，并在运行前校验每个文件的签名。约 100 MB，只需下载一次。
+	Both are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 100 MB, once.	两者均为开源软件。TDM 使用自带下载器从官方发布页获取，并在运行前校验每个文件的签名。约 100 MB，只需下载一次。
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Botswana	博茨瓦纳
@@ -958,11 +958,11 @@
 #. text in the Options window
 #. tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
 #, machine
-	Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	选中后，单击 Tufan Download Manager 图标会显示正在下载的内容，并提供暂停和取消选项；双击则打开窗口。未选中时，单击图标会显示或隐藏窗口
+	Checked, a click on TDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	选中后，单击 Tufan Download Manager 图标会显示正在下载的内容，并提供暂停和取消选项；双击则打开窗口。未选中时，单击图标会显示或隐藏窗口
 #. text in the Options window
 #. tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
-	Checked, closing the window keeps Tufan Download Manager running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits Tufan Download Manager	选中后，关闭窗口时 Tufan Download Manager 继续运行：可用时隐藏到通知区域，否则最小化到任务栏，下载继续；未选中时，关闭窗口即退出 MDM。
+	Checked, closing the window keeps Tufan Download Manager running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits Tufan Download Manager	选中后，关闭窗口时 Tufan Download Manager 继续运行：可用时隐藏到通知区域，否则最小化到任务栏，下载继续；未选中时，关闭窗口即退出 TDM。
 #. text in the Options window
 #. tooltip of "Keep private-window downloads in the list": checked, downloads from a browser's private (incognito) window are saved in the list and survive MDM closing or restarting; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved.
 #, machine
@@ -1238,7 +1238,7 @@
 #. text in helpers.rs
 #. Helpers: the last update check failed (no network...); MDM checks again later by itself
 #, machine
-	Couldn't check for updates: Tufan Download Manager tries again later	无法检查更新：MDM 将稍后重试
+	Couldn't check for updates: Tufan Download Manager tries again later	无法检查更新：TDM 将稍后重试
 #. text in extracting archives (a download's log, the Archive password window)
 #. in a download's log: {name} is the archive's file name, {why} the reason
 #. {name} = a file name (keep the braces as they are)
@@ -1275,13 +1275,13 @@
 	Customize "Download progress" dialog	自定义“下载进度”对话框
 #. text in the Options window
 #, machine
-	Customize keys to prevent or force downloading with Tufan Download Manager	自定义按键以阻止或强制使用 Tufan Download Manager 下载
+	Customize keys to prevent or force downloading with TDM	自定义按键以阻止或强制使用 Tufan Download Manager 下载
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager Download panels in browsers	自定义浏览器中的 Tufan Download Manager 下载面板
+	Customize TDM download panels in browsers	自定义浏览器中的 Tufan Download Manager 下载面板
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager menu items in context menu of browsers	自定义浏览器上下文菜单中的 Tufan Download Manager 菜单项
+	Customize TDM menu items in browser context menus	自定义浏览器上下文菜单中的 Tufan Download Manager 菜单项
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Cyprus	塞浦路斯
@@ -1608,11 +1608,11 @@
 #. Video helpers: MDM's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading MDM's own copy...	正在下载 Tufan Download Manager 自带的 yt-dlp...
+	Downloading TDM's own copy...	正在下载 Tufan Download Manager 自带的 yt-dlp...
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
 #, machine
-	Downloading MDM's own copy... {percent}%	正在下载 Tufan Download Manager 自己的副本... {percent}%
+	Downloading TDM's own copy... {percent}%	正在下载 Tufan Download Manager 自己的副本... {percent}%
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1650,7 +1650,7 @@
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after Tufan Download Manager restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	来自浏览器隐私窗口的下载任务会像其他任务一样保留在 Tufan Download Manager 列表中，即使 Tufan Download Manager 重启后也是如此；其 Cookie 永远不会保存。若要仅将其保留在内存中，请取消勾选“{options}”→“{general}”→“{checkbox}”。
+	Downloads from a browser's private window stay in TDM's list like any other, also after TDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	来自浏览器隐私窗口的下载任务会像其他任务一样保留在 Tufan Download Manager 列表中，即使 Tufan Download Manager 重启后也是如此；其 Cookie 永远不会保存。若要仅将其保留在内存中，请取消勾选“{options}”→“{general}”→“{checkbox}”。
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -1758,7 +1758,7 @@
 #. text in crashui.rs
 #. crash report window button: end the frozen MDM and start it again
 #, machine
-	End and restart Tufan Download Manager	结束并重启 MDM
+	End and restart Tufan Download Manager	结束并重启 TDM
 #. text in the Add torrent window
 #, machine
 	Enter a magnet link or choose a .torrent file	输入磁力链接或选择 .torrent 文件
@@ -2170,7 +2170,7 @@
 #. text in the download list (sizes, speeds, status)
 #. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and it is in memory only, gone from the list when MDM closes
 #, machine
-	From a private window: in memory only, gone from the list when Tufan Download Manager closes	来自隐私窗口：仅保留在内存中，MDM 关闭后将从列表中消失
+	From a private window: in memory only, gone from the list when Tufan Download Manager closes	来自隐私窗口：仅保留在内存中，TDM 关闭后将从列表中消失
 #. text in the download list (sizes, speeds, status)
 #. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and MDM's list keeps it after a restart (Options → General → Keep private-window downloads in the list)
 #, machine
@@ -2660,7 +2660,7 @@
 #. text in helpers.rs
 #. Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 #, machine
-	Keep MDM's helpers up to date automatically	自动保持 Tufan Download Manager 辅助程序为最新版本
+	Keep TDM's helpers up to date automatically	自动保持 Tufan Download Manager 辅助程序为最新版本
 #. message or event log entry in the main window; text in the Options window
 #. checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
 #, machine
@@ -2748,7 +2748,7 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control Tufan Download Manager	允许本地网络上的手机和电脑控制 MDM
+	Let phones and computers on the local network control Tufan Download Manager	允许本地网络上的手机和电脑控制 TDM
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -2968,7 +2968,7 @@
 #. text in the Add torrent window
 #. Torrent settings: the hover text of "Connect over uTP too (UDP)"
 #, machine
-	Many peers take only uTP. Without it, Tufan Download Manager can't reach them.	许多对等点只接受 uTP。没有它，MDM 无法连接到它们。
+	Many peers take only uTP. Without it, Tufan Download Manager can't reach them.	许多对等点只接受 uTP。没有它，TDM 无法连接到它们。
 #. checkbox in the Add torrent window
 #. Torrent settings: ask the router (UPnP) to forward the port
 #, machine
@@ -3023,7 +3023,7 @@
 #. text in the Options window
 #. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
 #, machine
-	Tufan Download Manager can't be reached on the network now: Options → Remote says why.	现在无法通过网络访问 MDM：原因见“选项”→“远程”。
+	Tufan Download Manager can't be reached on the network now: Options → Remote says why.	现在无法通过网络访问 TDM：原因见“选项”→“远程”。
 #. text in remote.rs
 #. remote control page (on a phone): the address typed isn't one MDM downloads (not http, https, ftp or magnet)
 #, machine
@@ -3067,45 +3067,45 @@
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked ffmpeg builds can't be read ({detail})	Tufan Download Manager检查过的 ffmpeg 构建列表无法读取 ({detail})
+	TDM's list of checked ffmpeg builds can't be read ({detail})	Tufan Download Manager检查过的 ffmpeg 构建列表无法读取 ({detail})
 #. text in errors.rs
 #. error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked ffmpeg builds could not be downloaded: {error}	Tufan Download Manager检查过的 ffmpeg 构建列表无法下载：{error}
+	TDM's list of checked ffmpeg builds could not be downloaded: {error}	Tufan Download Manager检查过的 ffmpeg 构建列表无法下载：{error}
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked ffmpeg builds has none for this computer	Tufan Download Manager检查过的 ffmpeg 构建列表不包含适用于此计算机的版本
+	TDM's list of checked ffmpeg builds has none for this computer	Tufan Download Manager检查过的 ffmpeg 构建列表不包含适用于此计算机的版本
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Tufan Download Manager检查过的 ffmpeg 构建列表版本过旧，因此未安装 ffmpeg
+	TDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Tufan Download Manager检查过的 ffmpeg 构建列表版本过旧，因此未安装 ffmpeg
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed	Tufan Download Manager检查过的 ffmpeg 构建列表未由 Tufan Download Manager 的密钥签名，因此未安装 ffmpeg
+	TDM's list of checked ffmpeg builds isn't signed by TDM's key, so ffmpeg wasn't installed	Tufan Download Manager检查过的 ffmpeg 构建列表未由 Tufan Download Manager 的密钥签名，因此未安装 ffmpeg
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked software renderers can't be read ({detail})	无法读取 Tufan Download Manager 检查过的软件渲染器列表：{detail}
+	TDM's list of checked software renderers can't be read ({detail})	无法读取 Tufan Download Manager 检查过的软件渲染器列表：{detail}
 #. text in errors.rs
 #. error installing Mesa's software renderer (it draws MDM's windows where there is no graphics card): MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked software renderers could not be downloaded: {error}	无法下载 Tufan Download Manager 检查过的软件渲染器列表：{error}
+	TDM's list of checked software renderers could not be downloaded: {error}	无法下载 Tufan Download Manager 检查过的软件渲染器列表：{error}
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked software renderers has none for this computer	Tufan Download Manager检查过的软件渲染器列表中没有适用于此计算机的系统和处理器的版本
+	TDM's list of checked software renderers has none for this computer	Tufan Download Manager检查过的软件渲染器列表中没有适用于此计算机的系统和处理器的版本
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked software renderers is older than one already used, so nothing was installed	Tufan Download Manager检查过的软件渲染器列表版本低于已使用的版本，因此未安装任何内容
+	TDM's list of checked software renderers is older than one already used, so nothing was installed	Tufan Download Manager检查过的软件渲染器列表版本低于已使用的版本，因此未安装任何内容
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed	Tufan Download Manager检查过的软件渲染器列表未由 Tufan Download Manager 密钥签名，因此未安装任何内容
+	TDM's list of checked software renderers isn't signed by TDM's key, so nothing was installed	Tufan Download Manager检查过的软件渲染器列表未由 Tufan Download Manager 密钥签名，因此未安装任何内容
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 #, machine
@@ -3130,7 +3130,7 @@
 #. text in softgl.rs
 #. the software renderer's window, once Mesa's llvmpipe is downloaded and checked
 #, machine
-	Mesa's software renderer is installed. Tufan Download Manager draws with it from its next start.	Mesa 软件渲染器已安装。MDM 将在下次启动时使用它进行绘制。
+	Mesa's software renderer is installed. Tufan Download Manager draws with it from its next start.	Mesa 软件渲染器已安装。TDM 将在下次启动时使用它进行绘制。
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Mexico	墨西哥
@@ -3533,7 +3533,7 @@
 #. the software renderer's window, offered once at a start where Windows' own software renderer (WARP, keep the name) draws MDM because no graphics card has a driver for it; llvmpipe (keep the name) is Mesa's software renderer; {size} = its download's size (e.g. 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
-	No graphics card here has a driver Tufan Download Manager can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? Tufan Download Manager draws with it from its next start.	此计算机没有 Tufan Download Manager 可用于绘制的显卡驱动程序，因此 Windows 软件渲染器 (WARP) 绘制其窗口并占用处理器。Mesa 软件渲染器 (llvmpipe) 绘制窗口时占用资源少得多。要下载它吗（{size}，来自 GitHub 上的 Mesa 版本）？MDM 将在下次启动时使用它进行绘制。
+	No graphics card here has a driver Tufan Download Manager can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? Tufan Download Manager draws with it from its next start.	此计算机没有 Tufan Download Manager 可用于绘制的显卡驱动程序，因此 Windows 软件渲染器 (WARP) 绘制其窗口并占用处理器。Mesa 软件渲染器 (llvmpipe) 绘制窗口时占用资源少得多。要下载它吗（{size}，来自 GitHub 上的 Mesa 版本）？TDM 将在下次启动时使用它进行绘制。
 #. tooltip (why a control is greyed) in langpick.rs
 #. tooltip of the greyed OK button in the language picker
 #, machine
@@ -3582,7 +3582,7 @@
 #. text in the Options window
 #. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.	系统密钥环无响应，因此登录信息和密码保存在 Tufan Download Manager 的设置中，只有您可以读取。
+	No system keyring answered, so sign-ins and passwords are kept in TDM's settings, which only you can read.	系统密钥环无响应，因此登录信息和密码保存在 Tufan Download Manager 的设置中，只有您可以读取。
 #. text in the Add torrent window
 #. Add torrent: the title in the empty list of files, before a torrent is read
 #, machine
@@ -3751,7 +3751,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach MDM.	关闭：网络上的任何设备都无法访问 MDM。
+	Off: nothing on the network can reach TDM.	关闭：网络上的任何设备都无法访问 TDM。
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
 #, machine
@@ -3835,7 +3835,7 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.	只有配对的设备才能查看或更改任何内容。首次使用时，手机浏览器会对 Tufan Download Manager 自己的证书发出警告：其指纹即上方所示。
+	Only paired devices see or change anything. The first time, the phone's browser warns about TDM's own certificate: its fingerprint is the one above.	只有配对的设备才能查看或更改任何内容。首次使用时，手机浏览器会对 Tufan Download Manager 自己的证书发出警告：其指纹即上方所示。
 #. text in playlistdlg.rs
 #. in Download video, a list longer than MDM lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
@@ -4343,7 +4343,7 @@
 #. text in crashui.rs
 #. crash report window button: start MDM again
 #, machine
-	Restart Tufan Download Manager	重启 MDM
+	Restart Tufan Download Manager	重启 TDM
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	恢复内置类别
@@ -4760,19 +4760,19 @@
 #. message or event log entry in the main window
 #. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries it again once the graphics driver is updated
 #, machine
-	Since {date}: Tufan Download Manager tries it again after a driver update	自 {date} 起：MDM 在驱动程序更新后会再次尝试
+	Since {date}: Tufan Download Manager tries it again after a driver update	自 {date} 起：TDM 在驱动程序更新后会再次尝试
 #. message or event log entry in the main window
 #. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries that graphics system again when it next starts
 #, machine
-	Since {date}: Tufan Download Manager tries it again at its next start	自 {date} 起：MDM 在下次启动时会再次尝试
+	Since {date}: Tufan Download Manager tries it again at its next start	自 {date} 起：TDM 在下次启动时会再次尝试
 #. message or event log entry in the main window
 #. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again
 #, machine
-	Since {date}: Tufan Download Manager tries it again on {retry}	自 {date} 起：MDM 将在 {retry} 再次尝试
+	Since {date}: Tufan Download Manager tries it again on {retry}	自 {date} 起：TDM 将在 {retry} 再次尝试
 #. message or event log entry in the main window
 #. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again, unless the graphics driver is updated before
 #, machine
-	Since {date}: Tufan Download Manager tries it again on {retry}, or after a driver update	自 {date} 起：MDM 将在 {retry} 或驱动程序更新后再次尝试
+	Since {date}: Tufan Download Manager tries it again on {retry}, or after a driver update	自 {date} 起：TDM 将在 {retry} 或驱动程序更新后再次尝试
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Singapore	新加坡
@@ -4819,7 +4819,7 @@
 	Sites Logins	站点登录
 #. text in helpers.rs
 #, machine
-	Sites send their best quality as separate video and audio, and ffmpeg joins them. On this system Tufan Download Manager uses yours: install ffmpeg with your package manager.	网站以独立的视频和音频发送最高画质，由 ffmpeg 合并。在此系统上，MDM 使用您本机的 ffmpeg：请使用包管理器安装 ffmpeg。
+	Sites send their best quality as separate video and audio, and ffmpeg joins them. On this system Tufan Download Manager uses yours: install ffmpeg with your package manager.	网站以独立的视频和音频发送最高画质，由 ffmpeg 合并。在此系统上，TDM 使用您本机的 ffmpeg：请使用包管理器安装 ffmpeg。
 #. text in helpers.rs
 #, machine
 	Sites send their best quality as separate video and audio. ffmpeg puts them together into one file that plays anywhere.	网站以独立的视频和音频发送最高画质。ffmpeg 将它们合并成一个可在任何设备上播放的文件。
@@ -5136,7 +5136,7 @@
 	Sunday	星期日
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	Support Tufan Download Manager	在 GitHub Sponsors 上赞助 MDM
+	Support Tufan Download Manager	在 GitHub Sponsors 上赞助 TDM
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Suriname	苏里南
@@ -5379,7 +5379,7 @@
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	The download list could not be saved: {error}. Changes are kept while Tufan Download Manager runs.	无法保存下载列表：{error}。MDM 运行时将保留更改。
+	The download list could not be saved: {error}. Changes are kept while Tufan Download Manager runs.	无法保存下载列表：{error}。TDM 运行时将保留更改。
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Tufan Download Manager is a modern, powerful, and easy-to-use download manager designed to organize and accelerate your downloads. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.	您熟悉的下载管理器，重构后速度更快。基于 GNU GPL 第 3 版或更高版本免费开源。视频由 yt-dlp 查找；种子下载由 librqbit 处理。
@@ -5389,14 +5389,14 @@
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed	下载的 ffmpeg 与 Tufan Download Manager 检查过的构建列表中的名称不符，因此未安装
+	the downloaded ffmpeg isn't the build TDM's list of checked builds names, so it wasn't installed	下载的 ffmpeg 与 Tufan Download Manager 检查过的构建列表中的名称不符，因此未安装
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	下载的程序与其签名校验和不匹配
 #. text in errors.rs
 #. error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed	下载的软件渲染器与 Tufan Download Manager 检查过的版本列表中指定的版本不符，因此未安装
+	the downloaded software renderer isn't the build TDM's list of checked builds names, so it wasn't installed	下载的软件渲染器与 Tufan Download Manager 检查过的版本列表中指定的版本不符，因此未安装
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5602,7 +5602,7 @@
 #. text in errors.rs
 #. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
 #, machine
-	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	网站发送了网页而不是文件（等待页面、验证码或登录页面）：请在浏览器中打开链接，完成后下载将返回 MDM
+	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	网站发送了网页而不是文件（等待页面、验证码或登录页面）：请在浏览器中打开链接，完成后下载将返回 TDM
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
@@ -5633,11 +5633,11 @@
 #. text in errors.rs
 #. why a download failed: the site's security certificate (what proves a secure, HTTPS, site is the one it says) is past its end date. Browsers warn about the same site
 #, machine
-	the site's security certificate has expired, so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	网站的安全证书已过期，MDM 无法确定这是否是真实网站（您的浏览器也会发出警告）
+	the site's security certificate has expired, so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	网站的安全证书已过期，TDM 无法确定这是否是真实网站（您的浏览器也会发出警告）
 #. text in errors.rs
 #. why a download failed: the site's security certificate was made for other site names than the one in the address
 #, machine
-	the site's security certificate is for another site name, so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	网站的安全证书适用于其他网站名称，MDM 无法确定这是否是真实网站（您的浏览器也会发出警告）
+	the site's security certificate is for another site name, so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	网站的安全证书适用于其他网站名称，TDM 无法确定这是否是真实网站（您的浏览器也会发出警告）
 #. text in errors.rs
 #. why a download failed: the site's security certificate is self-signed
 #, machine
@@ -5649,7 +5649,7 @@
 #. text in errors.rs
 #. why a download failed: the site's security certificate was signed by the site itself or by an issuer this computer doesn't trust. Browsers warn about the same site
 #, machine
-	the site's security certificate isn't trusted (it's self-signed or from an unknown issuer), so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	网站的安全证书不受信任（该证书为自签名证书或由未知颁发者签发），MDM 无法确定这是否是真实网站（您的浏览器也会发出警告）
+	the site's security certificate isn't trusted (it's self-signed or from an unknown issuer), so Tufan Download Manager can't be sure it's the real site (your browser warns about it too)	网站的安全证书不受信任（该证书为自签名证书或由未知颁发者签发），TDM 无法确定这是否是真实网站（您的浏览器也会发出警告）
 #. text in errors.rs
 #. why a download failed: the site's security certificate's validity hasn't begun; usually this computer's date or time is wrong
 #, machine
@@ -5657,11 +5657,11 @@
 #. text in errors.rs
 #. why a download failed: the site's security certificate was refused for another reason (a bad signature, a broken certificate)
 #, machine
-	the site's security certificate was refused, so Tufan Download Manager can't be sure it's the real site	网站的安全证书被拒绝，MDM 无法确定这是否是真实网站
+	the site's security certificate was refused, so Tufan Download Manager can't be sure it's the real site	网站的安全证书被拒绝，TDM 无法确定这是否是真实网站
 #. text in errors.rs
 #. why a download failed: the issuer of the site's security certificate took it back
 #, machine
-	the site's security certificate was revoked by its issuer, so Tufan Download Manager won't trust it	网站的安全证书已被颁发者撤销，MDM 不会信任该证书
+	the site's security certificate was revoked by its issuer, so Tufan Download Manager won't trust it	网站的安全证书已被颁发者撤销，TDM 不会信任该证书
 #. text in crashui.rs
 #. crash report window: the symbols couldn't be downloaded; the report still works
 #, machine
@@ -5669,7 +5669,7 @@
 #. text in the Options window
 #. Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and Tufan Download Manager doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.	系统密钥环已锁定，MDM 不会将其解锁，因此登录信息和密码保存在 Tufan Download Manager 的设置中，只有您可以读取。
+	The system keyring is locked and TDM doesn't unlock it, so sign-ins and passwords are kept in TDM's settings, which only you can read.	系统密钥环已锁定，TDM 不会将其解锁，因此登录信息和密码保存在 Tufan Download Manager 的设置中，只有您可以读取。
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -6226,7 +6226,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).	在 {page} 输入此代码并允许 MDM；正在等待您操作（代码在 {time} 后过期）。
+	Type this code at {page} and allow TDM; waiting for you (the code expires in {time}).	在 {page} 输入此代码并允许 TDM；正在等待您操作（代码在 {time} 后过期）。
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -6357,13 +6357,13 @@
 #. text in helpers.rs
 #. Video helpers: button: go back to the copy MDM downloads and checks itself
 #, machine
-	Use MDM's own copy	使用 Tufan Download Manager 自带的副本
+	Use TDM's own copy	使用 Tufan Download Manager 自带的副本
 #. text in helpers.rs
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Use MDM's own copy of {name}	使用 Tufan Download Manager 自带的 {name} 副本
+	Use TDM's own copy of {name}	使用 Tufan Download Manager 自带的 {name} 副本
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 #, machine
@@ -6614,7 +6614,7 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.	Windows 凭据管理器无响应，登录信息和密码已保存在 Tufan Download Manager 的设置中，加密后仅限您的 Windows 账户读取。
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in TDM's settings, encrypted for your Windows account.	Windows 凭据管理器无响应，登录信息和密码已保存在 Tufan Download Manager 的设置中，加密后仅限您的 Windows 账户读取。
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -6718,7 +6718,7 @@
 #. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest MDM can use
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Your own program ({version}) is too old: Tufan Download Manager needs {oldest} or newer	您的程序（{version}）版本过旧：MDM 需要 {oldest} 或更高版本
+	Your own program ({version}) is too old: Tufan Download Manager needs {oldest} or newer	您的程序（{version}）版本过旧：TDM 需要 {oldest} 或更高版本
 #. text in helpers.rs
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
@@ -6738,7 +6738,7 @@
 #. text in the Options window
 #. Options → Sites Logins → Use my yt-dlp config file: its tooltip
 #, machine
-	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Tufan Download Manager chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	yt-dlp 还会读取其自己的配置文件（在 Windows 上为 %APPDATA%\\yt-dlp\\config.txt，在 Linux 和 macOS 上为 ~/.config/yt-dlp/config）。MDM 选择的大部分内容（文件夹、名称和质量）仍然优先，但其中跳过或筛选视频的选项也适用。
+	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Tufan Download Manager chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	yt-dlp 还会读取其自己的配置文件（在 Windows 上为 %APPDATA%\\yt-dlp\\config.txt，在 Linux 和 macOS 上为 ~/.config/yt-dlp/config）。TDM 选择的大部分内容（文件夹、名称和质量）仍然优先，但其中跳过或筛选视频的选项也适用。
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
 #, machine
@@ -6846,7 +6846,7 @@
 #. text in the Options window
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
-	{device} is paired. It can control Tufan Download Manager now.	{device} 已配对，现在可以控制 MDM。
+	{device} is paired. It can control Tufan Download Manager now.	{device} 已配对，现在可以控制 TDM。
 #. text in remote.rs; text in traypanel.rs
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -6896,7 +6896,7 @@
 	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	{file} ({size}) 过大，无法作为地址列表。导入功能可读取大小不超过 {limit} 的文本文件、网页和 .ef2 导出文件。
 #. text in a dialog box
 #, machine
-	{file} was moved elsewhere by dragging it out of MDM, and Tufan Download Manager couldn't learn where. Look for it where you dropped it.	{file} 已通过拖出 Tufan Download Manager 移动到其他位置，MDM 无法得知具体位置。请在您放置它的位置查找。
+	{file} was moved elsewhere by dragging it out of TDM, and TDM couldn't learn where. Look for it where you dropped it.	{file} 已通过拖出 Tufan Download Manager 移动到其他位置，TDM 无法得知具体位置。请在您放置它的位置查找。
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -6991,7 +6991,7 @@
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	{name} is a 7z or RAR archive. Tufan Download Manager extracts those with 7-Zip, which isn't installed.	{name} 是 7z 或 RAR 压缩包。MDM 需用 7-Zip 解压此类文件，但尚未安装。
+	{name} is a 7z or RAR archive. Tufan Download Manager extracts those with 7-Zip, which isn't installed.	{name} 是 7z 或 RAR 压缩包。TDM 需用 7-Zip 解压此类文件，但尚未安装。
 #. text in errors.rs
 #. error: a helper (yt-dlp, ffmpeg, gallery-dl, Node.js) is being downloaded already, by MDM's automatic update or another copy of MDM; {name} = its name
 #. {name} = a file name (keep the braces as they are)
@@ -7026,7 +7026,7 @@
 #. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one MDM can use
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
 #, machine
-	{name} {version} is too old: Tufan Download Manager needs {oldest} or newer	{name} {version} 版本过旧：MDM 需要 {oldest} 或更高版本
+	{name} {version} is too old: Tufan Download Manager needs {oldest} or newer	{name} {version} 版本过旧：TDM 需要 {oldest} 或更高版本
 #. message or event log entry in the main window
 #. a video's or gallery's log: it failed in a way that usually means yt-dlp (or gallery-dl) is out of date with the site; {name} = yt-dlp or gallery-dl, {version} = the version used
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -7084,7 +7084,7 @@
 #. text in helpers.rs
 #. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
 #, machine
-	{runtime}, MDM's earlier copy: Node.js takes its place at the next update	{runtime}，MDM 的早期副本：Node.js 将在下次更新时取代它
+	{runtime}, TDM's earlier copy: Node.js takes its place at the next update	{runtime}，TDM 的早期副本：Node.js 将在下次更新时取代它
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
@@ -7100,7 +7100,7 @@
 #. text in errors.rs
 #. a debrid service's error: too many requests; MDM waits and retries
 #, machine
-	{service} asks to slow down; Tufan Download Manager will try again in a minute	{service} 要求降低请求频率；MDM 将在一分钟后重试
+	{service} asks to slow down; Tufan Download Manager will try again in a minute	{service} 要求降低请求频率；TDM 将在一分钟后重试
 #. text in errors.rs
 #. a debrid service's error: it wants the user to allow this computer (it sent an email)
 #, machine
@@ -7110,7 +7110,7 @@
 	{service} can't get this torrent: nobody shares it, or its link can't be read	{service} 无法获取此种子：无人做种，或链接无法读取
 #. text in errors.rs
 #, machine
-	{service} can't reach this file host right now; Tufan Download Manager will try again later	{service} 暂时无法访问此文件主机；MDM 将稍后重试
+	{service} can't reach this file host right now; Tufan Download Manager will try again later	{service} 暂时无法访问此文件主机；TDM 将稍后重试
 #. text in errors.rs
 #. a torrent through a debrid service: a file ticked in Add torrent isn't among the files the service has, so nothing was downloaded (rather than every file); {service} its name, {file} the file's path in the torrent
 #, machine
@@ -7149,7 +7149,7 @@
 	{service}: this needs a premium account	{service}：需要高级账户
 #. text in errors.rs
 #, machine
-	{service}: too many downloads at once through your account; Tufan Download Manager will try again	{service}：您的账户同时下载的任务过多；MDM 将重试
+	{service}: too many downloads at once through your account; Tufan Download Manager will try again	{service}：您的账户同时下载的任务过多；TDM 将重试
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up
 #, machine
@@ -7312,7 +7312,7 @@ extension	Add it from the Chrome Web Store	从 Chrome 网上应用店添加
 #. text in the browser extension
 #. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; MDM is the app's short name, keep it; short
 #, machine
-extension	Added to Tufan Download Manager	已添加到 MDM
+extension	Added to Tufan	已添加到 TDM
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 #, machine
@@ -7559,7 +7559,7 @@ extension	Forget	忘记
 #. text in the browser extension
 #. button on the download button over a video when the app didn't answer: opens the app's download page; MDM is the app's short name, keep it; very short
 #, machine
-extension	Get Tufan Download Manager	获取 MDM
+extension	Get Tufan	获取 TDM
 #. text in the browser extension
 #. the extension's description in the browser's list of extensions; keep the name Tufan Download Manager as it is
 #, machine
@@ -7683,7 +7683,7 @@ extension	Looking up took too long	查找耗时过长
 #. text in the browser extension
 #. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
 #, machine
-extension	Tufan Download Manager didn't answer	Tufan Download Manager未响应
+extension	Tufan didn't answer	Tufan Download Manager未响应
 #. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 #, machine
@@ -7949,7 +7949,7 @@ extension	Send to Link grabber	发送到链接抓取器
 #. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Tufan Download Manager's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Sending to MDM...	正在发送到 MDM...
+extension	Sending to Tufan...	正在发送到 TDM...
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: downloads go to another Tufan Download Manager, a server, at this address; short
 #, machine
@@ -8026,7 +8026,7 @@ extension	Starting...	正在启动...
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
-extension	Support Tufan Download Manager	赞助 MDM
+extension	Support Tufan	赞助 TDM
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
 #, machine
@@ -8779,7 +8779,7 @@ menu	OpenGL froze inside the graphics driver here	OpenGL 在此处的图形驱�
 #. menu command in the main window
 #. View → Draw with: a greyed note; this computer's OpenGL (its graphics driver) is too old, so MDM doesn't draw with it
 #, machine
-menu	OpenGL here is too old to draw Tufan Download Manager	此处的 OpenGL 版本过旧，无法绘制 MDM
+menu	OpenGL here is too old to draw Tufan Download Manager	此处的 OpenGL 版本过旧，无法绘制 TDM
 #. menu command in the main window
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window stayed empty for 10 seconds, so MDM started again another way
 #, machine
@@ -8889,7 +8889,7 @@ menu	Stop	停止
 menu	Stop Download	停止下载
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	Support &MDM	赞助 MDM(&M)
+menu	Support Tufan Download Manager	赞助 TDM(&M)
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

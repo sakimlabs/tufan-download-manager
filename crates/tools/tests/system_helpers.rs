@@ -225,7 +225,7 @@ fn gallery_dl(
         .map(|a| a.to_string_lossy().into_owned())
         .collect();
     assert_eq!(args, ["--ignore-config", "--", "https://x.test/g"]);
-    // Helpers' Use MDM's own copy: an explicit install, to the network (refused here).
+    // Helpers' Use TDM's own copy: an explicit install, to the network (refused here).
     if gallery::asset().is_some() {
         assert!(
             matches!(

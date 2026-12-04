@@ -353,7 +353,7 @@ pub fn init(data: &Path, name: &'static str) -> bool {
     let filter = std::env::var("MDM_LOG")
         .ok()
         .and_then(|f| EnvFilter::try_new(f).ok())
-        .unwrap_or_else(|| EnvFilter::new("warn,minidump=error,minidump_processor=error,minidump_unwind=error,breakpad_symbols=error,mdm=info,tufan_app=info,misterdownloadmanager=info,tufan_engine=info,tufan_torrent=info,tufan_crash=info,tufan_tools=info,tufan_ipc=info"));
+        .unwrap_or_else(|| EnvFilter::new("warn,minidump=error,minidump_processor=error,minidump_unwind=error,breakpad_symbols=error,tufan=info,tufan_app=info,misterdownloadmanager=info,tufan_engine=info,tufan_torrent=info,tufan_crash=info,tufan_tools=info,tufan_ipc=info"));
     tracing_subscriber::fmt()
         .with_writer(writer)
         .with_ansi(false)

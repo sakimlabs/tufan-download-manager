@@ -92,7 +92,7 @@ fn every_release_mdm_can_drive_saves_a_gallery() {
             .unwrap_or_else(|| panic!("{v}: no request"));
         assert_eq!(get.user_agent.as_deref(), Some(USER_AGENT), "{v}");
         rows.push(format!(
-            "{v}: chosen, reads and refuses addresses, saved {} with MDM's User-Agent",
+            "{v}: chosen, reads and refuses addresses, saved {} with TDM's User-Agent",
             saved[0].file_name().to_string_lossy()
         ));
         // #769: with MDM's engine, gallery-dl lists the file (1.26 and later) and the engine
@@ -141,7 +141,7 @@ fn every_release_mdm_can_drive_saves_a_gallery() {
         let events: Vec<&str> = p.events.iter().map(|(_, e)| e.as_str()).collect();
         let by_engine = tufan_tools::gallery::Accepts::of(&v).print;
         assert_eq!(
-            events.iter().any(|e| e.starts_with("MDM saved 1 files")),
+            events.iter().any(|e| e.starts_with("TDM saved 1 files")),
             by_engine,
             "{v}: {events:?}"
         );
@@ -152,7 +152,7 @@ fn every_release_mdm_can_drive_saves_a_gallery() {
                 .find(|e| e.path.starts_with("/gen/64K/"))
                 .unwrap_or_else(|| panic!("{v}: no request"));
             assert_eq!(get.user_agent.as_deref(), Some(USER_AGENT), "{v}");
-            rows.push(format!("{v}: listed, saved by MDM's engine"));
+            rows.push(format!("{v}: listed, saved by TDM's engine"));
         }
     }
     for r in rows {

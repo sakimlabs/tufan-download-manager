@@ -560,9 +560,9 @@ impl After {
     fn since(self) -> &'static str {
         match self {
             After::Wake => "since the computer woke",
-            After::Login => "since MDM started with the session",
+            After::Login => "since TDM started with the session",
             After::Hidden => {
-                "with every window of MDM's hidden or minimized and its thread waiting"
+                "with every window of TDM's hidden or minimized and its thread waiting"
             }
         }
     }
@@ -571,7 +571,7 @@ impl After {
     fn mark(self) -> &'static str {
         match self {
             After::Wake => "the wake",
-            After::Login => "MDM's start",
+            After::Login => "TDM's start",
             After::Hidden => "the stall's start",
         }
     }
@@ -580,7 +580,7 @@ impl After {
     fn had_just(self) -> &'static str {
         match self {
             After::Wake => "the computer had just woken",
-            After::Login => "MDM had just started with the session",
+            After::Login => "TDM had just started with the session",
             After::Hidden => {
                 "every window was hidden or minimized, and the computer kept its thread waiting"
             }
@@ -1102,12 +1102,12 @@ mod watchdog_tests {
     fn the_log_says_whose_time_it_was() {
         assert_eq!(
             Computers::login().after.since(),
-            "since MDM started with the session"
+            "since TDM started with the session"
         );
         assert_eq!(Computers::wake(1).after.since(), "since the computer woke");
         assert_eq!(
             Computers::hidden(1, 0).after.since(),
-            "with every window of MDM's hidden or minimized and its thread waiting"
+            "with every window of TDM's hidden or minimized and its thread waiting"
         );
         for a in [After::Wake, After::Login, After::Hidden] {
             assert_eq!(After::from_u8(a as u8), Some(a));
@@ -1213,7 +1213,7 @@ mod watchdog_tests {
         let t = tufan_crash::report::text(&input, None);
         assert!(t.contains("Its thread ran 0.1 of 8.0 s."), "{t}");
         assert!(
-            t.contains("812 page-ins during the freeze (pages of MDM read from disk"),
+            t.contains("812 page-ins during the freeze (pages of TDM read from disk"),
             "{t}"
         );
         // A reading without them (Windows, Linux) leaves them unknown, not 0.

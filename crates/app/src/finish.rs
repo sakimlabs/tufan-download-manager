@@ -31,7 +31,7 @@ impl SnoozeFor {
         // i18n: Snooze menu of the Download complete window: show no Download complete window for this long
         crate::i18n::mark("For 8 hours"),
         // i18n: Snooze menu of the Download complete window: show no Download complete window until MDM is started again
-        crate::i18n::mark("Until MDM restarts"),
+        crate::i18n::mark("Until Tufan Download Manager restarts"),
     ];
 
     /// Its length in seconds; none for `Restart`.
@@ -50,7 +50,7 @@ impl SnoozeFor {
 pub enum Until {
     /// Unix seconds (the wall clock, so "until 14:30" holds across the computer's sleep).
     At(i64),
-    /// Until MDM restarts.
+    /// Until Tufan Download Manager restarts.
     Restart,
 }
 
@@ -331,7 +331,7 @@ mod tests {
         assert_eq!(back.until(200), Some(Until::At(3700)));
         // Read back after its time: over.
         assert!(!Snooze::from_saved(s.saved(), 3700).active(3700));
-        // Until MDM restarts: never saved, so the next start isn't snoozed.
+        // Until Tufan Download Manager restarts: never saved, so the next start isn't snoozed.
         s.start(SnoozeFor::Restart, 100);
         assert!(s.active(i64::MAX));
         assert!(!s.expire(i64::MAX));

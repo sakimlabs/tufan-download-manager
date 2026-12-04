@@ -257,7 +257,7 @@ const CLIPBOARD_WAIT: std::time::Duration = std::time::Duration::from_millis(500
 fn clipboard_lock() -> Option<egui_winit::clipboard::SystemClipboardLock> {
     let lock = egui_winit::clipboard::lock_system_clipboard(CLIPBOARD_WAIT);
     if lock.is_none() {
-        tracing::warn!("clipboard: still in use elsewhere in MDM, not read or written");
+        tracing::warn!("clipboard: still in use elsewhere in TDM, not read or written");
     }
     lock
 }
@@ -384,7 +384,7 @@ pub fn main() -> std::process::ExitCode {
     // not. Linux and macOS have no such switch, only their own fixed limits (naming::Limits).
     #[cfg(windows)]
     tufan_engine::naming::set_long_paths(win32::long_paths_enabled());
-    // misterdownloadmanager-cli's commands (crates/cli): its launcher starts this program for
+    // tufandownloadmanager-cli's commands (crates/cli): its launcher starts this program for
     // them. Nothing of the app's runs: no window, instance, crash monitor or crash log.
     if let Some(cli) = tufan_cli::launched(std::env::args_os().collect()) {
         // The default browser's User-Agent (#668): a command's download starts at once, so it

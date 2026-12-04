@@ -1250,7 +1250,7 @@ pub fn checks(advanced: bool) -> Vec<Check> {
         Registration::NoBrowser => check(
             false,
             // i18n: a check of Test browser integration (Linux, macOS): MDM found no browser it can connect to (one installed as a Flatpak isn't found)
-            "No browser MDM can connect to was found",
+            "No browser Tufan Download Manager can connect to was found",
             Some("not-installed"),
         ),
         Registration::HelperMissing(path) => {

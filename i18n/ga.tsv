@@ -302,7 +302,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Íoslódálann seirbhís díbhríde nasc óstach comhaid le do chuntas íoctha féin agus tugann sí nasc díreach do MDM. Ná húsáid ach do chuntas féin: má roinneann tú cuntas nó a naisc, sáraíonn tú téarmaí na seirbhísí agus féadfar é a chur ar fionraí. Fanann íoslódálacha a thosaigh an brabhsálaí cheana féin mar atá siad.
+	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Íoslódálann seirbhís díbhríde nasc óstach comhaid le do chuntas íoctha féin agus tugann sí nasc díreach do TDM. Ná húsáid ach do chuntas féin: má roinneann tú cuntas nó a naisc, sáraíonn tú téarmaí na seirbhísí agus féadfar é a chur ar fionraí. Fanann íoslódálacha a thosaigh an brabhsálaí cheana féin mar atá siad.
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -324,7 +324,7 @@
 #. message or event log entry in the main window
 #. event log, at start: MDM was closed while this download was being moved to another folder; {folder} is where its file is now
 #, machine
-	A move was cut short when Tufan Download Manager closed: the download is in {folder}	Cuireadh stop leis an aistriú nuair a dúnadh MDM: tá an íoslódáil i {folder}
+	A move was cut short when Tufan Download Manager closed: the download is in {folder}	Cuireadh stop leis an aistriú nuair a dúnadh TDM: tá an íoslódáil i {folder}
 #. text in the settings
 #. Options → DNS: the NextDNS configuration ID typed isn't one
 #, machine
@@ -611,7 +611,7 @@
 	All the uploader's	Gach ceann ón uaslódálaí
 #. text in helpers.rs
 #, machine
-	All three are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.	Tá na trí cinn foinse oscailte. Faigheann Tufan Download Manager iad óna n-eisiúintí oifigiúla lena íoslódálaí féin agus seiceálann sé síniú gach comhaid sula ritheann sé iad. Timpeall 140 MB, uair amháin.
+	All three are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 140 MB, once.	Tá na trí cinn foinse oscailte. Faigheann Tufan Download Manager iad óna n-eisiúintí oifigiúla lena íoslódálaí féin agus seiceálann sé síniú gach comhaid sula ritheann sé iad. Timpeall 140 MB, uair amháin.
 #. text in cnl.rs
 #. button in the Click'n'Load window: let this site send links (remembered)
 #, machine
@@ -931,7 +931,7 @@
 	Bosnia and Herzegovina	An Bhoisnia agus an Heirseagaivéin
 #. text in helpers.rs
 #, machine
-	Both are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	Tá an dá cheann foinse oscailte. Faigheann Tufan Download Manager iad óna n-eisiúintí oifigiúla lena íoslódálaí féin agus seiceálann sé síniú gach comhaid sula ritheann sé. Thart ar 100 MB, uair amháin.
+	Both are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 100 MB, once.	Tá an dá cheann foinse oscailte. Faigheann Tufan Download Manager iad óna n-eisiúintí oifigiúla lena íoslódálaí féin agus seiceálann sé síniú gach comhaid sula ritheann sé. Thart ar 100 MB, uair amháin.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1134,7 +1134,7 @@
 #. text in the Options window
 #. tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
 #, machine
-	Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Nuair atá sé roghnaithe, taispeánann cliceáil ar dheilbhín Tufan Download Manager cad atá á íoslódáil, leis na cnaipí Sos agus Cealaigh, agus osclaíonn cliceáil dúbailte an fhuinneog; mura bhfuil sé roghnaithe, taispeánann nó folaíonn cliceáil an fhuinneog
+	Checked, a click on TDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Nuair atá sé roghnaithe, taispeánann cliceáil ar dheilbhín Tufan Download Manager cad atá á íoslódáil, leis na cnaipí Sos agus Cealaigh, agus osclaíonn cliceáil dúbailte an fhuinneog; mura bhfuil sé roghnaithe, taispeánann nó folaíonn cliceáil an fhuinneog
 #. text in the Options window
 #. tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
@@ -1142,7 +1142,7 @@
 #. text in the Options window
 #. tooltip of "Keep private-window downloads in the list": checked, downloads from a browser's private (incognito) window are saved in the list and survive MDM closing or restarting; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved.
 #, machine
-	Checked, downloads from a browser's private window are saved in the list and are still there when Tufan Download Manager restarts; unchecked, they are kept in memory only and are gone when Tufan Download Manager closes. Their cookies are never saved	Má tá sé seiceáilte, sábhálfar íoslódálacha ó fhuinneog phríobháideach brabhsálaí sa liosta agus beidh siad ann fós nuair a atosóidh MDM; mura bhfuil sé seiceáilte, coimeádtar i gcuimhne amháin iad agus beidh siad imithe nuair a dhúnfaidh MDM. Ní shábháltar a gcuid fianán riamh.
+	Checked, downloads from a browser's private window are saved in the list and are still there when Tufan Download Manager restarts; unchecked, they are kept in memory only and are gone when Tufan Download Manager closes. Their cookies are never saved	Má tá sé seiceáilte, sábhálfar íoslódálacha ó fhuinneog phríobháideach brabhsálaí sa liosta agus beidh siad ann fós nuair a atosóidh TDM; mura bhfuil sé seiceáilte, coimeádtar i gcuimhne amháin iad agus beidh siad imithe nuair a dhúnfaidh TDM. Ní shábháltar a gcuid fianán riamh.
 #. message or event log entry in the main window
 #. event log entry after Recheck: {have} and {total} are sizes ("1.2 GB of 4 GB there")
 #, machine
@@ -1479,13 +1479,13 @@
 	Customize "Download progress" dialog	Saincheap dialóg "Dul chun cinn íoslódála"
 #. text in the Options window
 #, machine
-	Customize keys to prevent or force downloading with Tufan Download Manager	Saincheap eochracha chun íoslódáil le Tufan Download Manager a chosc nó a chur i bhfeidhm
+	Customize keys to prevent or force downloading with TDM	Saincheap eochracha chun íoslódáil le Tufan Download Manager a chosc nó a chur i bhfeidhm
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager Download panels in browsers	Saincheap painéil Íoslódála Tufan Download Manager i mbrabhsálaithe
+	Customize TDM download panels in browsers	Saincheap painéil Íoslódála Tufan Download Manager i mbrabhsálaithe
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager menu items in context menu of browsers	Saincheap míreanna roghchláir Tufan Download Manager i roghchlár comhthéacs na mbrabhsálaithe
+	Customize TDM menu items in browser context menus	Saincheap míreanna roghchláir Tufan Download Manager i roghchlár comhthéacs na mbrabhsálaithe
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1695,7 +1695,7 @@
 #. text in the Options window
 #. Options, Downloads, under "Show download complete dialog": snoozed with "Until MDM restarts"
 #, machine
-	Download complete is snoozed until Tufan Download Manager restarts	Tá an fhuinneog “Íoslódáil críochnaithe” curtha ar athló go dtí go n-atosóidh MDM
+	Download complete is snoozed until Tufan Download Manager restarts	Tá an fhuinneog “Íoslódáil críochnaithe” curtha ar athló go dtí go n-atosóidh TDM
 #. text in the Options window
 #. Options, Downloads, under "Show download complete dialog": {time} when the snooze ends, like "14:30"
 #. {time} = a time of day (keep the braces as they are)
@@ -1820,11 +1820,11 @@
 #. Video helpers: MDM's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading MDM's own copy...	Ag íoslódáil cóip Tufan Download Manager féin...
+	Downloading TDM's own copy...	Ag íoslódáil cóip Tufan Download Manager féin...
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
 #, machine
-	Downloading MDM's own copy... {percent}%	Ag íoslódáil cóip Tufan Download Manager féin... {percent}%
+	Downloading TDM's own copy... {percent}%	Ag íoslódáil cóip Tufan Download Manager féin... {percent}%
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1862,7 +1862,7 @@
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after Tufan Download Manager restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Fanann íoslódálacha ó fhuinneog phríobháideach brabhsálaí i liosta Tufan Download Manager mar aon cheann eile, fiú tar éis do Tufan Download Manager atosú; ní shábháiltear a gcuid fianán riamh. Chun iad a choinneáil sa chuimhne amháin, díroghnaigh {options} → {general} → {checkbox}.
+	Downloads from a browser's private window stay in TDM's list like any other, also after TDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Fanann íoslódálacha ó fhuinneog phríobháideach brabhsálaí i liosta Tufan Download Manager mar aon cheann eile, fiú tar éis do Tufan Download Manager atosú; ní shábháiltear a gcuid fianán riamh. Chun iad a choinneáil sa chuimhne amháin, díroghnaigh {options} → {general} → {checkbox}.
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -2401,7 +2401,7 @@
 #. text in the download list (sizes, speeds, status)
 #. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and it is in memory only, gone from the list when MDM closes
 #, machine
-	From a private window: in memory only, gone from the list when Tufan Download Manager closes	Ó fhuinneog phríobháideach: sa chuimhne amháin, imíonn ón liosta nuair a dhúnann MDM
+	From a private window: in memory only, gone from the list when Tufan Download Manager closes	Ó fhuinneog phríobháideach: sa chuimhne amháin, imíonn ón liosta nuair a dhúnann TDM
 #. text in the download list (sizes, speeds, status)
 #. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and MDM's list keeps it after a restart (Options → General → Keep private-window downloads in the list)
 #, machine
@@ -2823,7 +2823,7 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
-	it is not an archive Tufan Download Manager extracts	ní cartlann é a bhaineann MDM
+	it is not an archive Tufan Download Manager extracts	ní cartlann é a bhaineann TDM
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2848,7 +2848,7 @@
 #. text in the Batch download window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to Tufan Download Manager download queue. Use the asterisk wildcard for the file name pattern.	Is féidir grúpa d’ainmneacha comhad seicheamhacha ar nós img001.jpg, img002.jpg, srl.,\nimg100.jpg a chur le scuaine íoslódála MDM. Bain úsáid as an gcarachtar fiáin réiltín don phatrún ainm comhaid.
+	It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to Tufan Download Manager download queue. Use the asterisk wildcard for the file name pattern.	Is féidir grúpa d’ainmneacha comhad seicheamhacha ar nós img001.jpg, img002.jpg, srl.,\nimg100.jpg a chur le scuaine íoslódála TDM. Bain úsáid as an gcarachtar fiáin réiltín don phatrún ainm comhaid.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2929,7 +2929,7 @@
 #. text in helpers.rs
 #. Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 #, machine
-	Keep MDM's helpers up to date automatically	Coinnigh cúntóirí Tufan Download Manager cothrom le dáta go huathoibríoch
+	Keep TDM's helpers up to date automatically	Coinnigh cúntóirí Tufan Download Manager cothrom le dáta go huathoibríoch
 #. message or event log entry in the main window; text in the Options window
 #. checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
 #, machine
@@ -3340,12 +3340,12 @@
 #. text in remote.rs
 #. remote control page (on a phone): MDM can't be reached while pairing
 #, machine
-	Tufan Download Manager does not answer. Check that it is running and on the same network.	Ní fhreagraíonn MDM. Seiceáil go bhfuil sé ag rith agus ar an líonra céanna.
+	Tufan Download Manager does not answer. Check that it is running and on the same network.	Ní fhreagraíonn TDM. Seiceáil go bhfuil sé ag rith agus ar an líonra céanna.
 #. text in remote.rs
 #. remote control page (on a phone): MDM can't be reached now; the page keeps trying by itself
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Tufan Download Manager does not answer. Trying again...	Ní fhreagraíonn MDM. Ag iarraidh arís...
+	Tufan Download Manager does not answer. Trying again...	Ní fhreagraíonn TDM. Ag iarraidh arís...
 #. text in helpers.rs
 #. Video helpers: MDM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
 #, machine
@@ -3356,7 +3356,7 @@
 	Tufan Download Manager has no copy for this system: install Node.js or Deno, or use another program	Níl cóip ag Tufan Download Manager don chóras seo: suiteáil Node.js nó Deno, nó bain úsáid as clár eile
 #. text in softgl.rs
 #, machine
-	Tufan Download Manager has no data folder	Níl fillteán sonraí ag MDM
+	Tufan Download Manager has no data folder	Níl fillteán sonraí ag TDM
 #. text in remote.rs
 #. remote control page (on a phone): no pairing code is shown in MDM; "Pair a device" is MDM's button
 #, machine
@@ -3364,45 +3364,45 @@
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked ffmpeg builds can't be read ({detail})	Ní féidir liosta Tufan Download Manager de thógálacha ffmpeg seiceáilte a léamh ({detail})
+	TDM's list of checked ffmpeg builds can't be read ({detail})	Ní féidir liosta Tufan Download Manager de thógálacha ffmpeg seiceáilte a léamh ({detail})
 #. text in errors.rs
 #. error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked ffmpeg builds could not be downloaded: {error}	Níorbh fhéidir liosta Tufan Download Manager de thógálacha ffmpeg seiceáilte a íoslódáil: {error}
+	TDM's list of checked ffmpeg builds could not be downloaded: {error}	Níorbh fhéidir liosta Tufan Download Manager de thógálacha ffmpeg seiceáilte a íoslódáil: {error}
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked ffmpeg builds has none for this computer	Níl aon cheann do ríomhaire seo i liosta Tufan Download Manager de thógálacha ffmpeg seiceáilte
+	TDM's list of checked ffmpeg builds has none for this computer	Níl aon cheann do ríomhaire seo i liosta Tufan Download Manager de thógálacha ffmpeg seiceáilte
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Tá liosta Tufan Download Manager de thógálacha ffmpeg seiceáilte níos sine ná ceann a úsáideadh cheana, mar sin níor suiteáladh ffmpeg
+	TDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Tá liosta Tufan Download Manager de thógálacha ffmpeg seiceáilte níos sine ná ceann a úsáideadh cheana, mar sin níor suiteáladh ffmpeg
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed	Níl liosta Tufan Download Manager de thógálacha ffmpeg seiceáilte sínithe ag eochair MDM, mar sin níor suiteáladh ffmpeg
+	TDM's list of checked ffmpeg builds isn't signed by TDM's key, so ffmpeg wasn't installed	Níl liosta Tufan Download Manager de thógálacha ffmpeg seiceáilte sínithe ag eochair TDM, mar sin níor suiteáladh ffmpeg
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked software renderers can't be read ({detail})	Ní féidir liosta Tufan Download Manager de rindreálaithe bogearraí a seiceáladh a léamh ({detail})
+	TDM's list of checked software renderers can't be read ({detail})	Ní féidir liosta Tufan Download Manager de rindreálaithe bogearraí a seiceáladh a léamh ({detail})
 #. text in errors.rs
 #. error installing Mesa's software renderer (it draws MDM's windows where there is no graphics card): MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked software renderers could not be downloaded: {error}	Níorbh fhéidir liosta Tufan Download Manager de rindreálaithe bogearraí a seiceáladh a íoslódáil: {error}
+	TDM's list of checked software renderers could not be downloaded: {error}	Níorbh fhéidir liosta Tufan Download Manager de rindreálaithe bogearraí a seiceáladh a íoslódáil: {error}
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked software renderers has none for this computer	Níl aon cheann don ríomhaire seo i liosta Tufan Download Manager de rindreálaithe bogearraí a seiceáladh
+	TDM's list of checked software renderers has none for this computer	Níl aon cheann don ríomhaire seo i liosta Tufan Download Manager de rindreálaithe bogearraí a seiceáladh
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked software renderers is older than one already used, so nothing was installed	Tá liosta Tufan Download Manager de rindreálaithe bogearraí a seiceáladh níos sine ná ceann a úsáideadh cheana, mar sin níor suiteáladh aon rud
+	TDM's list of checked software renderers is older than one already used, so nothing was installed	Tá liosta Tufan Download Manager de rindreálaithe bogearraí a seiceáladh níos sine ná ceann a úsáideadh cheana, mar sin níor suiteáladh aon rud
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed	Níl liosta Tufan Download Manager de rindreálaithe bogearraí a seiceáladh sínithe le heochair MDM, mar sin níor suiteáladh aon rud
+	TDM's list of checked software renderers isn't signed by TDM's key, so nothing was installed	Níl liosta Tufan Download Manager de rindreálaithe bogearraí a seiceáladh sínithe le heochair TDM, mar sin níor suiteáladh aon rud
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 #, machine
@@ -3900,7 +3900,7 @@
 #. text in the Options window
 #. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Níor fhreagair aon fháinne eochracha córais, mar sin coimeádtar sínithe isteach agus pasfhocail i socruithe MDM, nach féidir ach leat a léamh.
+	No system keyring answered, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Níor fhreagair aon fháinne eochracha córais, mar sin coimeádtar sínithe isteach agus pasfhocail i socruithe TDM, nach féidir ach leat a léamh.
 #. text in the Add torrent window
 #. Add torrent: the title in the empty list of files, before a torrent is read
 #, machine
@@ -4076,7 +4076,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach MDM.	Múchta: ní féidir le haon rud ar an líonra Tufan Download Manager a bhaint amach.
+	Off: nothing on the network can reach TDM.	Múchta: ní féidir le haon rud ar an líonra Tufan Download Manager a bhaint amach.
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
 #, machine
@@ -4134,7 +4134,7 @@
 #. text in the Options window
 #. Archive passwords window: how the list is used
 #, machine
-	One password per line, tried in this order on an encrypted archive before Tufan Download Manager asks. The one that fits moves to the top.	Pasfhocal amháin in aghaidh na líne, a ndéantar iarracht orthu san ord seo ar chartlann criptithe sula n-iarrann MDM. Bogann an ceann a oireann go dtí an barr.
+	One password per line, tried in this order on an encrypted archive before Tufan Download Manager asks. The one that fits moves to the top.	Pasfhocal amháin in aghaidh na líne, a ndéantar iarracht orthu san ord seo ar chartlann criptithe sula n-iarrann TDM. Bogann an ceann a oireann go dtí an barr.
 #. option (radio button) in the Scheduler window
 #, machine
 	One-time downloading	Íoslódáil aonuaire
@@ -4161,7 +4161,7 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.	Ní fheiceann ná ní athraíonn ach gléasanna péireáilte aon rud. An chéad uair, tugann brabhsálaí an fhóin rabhadh faoi theastas Tufan Download Manager féin: is é an méarlorg an ceann thuas.
+	Only paired devices see or change anything. The first time, the phone's browser warns about TDM's own certificate: its fingerprint is the one above.	Ní fheiceann ná ní athraíonn ach gléasanna péireáilte aon rud. An chéad uair, tugann brabhsálaí an fhóin rabhadh faoi theastas Tufan Download Manager féin: is é an méarlorg an ceann thuas.
 #. text in playlistdlg.rs
 #. in Download video, a list longer than MDM lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
@@ -4683,7 +4683,7 @@
 #. text in crashui.rs
 #. crash report window button: start MDM again
 #, machine
-	Restart Tufan Download Manager	Atosaigh MDM
+	Restart Tufan Download Manager	Atosaigh TDM
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	Athchóirigh na catagóirí ionsuite
@@ -5780,14 +5780,14 @@
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed	Ní hé an ffmpeg íoslódáilte an tógáil a ainmníonn liosta Tufan Download Manager de thógálacha seiceáilte, mar sin níor suiteáladh é
+	the downloaded ffmpeg isn't the build TDM's list of checked builds names, so it wasn't installed	Ní hé an ffmpeg íoslódáilte an tógáil a ainmníonn liosta Tufan Download Manager de thógálacha seiceáilte, mar sin níor suiteáladh é
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	ní mheaitseálann an clár íoslódáilte a sheicshuim sínithe
 #. text in errors.rs
 #. error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed	Ní hé an rindreálaí bogearraí íoslódáilte an tógáil atá ainmnithe i liosta Tufan Download Manager de thógálacha a seiceáladh, mar sin níor suiteáladh é
+	the downloaded software renderer isn't the build TDM's list of checked builds names, so it wasn't installed	Ní hé an rindreálaí bogearraí íoslódáilte an tógáil atá ainmnithe i liosta Tufan Download Manager de thógálacha a seiceáladh, mar sin níor suiteáladh é
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5993,7 +5993,7 @@
 #. text in errors.rs
 #. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
 #, machine
-	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	sheol an suíomh leathanach gréasáin in ionad an chomhaid (leathanach feithimh, captcha nó síniú isteach): oscail an nasc i do bhrabhsálaí, críochnaigh ann, agus tiocfaidh an íoslódáil ar ais chuig MDM
+	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	sheol an suíomh leathanach gréasáin in ionad an chomhaid (leathanach feithimh, captcha nó síniú isteach): oscail an nasc i do bhrabhsálaí, críochnaigh ann, agus tiocfaidh an íoslódáil ar ais chuig TDM
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
@@ -6060,7 +6060,7 @@
 #. text in the Options window
 #. Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and Tufan Download Manager doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Tá an cnuas eochracha córais faoi ghlas agus ní dhíghlasálann Tufan Download Manager é, mar sin coimeádtar sínithe isteach agus pasfhocail i socruithe MDM, nach féidir ach leat a léamh.
+	The system keyring is locked and TDM doesn't unlock it, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Tá an cnuas eochracha córais faoi ghlas agus ní dhíghlasálann Tufan Download Manager é, mar sin coimeádtar sínithe isteach agus pasfhocail i socruithe TDM, nach féidir ach leat a léamh.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -6629,7 +6629,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).	Clóscríobh an cód seo ag {page} agus ceadaigh MDM; ag fanacht ort (tagann deireadh leis an gcód i {time}).
+	Type this code at {page} and allow TDM; waiting for you (the code expires in {time}).	Clóscríobh an cód seo ag {page} agus ceadaigh TDM; ag fanacht ort (tagann deireadh leis an gcód i {time}).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -6687,7 +6687,7 @@
 #. text in finish.rs
 #. Snooze menu of the Download complete window: show no Download complete window until MDM is started again
 #, machine
-	Until Tufan Download Manager restarts	Go dtí go n-atosóidh MDM
+	Until Tufan Download Manager restarts	Go dtí go n-atosóidh TDM
 #. button in the Options window
 #. button (short): move the account up the list (accounts are asked in the list's order)
 #, machine
@@ -6768,13 +6768,13 @@
 #. text in helpers.rs
 #. Video helpers: button: go back to the copy MDM downloads and checks itself
 #, machine
-	Use MDM's own copy	Úsáid cóip Tufan Download Manager féin
+	Use TDM's own copy	Úsáid cóip Tufan Download Manager féin
 #. text in helpers.rs
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Use MDM's own copy of {name}	Úsáid cóip Tufan Download Manager féin de {name}
+	Use TDM's own copy of {name}	Úsáid cóip Tufan Download Manager féin de {name}
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 #, machine
@@ -7034,7 +7034,7 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.	Níor fhreagair Bainisteoir Dintiúirí Windows, mar sin coimeádtar sínithe isteach agus pasfhocail i socruithe MDM, criptithe le haghaidh do chuntais Windows.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in TDM's settings, encrypted for your Windows account.	Níor fhreagair Bainisteoir Dintiúirí Windows, mar sin coimeádtar sínithe isteach agus pasfhocail i socruithe TDM, criptithe le haghaidh do chuntais Windows.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -7122,7 +7122,7 @@
 	Your browser	Do bhrabhsálaí
 #. text in the Options window
 #, machine
-	Your default browser isn't one Tufan Download Manager knows: a current Chrome's User-Agent	Níl do bhrabhsálaí réamhshocraithe ar cheann atá ar eolas ag MDM: User-Agent Chrome reatha
+	Your default browser isn't one Tufan Download Manager knows: a current Chrome's User-Agent	Níl do bhrabhsálaí réamhshocraithe ar cheann atá ar eolas ag TDM: User-Agent Chrome reatha
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
@@ -7139,7 +7139,7 @@
 #. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest MDM can use
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Your own program ({version}) is too old: Tufan Download Manager needs {oldest} or newer	Tá do chlár féin ({version}) róshean: teastaíonn {oldest} nó níos nuaí ó MDM
+	Your own program ({version}) is too old: Tufan Download Manager needs {oldest} or newer	Tá do chlár féin ({version}) róshean: teastaíonn {oldest} nó níos nuaí ó TDM
 #. text in helpers.rs
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
@@ -7159,7 +7159,7 @@
 #. text in the Options window
 #. Options → Sites Logins → Use my yt-dlp config file: its tooltip
 #, machine
-	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Tufan Download Manager chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	Léann yt-dlp a chuid comhad cumraíochta féin freisin (ar Windows %APPDATA%\\yt-dlp\\config.txt, ar Linux agus macOS ~/.config/yt-dlp/config). Is é an rud a roghnaíonn MDM, an fillteán, an t-ainm agus an cháilíocht, a bhuaileann fós, ach tá feidhm ag roghanna ansin a scipeann nó a scagann físeáin freisin.
+	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Tufan Download Manager chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	Léann yt-dlp a chuid comhad cumraíochta féin freisin (ar Windows %APPDATA%\\yt-dlp\\config.txt, ar Linux agus macOS ~/.config/yt-dlp/config). Is é an rud a roghnaíonn TDM, an fillteán, an t-ainm agus an cháilíocht, a bhuaileann fós, ach tá feidhm ag roghanna ansin a scipeann nó a scagann físeáin freisin.
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
 #, machine
@@ -7319,7 +7319,7 @@
 	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	Tá {file} ró-mhór le húsáid mar liosta seoltaí ({size}). Léann an t-allmhairiú comhaid téacs, leathanaigh ghréasáin agus easpórtálacha .ef2 suas le {limit}.
 #. text in a dialog box
 #, machine
-	{file} was moved elsewhere by dragging it out of MDM, and Tufan Download Manager couldn't learn where. Look for it where you dropped it.	Bogadh {file} in áit eile trína tharraingt amach as MDM, agus níorbh fhéidir le Tufan Download Manager a fháil amach cá raibh sé. Cuardaigh é san áit ar scaoil tú é.
+	{file} was moved elsewhere by dragging it out of TDM, and TDM couldn't learn where. Look for it where you dropped it.	Bogadh {file} in áit eile trína tharraingt amach as TDM, agus níorbh fhéidir le Tufan Download Manager a fháil amach cá raibh sé. Cuardaigh é san áit ar scaoil tú é.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -7449,7 +7449,7 @@
 #. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one MDM can use
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
 #, machine
-	{name} {version} is too old: Tufan Download Manager needs {oldest} or newer	Tá {name} {version} róshean: teastaíonn {oldest} nó níos nuaí ó MDM
+	{name} {version} is too old: Tufan Download Manager needs {oldest} or newer	Tá {name} {version} róshean: teastaíonn {oldest} nó níos nuaí ó TDM
 #. message or event log entry in the main window
 #. a video's or gallery's log: it failed in a way that usually means yt-dlp (or gallery-dl) is out of date with the site; {name} = yt-dlp or gallery-dl, {version} = the version used
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -7507,7 +7507,7 @@
 #. text in helpers.rs
 #. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
 #, machine
-	{runtime}, MDM's earlier copy: Node.js takes its place at the next update	{runtime}, cóip níos luaithe de MDM: glacann Node.js a áit ag an gcéad nuashonrú eile
+	{runtime}, TDM's earlier copy: Node.js takes its place at the next update	{runtime}, cóip níos luaithe de TDM: glacann Node.js a áit ag an gcéad nuashonrú eile
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
@@ -7735,7 +7735,7 @@ extension	Add it from the Chrome Web Store	Cuir leis ón Chrome Web Store
 #. text in the browser extension
 #. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; MDM is the app's short name, keep it; short
 #, machine
-extension	Added to Tufan Download Manager	Curtha le MDM
+extension	Added to Tufan	Curtha le TDM
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 #, machine
@@ -7982,7 +7982,7 @@ extension	Forget	Déan dearmad
 #. text in the browser extension
 #. button on the download button over a video when the app didn't answer: opens the app's download page; MDM is the app's short name, keep it; very short
 #, machine
-extension	Get Tufan Download Manager	Faigh MDM
+extension	Get Tufan	Faigh TDM
 #. text in the browser extension
 #. the extension's description in the browser's list of extensions; keep the name Tufan Download Manager as it is
 #, machine
@@ -8106,7 +8106,7 @@ extension	Looking up took too long	Thóg an cuardach rófhada
 #. text in the browser extension
 #. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
 #, machine
-extension	Tufan Download Manager didn't answer	Níor fhreagair MDM
+extension	Tufan didn't answer	Níor fhreagair TDM
 #. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 #, machine
@@ -8372,7 +8372,7 @@ extension	Send to Link grabber	Seol chuig an ngabhálaí nasc
 #. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Tufan Download Manager's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Sending to MDM...	Ag seoladh chuig MDM...
+extension	Sending to Tufan...	Ag seoladh chuig TDM...
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: downloads go to another Tufan Download Manager, a server, at this address; short
 #, machine
@@ -8449,7 +8449,7 @@ extension	Starting...	Ag tosú...
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
-extension	Support Tufan Download Manager	Tacaigh le MDM
+extension	Support Tufan	Tacaigh le TDM
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
 #, machine
@@ -8939,7 +8939,7 @@ menu	Aero	Aero
 #. menu command in the main window
 #. View → Draw with: a greyed note under the choices; the choice takes effect when MDM is started again
 #, machine
-menu	Applies the next time Tufan Download Manager starts	Beidh feidhm leis an chéad uair eile a thosóidh MDM
+menu	Applies the next time Tufan Download Manager starts	Beidh feidhm leis an chéad uair eile a thosóidh TDM
 #. menu command in the main window
 #. View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
 #, machine
@@ -9326,7 +9326,7 @@ menu	Software (llvmpipe) draws from the next start	Tarraingíonn rindreálaí bo
 #. menu command in the main window
 #. View → Draw with: a greyed note; what draws the windows: Mesa's software renderer, llvmpipe (keep the name), because no graphics card here has a driver MDM can draw with
 #, machine
-menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	Rindreálaí bogearraí (llvmpipe): níl tiománaí ag aon chárta grafaicí anseo do MDM
+menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	Rindreálaí bogearraí (llvmpipe): níl tiománaí ag aon chárta grafaicí anseo do TDM
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9348,7 +9348,7 @@ menu	Stop Download	Cuir an íoslódáil ar stad
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &MDM	Tacaigh le &MDM
+menu	Support Tufan Download Manager	Tacaigh le &TDM
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

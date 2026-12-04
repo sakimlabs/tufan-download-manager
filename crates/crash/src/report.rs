@@ -109,7 +109,7 @@ pub fn text(input: &Input, home: Option<&Path>) -> String {
                             secs(b.wall_ms)
                         ),
                         (Some(Stuck::Starved), Some(b)) => format!(
-                            ". Its thread ran only {} of {} s, and not in a wait: the computer was too busy to run MDM, or slow to load it from disk{}. Most likely not a bug in MDM.",
+                            ". Its thread ran only {} of {} s, and not in a wait: the computer was too busy to run TDM, or slow to load it from disk{}. Most likely not a bug in TDM.",
                             secs(b.cpu_ms),
                             secs(b.wall_ms),
                             b.faults
@@ -142,7 +142,7 @@ pub fn text(input: &Input, home: Option<&Path>) -> String {
             if let Some(n) = input.notes.freeze.as_ref().and_then(|f| f.busy?.pageins) {
                 let _ = writeln!(
                     s,
-                    "{n} page-ins during the freeze (pages of MDM read from disk: its code or its memory)."
+                    "{n} page-ins during the freeze (pages of TDM read from disk: its code or its memory)."
                 );
             }
             // Where the frame was when the watchdog saw the freeze: what held it, when the
@@ -171,7 +171,7 @@ pub fn text(input: &Input, home: Option<&Path>) -> String {
         Kind::Exit => {
             let _ = writeln!(
                 s,
-                "MDM ended without closing normally, and no crash was caught (it may have been ended from outside, or the system stopped it)."
+                "TDM ended without closing normally, and no crash was caught (it may have been ended from outside, or the system stopped it)."
             );
         }
     }
@@ -204,7 +204,7 @@ pub fn text(input: &Input, home: Option<&Path>) -> String {
 
     // What MDM was doing.
     if !input.log_tail.is_empty() {
-        let _ = writeln!(s, "-- What MDM was doing (its log) --");
+        let _ = writeln!(s, "-- What TDM was doing (its log) --");
         for l in &input.log_tail {
             let _ = writeln!(s, "{l}");
         }
@@ -214,7 +214,7 @@ pub fn text(input: &Input, home: Option<&Path>) -> String {
     // The system.
     let _ = writeln!(s, "-- System details --");
     if let Some(ss) = &input.notes.session {
-        let _ = writeln!(s, "MDM: {} ({})", ss.version, ss.commit);
+        let _ = writeln!(s, "TDM: {} ({})", ss.version, ss.commit);
         let _ = writeln!(s, "Installed with: {}", ss.install);
         let _ = writeln!(s, "System: {} ({})", ss.os_version, ss.arch);
         let _ = writeln!(s, "Language: {}", ss.language);
@@ -389,17 +389,17 @@ pub fn make(
 /// The kind in a sentence.
 pub fn description(kind: Kind, notes: &Notes) -> &'static str {
     match kind {
-        Kind::Crash => "MDM crashed",
-        Kind::Panic => "MDM hit an internal error and closed",
+        Kind::Crash => "TDM crashed",
+        Kind::Panic => "TDM hit an internal error and closed",
         Kind::Freeze if notes.recovered => "The window stopped responding (it recovered)",
         Kind::Freeze => "The window stopped responding",
-        Kind::Exit => "MDM closed unexpectedly",
+        Kind::Exit => "TDM closed unexpectedly",
     }
 }
 
 /// A short, stable name for the problem, the same for every report of it (it finds the issue
 /// already filed for it): the kind and the first of MDM's own functions on the stack that
-/// matters ("freeze in misterdownloadmanager::winui::combo_edit").
+/// matters ("freeze in tufandownloadmanager::winui::combo_edit").
 pub fn signature(kind: Kind, input: &Input) -> String {
     let main_module = main_module(input);
     // The freeze ended before the snapshot: its stack says nothing about it, and without this
@@ -608,12 +608,12 @@ fn in_sleep_after_a_frame(frames: &[Frame]) -> bool {
 
 /// The first frame in the program's own code, past the system, Rust's standard library, locks,
 /// panics and the crash reporter itself: a function of the program's own crates first (named as
-/// its main module, the dump's first: "misterdownloadmanager", or MDM's `mdm_*` crates), else
+/// its main module, the dump's first: "tufandownloadmanager", or MDM's `mdm_*` crates), else
 /// of any crate linked into it (egui, winit…).
 fn first_own_frame(frames: &[Frame], main_module: Option<&str>) -> Option<String> {
     let own_crate = main_module
         .map(|m| m.split('.').next().unwrap_or(m).replace('-', "_"))
-        .unwrap_or_else(|| "misterdownloadmanager".to_owned());
+        .unwrap_or_else(|| "tufandownloadmanager".to_owned());
     let paths: Vec<String> = frames
         .iter()
         .filter(|f| main_module.is_none_or(|m| f.module.as_deref() == Some(m)))
@@ -764,7 +764,7 @@ mod tests {
             function: Some(f.to_owned()),
             file: Some(r"D:\build\mdm\crates\app\src\winui.rs".to_owned()),
             line: Some(2088),
-            module: Some("misterdownloadmanager.exe".to_owned()),
+            module: Some("tufandownloadmanager.exe".to_owned()),
             offset: 0x1234,
         }
     }
@@ -779,8 +779,8 @@ mod tests {
                     frames: vec![
                         frame("parking_lot::raw_rwlock::RawRwLock::lock_exclusive_slow"),
                         frame("egui::context::Context::write<egui::memory::Memory>"),
-                        frame("misterdownloadmanager::winui::combo_edit::{{closure}}"),
-                        frame("misterdownloadmanager::dialogs::AddUrl::show"),
+                        frame("tufandownloadmanager::winui::combo_edit::{{closure}}"),
+                        frame("tufandownloadmanager::dialogs::AddUrl::show"),
                     ],
                 },
                 Thread {
@@ -809,7 +809,7 @@ mod tests {
                 }),
                 session: Some(Session {
                     version: "0.2.3".into(),
-                    exe: r"C:\Users\Someone\AppData\Local\MDM\mdm.exe".into(),
+                    exe: r"C:\Users\Someone\AppData\Local\TDM\tdm.exe".into(),
                     started: 1_793_505_000,
                     ..Default::default()
                 }),
@@ -820,12 +820,12 @@ mod tests {
         };
         assert_eq!(
             signature(Kind::Freeze, &input),
-            "freeze in misterdownloadmanager::winui::combo_edit"
+            "freeze in tufandownloadmanager::winui::combo_edit"
         );
         let t = text(&input, Some(Path::new(r"C:\Users\Someone")));
         assert!(t.contains("-- Window thread (frozen): main (1) --"));
         assert!(t.contains("at crates/app/src/winui.rs:2088"));
-        assert!(t.contains(r"Program: ~\AppData\Local\MDM\mdm.exe"));
+        assert!(t.contains(r"Program: ~\AppData\Local\TDM\tdm.exe"));
         assert!(!t.contains("Someone"));
         // The watchdog's thread is listed among the others.
         assert!(t.contains("-- Thread watchdog (2) --"));
@@ -916,8 +916,8 @@ mod tests {
     fn stopped_in_own_code() -> Analysis {
         let mut a = frozen();
         a.threads[0].frames = vec![
-            frame("misterdownloadmanager::app::App::dialogs"),
-            frame("misterdownloadmanager::app::impl$2::ui"),
+            frame("tufandownloadmanager::app::App::dialogs"),
+            frame("tufandownloadmanager::app::impl$2::ui"),
         ];
         a
     }
@@ -933,16 +933,16 @@ mod tests {
         let t = text(&input, None);
         assert!(t.contains("Its thread ran only 0.4 of 7.5 s, and not in a wait"));
         assert!(t.contains("(12000 page faults meanwhile)"));
-        assert!(t.contains("Most likely not a bug in MDM."));
+        assert!(t.contains("Most likely not a bug in TDM."));
         // Without symbols, MDM's own module counts as ordinary code, a system one as a wait.
         let mut bare = stopped_in_own_code();
         bare.modules = vec![crate::analyze::ModuleInfo {
-            name: "misterdownloadmanager.exe".into(),
+            name: "tufandownloadmanager.exe".into(),
             ..Default::default()
         }];
         bare.threads[0].frames[0].function = None;
         let f = freeze_with(&bare, 400).notes.freeze.unwrap();
-        let main = Some("misterdownloadmanager.exe");
+        let main = Some("tufandownloadmanager.exe");
         assert_eq!(
             stuck(&f, bare.threads[0].frames.first(), main),
             Some(Stuck::Starved)
@@ -991,7 +991,7 @@ mod tests {
         assert!(
             t.contains(
                 "
-812 page-ins during the freeze (pages of MDM read from disk: its code or its memory).
+812 page-ins during the freeze (pages of TDM read from disk: its code or its memory).
 "
             ),
             "{t}"
@@ -1024,7 +1024,7 @@ mod tests {
     }
 
     /// #355, as reported: the dump was written 7 s after it was asked for, when the window thread
-    /// was back in the event loop. Not a deadlock, not "in misterdownloadmanager::app".
+    /// was back in the event loop. Not a deadlock, not "in tufandownloadmanager::app".
     #[test]
     fn a_freeze_over_before_the_snapshot_says_so() {
         let mut a = frozen();
@@ -1040,8 +1040,8 @@ mod tests {
                 "winit::platform_impl::windows::event_loop::EventLoop::wait_for_messages<enum2$<eframe::native::winit_integration::UserEvent> >",
             ),
             frame("eframe::run_native"),
-            frame("misterdownloadmanager::app"),
-            frame("misterdownloadmanager::main"),
+            frame("tufandownloadmanager::app"),
+            frame("tufandownloadmanager::main"),
         ];
         let input = freeze_with(&a, 0);
         assert_eq!(
@@ -1061,7 +1061,7 @@ mod tests {
     /// #574 and #613, as reported (0.5.0 and 0.5.2, the window hidden in the notification area,
     /// just after the computer woke): the dump came when the window answered again, and found its
     /// thread in eframe's 10 ms pause after the frame. Not "a deadlock in
-    /// misterdownloadmanager::app" nor "in ntdll.dll".
+    /// tufandownloadmanager::app" nor "in ntdll.dll".
     #[test]
     fn a_freeze_whose_snapshot_found_the_pause_after_a_frame_says_so() {
         let system = |module: &str, offset: u64| Frame {
@@ -1084,8 +1084,8 @@ mod tests {
                 "eframe::native::run::impl$1::new_events<eframe::native::wgpu_integration::WgpuWinitApp>()",
             ),
             frame("eframe::run_native()"),
-            frame("misterdownloadmanager::app()"),
-            frame("misterdownloadmanager::main()"),
+            frame("tufandownloadmanager::app()"),
+            frame("tufandownloadmanager::main()"),
         ];
         let mut input = freeze_with(&a, 0);
         input.notes.freeze.as_mut().unwrap().step = "the tray icon".into();
@@ -1116,12 +1116,12 @@ mod tests {
         // A sleep of MDM's own, inside a frame, is the frame's: still a freeze in MDM.
         a.threads[0].frames = vec![
             frame("std::thread::functions::sleep()"),
-            frame("misterdownloadmanager::app::App::tick()"),
+            frame("tufandownloadmanager::app::App::tick()"),
             frame("eframe::native::wgpu_integration::impl$3::run_ui_and_paint()"),
         ];
         assert_eq!(
             signature(Kind::Freeze, &freeze_with(&a, 0)),
-            "freeze in misterdownloadmanager::app::App::tick"
+            "freeze in tufandownloadmanager::app::App::tick"
         );
     }
 
@@ -1131,7 +1131,7 @@ mod tests {
         let input = freeze_with(&a, 10);
         assert_eq!(
             signature(Kind::Freeze, &input),
-            "freeze in misterdownloadmanager::winui::combo_edit"
+            "freeze in tufandownloadmanager::winui::combo_edit"
         );
         assert!(
             text(&input, None).contains("Its thread was waiting (it ran 0.0 of 7.5 s): a deadlock")
@@ -1144,7 +1144,7 @@ mod tests {
         let input = freeze_with(&a, 7_300);
         assert_eq!(
             signature(Kind::Freeze, &input),
-            "freeze in misterdownloadmanager::app::App::dialogs"
+            "freeze in tufandownloadmanager::app::App::dialogs"
         );
         assert!(
             text(&input, None)
@@ -1187,8 +1187,8 @@ mod tests {
     #[test]
     fn function_names_lose_generics_and_closures() {
         assert_eq!(
-            trim_function("misterdownloadmanager::winui::combo_edit::{{closure}}"),
-            "misterdownloadmanager::winui::combo_edit"
+            trim_function("tufandownloadmanager::winui::combo_edit::{{closure}}"),
+            "tufandownloadmanager::winui::combo_edit"
         );
         assert_eq!(
             trim_function("tufan_engine::job::Job<alloc::string::String>::run"),

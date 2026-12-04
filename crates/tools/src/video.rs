@@ -2831,7 +2831,7 @@ fn attempt(
         return failed(format!("Cannot write the video information: {e}"), rerouted);
     }
     let _cleanup = Remove(file.clone());
-    // A part (#1662): yt-dlp's ffmpeg cuts it, reading through MDM's connections when the
+    // A part (#1662): yt-dlp's ffmpeg cuts it, reading through TDM's connections when the
     // engine runs (`partserve`).
     let mut cut = None;
     if let Some(pr) = part {
@@ -3226,7 +3226,7 @@ fn prepare_part(
     if server.is_some() {
         note(
             progress,
-            "ffmpeg reads the part through MDM's connections".into(),
+            "ffmpeg reads the part through TDM's connections".into(),
         );
     }
     let mut p = progress.lock().unwrap();

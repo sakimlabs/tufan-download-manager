@@ -302,7 +302,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	ଡିବ୍ରିଡ୍ ସେବା ଆପଣଙ୍କ ନିଜର ପେଡ୍ ଆକାଉଣ୍ଟ୍ ବ୍ୟବହାର କରି ଫାଇଲ୍ ହୋଷ୍ଟରୁ ଫାଇଲ୍ ଡାଉନଲୋଡ୍ କରେ ଏବଂ MDMକୁ ସିଧାସଳଖ ଲିଙ୍କ୍ ଦିଏ। କେବଳ ନିଜ ଆକାଉଣ୍ଟ୍ ବ୍ୟବହାର କରନ୍ତୁ: ଆକାଉଣ୍ଟ୍ କିମ୍ବା ଏହାର ଲିଙ୍କ୍ ସେୟାର୍ କରିବା ସେବାଗୁଡ଼ିକର ସର୍ତ୍ତାବଳୀ ଉଲ୍ଲଂଘନ କରେ ଏବଂ ଆକାଉଣ୍ଟ୍‌କୁ ନିଲମ୍ବିତ କରାଇପାରେ। ବ୍ରାଉଜର୍ ପୂର୍ବରୁ ଆରମ୍ଭ କରିଥିବା ଡାଉନଲୋଡ୍‌ଗୁଡ଼ିକ ଯେପରି ଅଛି ସେହିପରି ରହିବ।
+	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	ଡିବ୍ରିଡ୍ ସେବା ଆପଣଙ୍କ ନିଜର ପେଡ୍ ଆକାଉଣ୍ଟ୍ ବ୍ୟବହାର କରି ଫାଇଲ୍ ହୋଷ୍ଟରୁ ଫାଇଲ୍ ଡାଉନଲୋଡ୍ କରେ ଏବଂ TDMକୁ ସିଧାସଳଖ ଲିଙ୍କ୍ ଦିଏ। କେବଳ ନିଜ ଆକାଉଣ୍ଟ୍ ବ୍ୟବହାର କରନ୍ତୁ: ଆକାଉଣ୍ଟ୍ କିମ୍ବା ଏହାର ଲିଙ୍କ୍ ସେୟାର୍ କରିବା ସେବାଗୁଡ଼ିକର ସର୍ତ୍ତାବଳୀ ଉଲ୍ଲଂଘନ କରେ ଏବଂ ଆକାଉଣ୍ଟ୍‌କୁ ନିଲମ୍ବିତ କରାଇପାରେ। ବ୍ରାଉଜର୍ ପୂର୍ବରୁ ଆରମ୍ଭ କରିଥିବା ଡାଉନଲୋଡ୍‌ଗୁଡ଼ିକ ଯେପରି ଅଛି ସେହିପରି ରହିବ।
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -611,7 +611,7 @@
 	All the uploader's	ଅପଲୋଡ୍‌କର୍ତ୍ତାଙ୍କର ସମସ୍ତ
 #. text in helpers.rs
 #, machine
-	All three are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.	ତିନୋଟି ଯାକ ଓପନ୍ ସୋର୍ସ ଅଟେ। Tufan Download Manager ସେଗୁଡ଼ିକୁ ନିଜ ଡାଉନଲୋଡର୍ ସହିତ ସେମାନଙ୍କର ଅଫିସିଆଲ୍ ରିଲିଜ୍‌ରୁ ପାଏ ଏବଂ ଚାଲୁ କରିବା ପୂର୍ବରୁ ପ୍ରତ୍ୟେକ ଫାଇଲ୍‌ର ସିଗ୍ନେଚର୍ ଯାଞ୍ଚ କରେ। ଥରେ ପ୍ରାୟ 140 MB।
+	All three are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 140 MB, once.	ତିନୋଟି ଯାକ ଓପନ୍ ସୋର୍ସ ଅଟେ। Tufan Download Manager ସେଗୁଡ଼ିକୁ ନିଜ ଡାଉନଲୋଡର୍ ସହିତ ସେମାନଙ୍କର ଅଫିସିଆଲ୍ ରିଲିଜ୍‌ରୁ ପାଏ ଏବଂ ଚାଲୁ କରିବା ପୂର୍ବରୁ ପ୍ରତ୍ୟେକ ଫାଇଲ୍‌ର ସିଗ୍ନେଚର୍ ଯାଞ୍ଚ କରେ। ଥରେ ପ୍ରାୟ 140 MB।
 #. text in cnl.rs
 #. button in the Click'n'Load window: let this site send links (remembered)
 #, machine
@@ -931,7 +931,7 @@
 	Bosnia and Herzegovina	ବୋସନିଆ ଏବଂ ହର୍ଜେଗୋଭିନା
 #. text in helpers.rs
 #, machine
-	Both are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	ଉଭୟ ଖୋଲା ଉତ୍ସ ଅଟନ୍ତି। Tufan Download Manager ସେମାନଙ୍କୁ ନିଜର ଡାଉନଲୋଡର୍ ସହିତ ସେମାନଙ୍କର ଅଫିସିଆଲ୍ ରିଲିଜ୍‌ରୁ ପାଏ ଏବଂ ଚାଲୁ କରିବା ପୂର୍ବରୁ ପ୍ରତ୍ୟେକ ଫାଇଲର ସ୍ୱାକ୍ଷର ଯାଞ୍ଚ କରେ। ପ୍ରାୟ 100 MB, ଥରେ।
+	Both are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 100 MB, once.	ଉଭୟ ଖୋଲା ଉତ୍ସ ଅଟନ୍ତି। Tufan Download Manager ସେମାନଙ୍କୁ ନିଜର ଡାଉନଲୋଡର୍ ସହିତ ସେମାନଙ୍କର ଅଫିସିଆଲ୍ ରିଲିଜ୍‌ରୁ ପାଏ ଏବଂ ଚାଲୁ କରିବା ପୂର୍ବରୁ ପ୍ରତ୍ୟେକ ଫାଇଲର ସ୍ୱାକ୍ଷର ଯାଞ୍ଚ କରେ। ପ୍ରାୟ 100 MB, ଥରେ।
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1134,7 +1134,7 @@
 #. text in the Options window
 #. tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
 #, machine
-	Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	ଚିହ୍ନିତ ଥିଲେ, Tufan Download Manager ଆଇକନ୍‌ରେ କ୍ଲିକ୍ କରିବା ଦ୍ୱାରା କ’ଣ ଡାଉନଲୋଡ୍ ହେଉଛି, ପଜ୍ ଓ ବାତିଲ୍ ସହିତ ଦେଖାଯାଏ ଏବଂ ଡବଲ୍ କ୍ଲିକ୍ କରିବା ଦ୍ୱାରା ୱିଣ୍ଡୋ ଖୋଲିଥାଏ; ଅଚିହ୍ନିତ ଥିଲେ, କ୍ଲିକ୍ କରିବା ଦ୍ୱାରା ୱିଣ୍ଡୋ ଦେଖାଯାଏ ବା ଲୁଚିଯାଏ
+	Checked, a click on TDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	ଚିହ୍ନିତ ଥିଲେ, Tufan Download Manager ଆଇକନ୍‌ରେ କ୍ଲିକ୍ କରିବା ଦ୍ୱାରା କ’ଣ ଡାଉନଲୋଡ୍ ହେଉଛି, ପଜ୍ ଓ ବାତିଲ୍ ସହିତ ଦେଖାଯାଏ ଏବଂ ଡବଲ୍ କ୍ଲିକ୍ କରିବା ଦ୍ୱାରା ୱିଣ୍ଡୋ ଖୋଲିଥାଏ; ଅଚିହ୍ନିତ ଥିଲେ, କ୍ଲିକ୍ କରିବା ଦ୍ୱାରା ୱିଣ୍ଡୋ ଦେଖାଯାଏ ବା ଲୁଚିଯାଏ
 #. text in the Options window
 #. tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
@@ -1474,13 +1474,13 @@
 	Customize "Download progress" dialog	"ଡାଉନଲୋଡ୍‍ ପ୍ରଗତି" ଡାଇଲଗ୍‍କୁ କଷ୍ଟମାଇଜ୍‍ କରନ୍ତୁ
 #. text in the Options window
 #, machine
-	Customize keys to prevent or force downloading with Tufan Download Manager	Tufan Download Managerସହିତ ଡାଉନଲୋଡ୍‍କୁ ରୋକିବା କିମ୍ବା ବାଧ୍ୟ କରିବା ପାଇଁ କି'ଗୁଡ଼ିକୁ କଷ୍ଟମାଇଜ୍‍ କରନ୍ତୁ
+	Customize keys to prevent or force downloading with TDM	Tufan Download Managerସହିତ ଡାଉନଲୋଡ୍‍କୁ ରୋକିବା କିମ୍ବା ବାଧ୍ୟ କରିବା ପାଇଁ କି'ଗୁଡ଼ିକୁ କଷ୍ଟମାଇଜ୍‍ କରନ୍ତୁ
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager Download panels in browsers	ବ୍ରାଉଜର୍‍ଗୁଡ଼ିକରେ Tufan Download Manager ଡାଉନଲୋଡ୍‍ ପ୍ୟାନେଲ୍‍ଗୁଡ଼ିକୁ କଷ୍ଟମାଇଜ୍‍ କରନ୍ତୁ
+	Customize TDM download panels in browsers	ବ୍ରାଉଜର୍‍ଗୁଡ଼ିକରେ Tufan Download Manager ଡାଉନଲୋଡ୍‍ ପ୍ୟାନେଲ୍‍ଗୁଡ଼ିକୁ କଷ୍ଟମାଇଜ୍‍ କରନ୍ତୁ
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager menu items in context menu of browsers	ବ୍ରାଉଜର୍‍ଗୁଡ଼ିକର କଣ୍ଟେକ୍ସଟ୍‍ ମେନୁରେ Tufan Download Manager ମେନୁ ଆଇଟମ୍‍ଗୁଡ଼ିକୁ କଷ୍ଟମାଇଜ୍‍ କରନ୍ତୁ
+	Customize TDM menu items in browser context menus	ବ୍ରାଉଜର୍‍ଗୁଡ଼ିକର କଣ୍ଟେକ୍ସଟ୍‍ ମେନୁରେ Tufan Download Manager ମେନୁ ଆଇଟମ୍‍ଗୁଡ଼ିକୁ କଷ୍ଟମାଇଜ୍‍ କରନ୍ତୁ
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1815,11 +1815,11 @@
 #. Video helpers: MDM's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading MDM's own copy...	MDMର ନିଜସ୍ୱ କପି ଡାଉନଲୋଡ୍ କରୁଛି...
+	Downloading TDM's own copy...	TDMର ନିଜସ୍ୱ କପି ଡାଉନଲୋଡ୍ କରୁଛି...
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
 #, machine
-	Downloading MDM's own copy... {percent}%	MDMର ନିଜସ୍ୱ କପି ଡାଉନଲୋଡ୍ କରୁଛି... {percent}%
+	Downloading TDM's own copy... {percent}%	TDMର ନିଜସ୍ୱ କପି ଡାଉନଲୋଡ୍ କରୁଛି... {percent}%
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1857,7 +1857,7 @@
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after Tufan Download Manager restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	ବ୍ରାଉଜର୍‌ର ପ୍ରାଇଭେଟ୍ ୱିଣ୍ଡୋରୁ ଆସିଥିବା ଡାଉନଲୋଡ୍‌ଗୁଡ଼ିକ Tufan Download Manager ର ତାଲିକାରେ ଅନ୍ୟ ଡାଉନଲୋଡ୍‌ଗୁଡ଼ିକ ପରି ରହେ, Tufan Download Manager ପୁନଃ ଆରମ୍ଭ ହେବା ପରେ ମଧ୍ୟ; ସେଗୁଡ଼ିକର କୁକିଜ୍ କେବେ ସେଭ୍ ହୁଏ ନାହିଁ। ସେଗୁଡ଼ିକୁ କେବଳ ମେମୋରୀରେ ରଖିବାକୁ, {options} → {general} → {checkbox} ଅନଟିକ୍ କରନ୍ତୁ।
+	Downloads from a browser's private window stay in TDM's list like any other, also after TDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	ବ୍ରାଉଜର୍‌ର ପ୍ରାଇଭେଟ୍ ୱିଣ୍ଡୋରୁ ଆସିଥିବା ଡାଉନଲୋଡ୍‌ଗୁଡ଼ିକ Tufan Download Manager ର ତାଲିକାରେ ଅନ୍ୟ ଡାଉନଲୋଡ୍‌ଗୁଡ଼ିକ ପରି ରହେ, Tufan Download Manager ପୁନଃ ଆରମ୍ଭ ହେବା ପରେ ମଧ୍ୟ; ସେଗୁଡ଼ିକର କୁକିଜ୍ କେବେ ସେଭ୍ ହୁଏ ନାହିଁ। ସେଗୁଡ଼ିକୁ କେବଳ ମେମୋରୀରେ ରଖିବାକୁ, {options} → {general} → {checkbox} ଅନଟିକ୍ କରନ୍ତୁ।
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -2924,7 +2924,7 @@
 #. text in helpers.rs
 #. Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 #, machine
-	Keep MDM's helpers up to date automatically	MDMର ହେଲ୍ପର୍‌ଗୁଡ଼ିକୁ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅପଡେଟ୍ ରଖନ୍ତୁ
+	Keep TDM's helpers up to date automatically	TDMର ହେଲ୍ପର୍‌ଗୁଡ଼ିକୁ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅପଡେଟ୍ ରଖନ୍ତୁ
 #. message or event log entry in the main window; text in the Options window
 #. checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
 #, machine
@@ -3359,45 +3359,45 @@
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked ffmpeg builds can't be read ({detail})	MDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ffmpeg ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକା ପଢ଼ିହେଉ ନାହିଁ ({detail})
+	TDM's list of checked ffmpeg builds can't be read ({detail})	TDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ffmpeg ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକା ପଢ଼ିହେଉ ନାହିଁ ({detail})
 #. text in errors.rs
 #. error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked ffmpeg builds could not be downloaded: {error}	MDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ffmpeg ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକା ଡାଉନଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ: {error}
+	TDM's list of checked ffmpeg builds could not be downloaded: {error}	TDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ffmpeg ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକା ଡାଉନଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ: {error}
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked ffmpeg builds has none for this computer	MDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ffmpeg ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକାରେ ଏହି କମ୍ପ୍ୟୁଟର ପାଇଁ କୌଣସି ବିଲ୍ଡ ନାହିଁ
+	TDM's list of checked ffmpeg builds has none for this computer	TDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ffmpeg ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକାରେ ଏହି କମ୍ପ୍ୟୁଟର ପାଇଁ କୌଣସି ବିଲ୍ଡ ନାହିଁ
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	MDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ffmpeg ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକା ପୂର୍ବରୁ ବ୍ୟବହୃତ ହୋଇଥିବା ତାଲିକାଠାରୁ ପୁରୁଣା, ତେଣୁ ffmpeg ଇନଷ୍ଟଲ୍ ହେଲା ନାହିଁ
+	TDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	TDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ffmpeg ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକା ପୂର୍ବରୁ ବ୍ୟବହୃତ ହୋଇଥିବା ତାଲିକାଠାରୁ ପୁରୁଣା, ତେଣୁ ffmpeg ଇନଷ୍ଟଲ୍ ହେଲା ନାହିଁ
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed	MDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ffmpeg ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକା MDMର କୀ ଦ୍ୱାରା ସାଇନ୍ ହୋଇନାହିଁ, ତେଣୁ ffmpeg ଇନଷ୍ଟଲ୍ ହେଲା ନାହିଁ
+	TDM's list of checked ffmpeg builds isn't signed by TDM's key, so ffmpeg wasn't installed	TDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ffmpeg ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକା TDMର କୀ ଦ୍ୱାରା ସାଇନ୍ ହୋଇନାହିଁ, ତେଣୁ ffmpeg ଇନଷ୍ଟଲ୍ ହେଲା ନାହିଁ
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked software renderers can't be read ({detail})	MDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ସଫ୍ଟୱେର୍ ରେଣ୍ଡରର୍‌ର ତାଲିକା ପଢ଼ିହେଉ ନାହିଁ ({detail})
+	TDM's list of checked software renderers can't be read ({detail})	TDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ସଫ୍ଟୱେର୍ ରେଣ୍ଡରର୍‌ର ତାଲିକା ପଢ଼ିହେଉ ନାହିଁ ({detail})
 #. text in errors.rs
 #. error installing Mesa's software renderer (it draws MDM's windows where there is no graphics card): MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked software renderers could not be downloaded: {error}	MDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ସଫ୍ଟୱେର୍ ରେଣ୍ଡରର୍‌ର ତାଲିକା ଡାଉନଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ: {error}
+	TDM's list of checked software renderers could not be downloaded: {error}	TDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ସଫ୍ଟୱେର୍ ରେଣ୍ଡରର୍‌ର ତାଲିକା ଡାଉନଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ: {error}
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked software renderers has none for this computer	MDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ସଫ୍ଟୱେର୍ ରେଣ୍ଡରର୍‌ର ତାଲିକାରେ ଏହି କମ୍ପ୍ୟୁଟର୍ ପାଇଁ କିଛି ନାହିଁ
+	TDM's list of checked software renderers has none for this computer	TDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ସଫ୍ଟୱେର୍ ରେଣ୍ଡରର୍‌ର ତାଲିକାରେ ଏହି କମ୍ପ୍ୟୁଟର୍ ପାଇଁ କିଛି ନାହିଁ
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked software renderers is older than one already used, so nothing was installed	MDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ସଫ୍ଟୱେର୍ ରେଣ୍ଡରର୍‌ର ତାଲିକା ପୂର୍ବରୁ ବ୍ୟବହୃତ ହୋଇଥିବା ତାଲିକାଠାରୁ ପୁରୁଣା, ତେଣୁ କିଛି ଇନଷ୍ଟଲ୍ ହେଲା ନାହିଁ
+	TDM's list of checked software renderers is older than one already used, so nothing was installed	TDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ସଫ୍ଟୱେର୍ ରେଣ୍ଡରର୍‌ର ତାଲିକା ପୂର୍ବରୁ ବ୍ୟବହୃତ ହୋଇଥିବା ତାଲିକାଠାରୁ ପୁରୁଣା, ତେଣୁ କିଛି ଇନଷ୍ଟଲ୍ ହେଲା ନାହିଁ
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed	MDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ସଫ୍ଟୱେର୍ ରେଣ୍ଡରର୍‌ର ତାଲିକା MDMର କି’ ଦ୍ୱାରା ସାଇନ୍ ହୋଇନାହିଁ, ତେଣୁ କିଛି ଇନଷ୍ଟଲ୍ ହେଲା ନାହିଁ
+	TDM's list of checked software renderers isn't signed by TDM's key, so nothing was installed	TDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ସଫ୍ଟୱେର୍ ରେଣ୍ଡରର୍‌ର ତାଲିକା TDMର କି’ ଦ୍ୱାରା ସାଇନ୍ ହୋଇନାହିଁ, ତେଣୁ କିଛି ଇନଷ୍ଟଲ୍ ହେଲା ନାହିଁ
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 #, machine
@@ -3895,7 +3895,7 @@
 #. text in the Options window
 #. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.	କୌଣସି ସିଷ୍ଟମ୍ କୀରିଙ୍ଗ୍ ଉତ୍ତର ଦେଇନାହିଁ, ତେଣୁ ସାଇନ୍-ଇନ୍ ଏବଂ ପାସୱାର୍ଡଗୁଡ଼ିକ Tufan Download Manager ର ସେଟିଙ୍ଗ୍ସରେ ରଖାଯାଇଛି, ଯାହାକୁ କେବଳ ଆପଣ ପଢ଼ିପାରିବେ।
+	No system keyring answered, so sign-ins and passwords are kept in TDM's settings, which only you can read.	କୌଣସି ସିଷ୍ଟମ୍ କୀରିଙ୍ଗ୍ ଉତ୍ତର ଦେଇନାହିଁ, ତେଣୁ ସାଇନ୍-ଇନ୍ ଏବଂ ପାସୱାର୍ଡଗୁଡ଼ିକ Tufan Download Manager ର ସେଟିଙ୍ଗ୍ସରେ ରଖାଯାଇଛି, ଯାହାକୁ କେବଳ ଆପଣ ପଢ଼ିପାରିବେ।
 #. text in the Add torrent window
 #. Add torrent: the title in the empty list of files, before a torrent is read
 #, machine
@@ -4071,7 +4071,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach MDM.	ବନ୍ଦ: ନେଟୱର୍କରେ କିଛି ବି Tufan Download Manager ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚିପାରିବ ନାହିଁ।
+	Off: nothing on the network can reach TDM.	ବନ୍ଦ: ନେଟୱର୍କରେ କିଛି ବି Tufan Download Manager ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚିପାରିବ ନାହିଁ।
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
 #, machine
@@ -4156,7 +4156,7 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.	କେବଳ ଯୋଡ଼ା ହୋଇଥିବା ଡିଭାଇସ୍ କିଛି ଦେଖିପାରିବେ କିମ୍ବା ପରିବର୍ତ୍ତନ କରିପାରିବେ। ପ୍ରଥମ ଥର ପାଇଁ, ଫୋନର ବ୍ରାଉଜର୍ Tufan Download Manager ର ନିଜସ୍ୱ ପ୍ରମାଣପତ୍ର ବିଷୟରେ ଚେତାବନୀ ଦେବ: ଏହାର ଫିଙ୍ଗରପ୍ରିଣ୍ଟ୍ ଉପରୋକ୍ତ ଅଟେ।
+	Only paired devices see or change anything. The first time, the phone's browser warns about TDM's own certificate: its fingerprint is the one above.	କେବଳ ଯୋଡ଼ା ହୋଇଥିବା ଡିଭାଇସ୍ କିଛି ଦେଖିପାରିବେ କିମ୍ବା ପରିବର୍ତ୍ତନ କରିପାରିବେ। ପ୍ରଥମ ଥର ପାଇଁ, ଫୋନର ବ୍ରାଉଜର୍ Tufan Download Manager ର ନିଜସ୍ୱ ପ୍ରମାଣପତ୍ର ବିଷୟରେ ଚେତାବନୀ ଦେବ: ଏହାର ଫିଙ୍ଗରପ୍ରିଣ୍ଟ୍ ଉପରୋକ୍ତ ଅଟେ।
 #. text in playlistdlg.rs
 #. in Download video, a list longer than MDM lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
@@ -5775,14 +5775,14 @@
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed	ଡାଉନଲୋଡ୍ ହୋଇଥିବା ffmpeg MDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକାରେ ଥିବା ବିଲ୍ଡ ନୁହେଁ, ତେଣୁ ଏହା ଇନଷ୍ଟଲ୍ ହେଲା ନାହିଁ
+	the downloaded ffmpeg isn't the build TDM's list of checked builds names, so it wasn't installed	ଡାଉନଲୋଡ୍ ହୋଇଥିବା ffmpeg TDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକାରେ ଥିବା ବିଲ୍ଡ ନୁହେଁ, ତେଣୁ ଏହା ଇନଷ୍ଟଲ୍ ହେଲା ନାହିଁ
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	ଡାଉନଲୋଡ୍ ହୋଇଥିବା ପ୍ରୋଗ୍ରାମ୍ ଏହାର ସାଇନ୍ ହୋଇଥିବା ଚେକସମ୍ ସହିତ ମେଳ ଖାଉ ନାହିଁ
 #. text in errors.rs
 #. error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed	ଡାଉନଲୋଡ୍ ହୋଇଥିବା ସଫ୍ଟୱେର୍ ରେଣ୍ଡରର୍ MDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକାରେ ଥିବା ବିଲ୍ଡ ନୁହେଁ, ତେଣୁ ଏହା ଇନଷ୍ଟଲ୍ ହେଲା ନାହିଁ
+	the downloaded software renderer isn't the build TDM's list of checked builds names, so it wasn't installed	ଡାଉନଲୋଡ୍ ହୋଇଥିବା ସଫ୍ଟୱେର୍ ରେଣ୍ଡରର୍ TDMର ଯାଞ୍ଚ କରାଯାଇଥିବା ବିଲ୍ଡଗୁଡ଼ିକର ତାଲିକାରେ ଥିବା ବିଲ୍ଡ ନୁହେଁ, ତେଣୁ ଏହା ଇନଷ୍ଟଲ୍ ହେଲା ନାହିଁ
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5988,7 +5988,7 @@
 #. text in errors.rs
 #. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
 #, machine
-	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	ସାଇଟ୍ ଫାଇଲ୍ ବଦଳରେ ଏକ ୱେବ୍ ପୃଷ୍ଠା ପଠାଇଲା (ଏକ ଅପେକ୍ଷା ପୃଷ୍ଠା, ଏକ କ୍ୟାପ୍‌ଚା କିମ୍ବା ଏକ ସାଇନ୍-ଇନ୍): ଆପଣଙ୍କ ବ୍ରାଉଜର୍‌ରେ ଲିଙ୍କ୍ ଖୋଲନ୍ତୁ, ସେଠାରେ ଶେଷ କରନ୍ତୁ, ଏବଂ ଡାଉନଲୋଡ୍ MDMକୁ ଫେରିଆସିବ
+	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	ସାଇଟ୍ ଫାଇଲ୍ ବଦଳରେ ଏକ ୱେବ୍ ପୃଷ୍ଠା ପଠାଇଲା (ଏକ ଅପେକ୍ଷା ପୃଷ୍ଠା, ଏକ କ୍ୟାପ୍‌ଚା କିମ୍ବା ଏକ ସାଇନ୍-ଇନ୍): ଆପଣଙ୍କ ବ୍ରାଉଜର୍‌ରେ ଲିଙ୍କ୍ ଖୋଲନ୍ତୁ, ସେଠାରେ ଶେଷ କରନ୍ତୁ, ଏବଂ ଡାଉନଲୋଡ୍ TDMକୁ ଫେରିଆସିବ
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
@@ -6055,7 +6055,7 @@
 #. text in the Options window
 #. Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and Tufan Download Manager doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.	ସିଷ୍ଟମ୍ କୀରିଙ୍ଗ୍ ଲକ୍ ହୋଇଛି ଏବଂ Tufan Download Manager ଏହାକୁ ଅନଲକ୍ କରେ ନାହିଁ, ତେଣୁ ସାଇନ୍-ଇନ୍ ଏବଂ ପାସୱାର୍ଡଗୁଡ଼ିକ Tufan Download Manager ର ସେଟିଙ୍ଗ୍ସରେ ରଖାଯାଇଛି, ଯାହାକୁ କେବଳ ଆପଣ ପଢ଼ିପାରିବେ।
+	The system keyring is locked and TDM doesn't unlock it, so sign-ins and passwords are kept in TDM's settings, which only you can read.	ସିଷ୍ଟମ୍ କୀରିଙ୍ଗ୍ ଲକ୍ ହୋଇଛି ଏବଂ Tufan Download Manager ଏହାକୁ ଅନଲକ୍ କରେ ନାହିଁ, ତେଣୁ ସାଇନ୍-ଇନ୍ ଏବଂ ପାସୱାର୍ଡଗୁଡ଼ିକ Tufan Download Manager ର ସେଟିଙ୍ଗ୍ସରେ ରଖାଯାଇଛି, ଯାହାକୁ କେବଳ ଆପଣ ପଢ଼ିପାରିବେ।
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -6624,7 +6624,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).	ଏହି କୋଡ୍ କୁ {page} ରେ ଟାଇପ୍ କରନ୍ତୁ ଏବଂ Tufan Download Manager କୁ ଅନୁମତି ଦିଅନ୍ତୁ; ଆପଣଙ୍କ ପାଇଁ ଅପେକ୍ଷା କରାଯାଉଛି (କୋଡ୍ {time} ରେ ଶେଷ ହେବ)।
+	Type this code at {page} and allow TDM; waiting for you (the code expires in {time}).	ଏହି କୋଡ୍ କୁ {page} ରେ ଟାଇପ୍ କରନ୍ତୁ ଏବଂ Tufan Download Manager କୁ ଅନୁମତି ଦିଅନ୍ତୁ; ଆପଣଙ୍କ ପାଇଁ ଅପେକ୍ଷା କରାଯାଉଛି (କୋଡ୍ {time} ରେ ଶେଷ ହେବ)।
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -6763,13 +6763,13 @@
 #. text in helpers.rs
 #. Video helpers: button: go back to the copy MDM downloads and checks itself
 #, machine
-	Use MDM's own copy	MDMର ନିଜସ୍ୱ କପି ବ୍ୟବହାର କରନ୍ତୁ
+	Use TDM's own copy	TDMର ନିଜସ୍ୱ କପି ବ୍ୟବହାର କରନ୍ତୁ
 #. text in helpers.rs
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Use MDM's own copy of {name}	MDMର ନିଜସ୍ୱ {name} କପି ବ୍ୟବହାର କରନ୍ତୁ
+	Use TDM's own copy of {name}	TDMର ନିଜସ୍ୱ {name} କପି ବ୍ୟବହାର କରନ୍ତୁ
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 #, machine
@@ -7029,7 +7029,7 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.	Windows କ୍ରେଡେନ୍ସିଆଲ୍ ମ୍ୟାନେଜର ଉତ୍ତର ଦେଇନାହିଁ, ତେଣୁ ସାଇନ୍-ଇନ୍ ଏବଂ ପାସୱାର୍ଡଗୁଡ଼ିକ Tufan Download Manager ର ସେଟିଙ୍ଗ୍ସରେ ରଖାଯାଇଛି, ଯାହା ଆପଣଙ୍କ Windows ଆକାଉଣ୍ଟ୍ ପାଇଁ ଏନକ୍ରିପ୍ଟ ହୋଇଛି।
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in TDM's settings, encrypted for your Windows account.	Windows କ୍ରେଡେନ୍ସିଆଲ୍ ମ୍ୟାନେଜର ଉତ୍ତର ଦେଇନାହିଁ, ତେଣୁ ସାଇନ୍-ଇନ୍ ଏବଂ ପାସୱାର୍ଡଗୁଡ଼ିକ Tufan Download Manager ର ସେଟିଙ୍ଗ୍ସରେ ରଖାଯାଇଛି, ଯାହା ଆପଣଙ୍କ Windows ଆକାଉଣ୍ଟ୍ ପାଇଁ ଏନକ୍ରିପ୍ଟ ହୋଇଛି।
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -7314,7 +7314,7 @@
 	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	{file} ଏକ ଠିକଣା ତାଲିକା ହେବା ପାଇଁ ବହୁତ ବଡ଼ ({size})। ଆମଦାନୀ ଟେକ୍ସଟ୍ ଫାଇଲ୍, ୱେବ୍ ପୃଷ୍ଠା ଏବଂ {limit} ପର୍ଯ୍ୟନ୍ତ .ef2 ରପ୍ତାନି ପଢ଼ିଥାଏ।
 #. text in a dialog box
 #, machine
-	{file} was moved elsewhere by dragging it out of MDM, and Tufan Download Manager couldn't learn where. Look for it where you dropped it.	{file} କୁ Tufan Download Manager ରୁ ଟାଣି ଅନ୍ୟତ୍ର ସ୍ଥାନାନ୍ତର କରାଯାଇଛି, ଏବଂ Tufan Download Manager ଜାଣିପାରିଲା ନାହିଁ କେଉଁଠି। ଆପଣ ଏହାକୁ ଯେଉଁଠାରେ ଛାଡ଼ିଛନ୍ତି ସେଠାରେ ଖୋଜନ୍ତୁ।
+	{file} was moved elsewhere by dragging it out of TDM, and TDM couldn't learn where. Look for it where you dropped it.	{file} କୁ Tufan Download Manager ରୁ ଟାଣି ଅନ୍ୟତ୍ର ସ୍ଥାନାନ୍ତର କରାଯାଇଛି, ଏବଂ Tufan Download Manager ଜାଣିପାରିଲା ନାହିଁ କେଉଁଠି। ଆପଣ ଏହାକୁ ଯେଉଁଠାରେ ଛାଡ଼ିଛନ୍ତି ସେଠାରେ ଖୋଜନ୍ତୁ।
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -7502,7 +7502,7 @@
 #. text in helpers.rs
 #. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
 #, machine
-	{runtime}, MDM's earlier copy: Node.js takes its place at the next update	{runtime}, Tufan Download Manager ର ପୂର୍ବ କପି: ପରବର୍ତ୍ତୀ ଅପଡେଟ୍‌ରେ Node.js ଏହାର ସ୍ଥାନ ନେବ
+	{runtime}, TDM's earlier copy: Node.js takes its place at the next update	{runtime}, Tufan Download Manager ର ପୂର୍ବ କପି: ପରବର୍ତ୍ତୀ ଅପଡେଟ୍‌ରେ Node.js ଏହାର ସ୍ଥାନ ନେବ
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
@@ -7730,7 +7730,7 @@ extension	Add it from the Chrome Web Store	Chrome Web Store ରୁ ଯୋଡ଼�
 #. text in the browser extension
 #. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; MDM is the app's short name, keep it; short
 #, machine
-extension	Added to Tufan Download Manager	MDMକୁ ଯୋଡ଼ାଗଲା
+extension	Added to Tufan	TDMକୁ ଯୋଡ଼ାଗଲା
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 #, machine
@@ -7977,7 +7977,7 @@ extension	Forget	ଭୁଲିଯାଆନ୍ତୁ
 #. text in the browser extension
 #. button on the download button over a video when the app didn't answer: opens the app's download page; MDM is the app's short name, keep it; very short
 #, machine
-extension	Get Tufan Download Manager	Tufan Download Managerପାଆନ୍ତୁ
+extension	Get Tufan	Tufan Download Managerପାଆନ୍ତୁ
 #. text in the browser extension
 #. the extension's description in the browser's list of extensions; keep the name Tufan Download Manager as it is
 #, machine
@@ -8101,7 +8101,7 @@ extension	Looking up took too long	ଖୋଜିବାକୁ ଅଧିକ ସମ�
 #. text in the browser extension
 #. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
 #, machine
-extension	Tufan Download Manager didn't answer	Tufan Download Managerଉତ୍ତର ଦେଲା ନାହିଁ
+extension	Tufan didn't answer	Tufan Download Managerଉତ୍ତର ଦେଲା ନାହିଁ
 #. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 #, machine
@@ -8367,7 +8367,7 @@ extension	Send to Link grabber	ଲିଙ୍କ୍ ଗ୍ରାବର୍‌କୁ
 #. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Tufan Download Manager's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Sending to MDM...	MDMକୁ ପଠାଯାଉଛି...
+extension	Sending to Tufan...	TDMକୁ ପଠାଯାଉଛି...
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: downloads go to another Tufan Download Manager, a server, at this address; short
 #, machine
@@ -8444,7 +8444,7 @@ extension	Starting...	ଆରମ୍ଭ ହେଉଛି...
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
-extension	Support Tufan Download Manager	MDMକୁ ସମର୍ଥନ କରନ୍ତୁ
+extension	Support Tufan	TDMକୁ ସମର୍ଥନ କରନ୍ତୁ
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
 #, machine
@@ -9338,7 +9338,7 @@ menu	Stop Download	ଡାଉନଲୋଡ୍ ବନ୍ଦ କରନ୍ତୁ
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &MDM	Tufan Download Managerକୁ ସମର୍ଥନ କରନ୍ତୁ(&M)
+menu	Support Tufan Download Manager	Tufan Download Managerକୁ ସମର୍ଥନ କରନ୍ତୁ(&M)
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

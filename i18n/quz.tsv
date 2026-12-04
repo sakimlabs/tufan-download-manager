@@ -213,7 +213,7 @@
 #. text in the Options window
 #. tooltip of "Don't show pop-ups while a full-screen app or presentation is running"
 #, machine
-	"Download complete" and the other windows Tufan Download Manager opens by itself wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when you're back. The windows you open yourself, and links from your browser, always show	«Uraykachiy tukusqa» hinaspa MDMpa wak kikinmanta kichariq ventanakunaqa hunt’a pantallapi pukllay, app utaq video, rikuchiy utaq hark’asqa pantalla kachkaptinqa suyanku, hinaspa kutimuptiyki rikuchikunku. Qam kikiyki kichasqayki ventanakuna, hinaspa wamp’uqniykipa t’inkikunaqa sapa kuti rikuchikunku.
+	"Download complete" and the other windows Tufan Download Manager opens by itself wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when you're back. The windows you open yourself, and links from your browser, always show	«Uraykachiy tukusqa» hinaspa TDMpa wak kikinmanta kichariq ventanakunaqa hunt’a pantallapi pukllay, app utaq video, rikuchiy utaq hark’asqa pantalla kachkaptinqa suyanku, hinaspa kutimuptiyki rikuchikunku. Qam kikiyki kichasqayki ventanakuna, hinaspa wamp’uqniykipa t’inkikunaqa sapa kuti rikuchikunku.
 #. text in the settings
 #. Options → DNS: a server address typed isn't an IP address; {what} is what was typed
 #, machine
@@ -302,7 +302,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Huk debrid llamk'ayqa huk willañiqita qhawaqpa t'inkinta qullqichasqa yupayniykiwan uraykachin, chaymanta MDMman huk chiqan t'inkita qun. Sapallayki yupayniykita llamk'achiy: huk yupayta utaq t'inkinkunata rakinakuyqa llamk'aykunapa kamachikuykunata p'akiyta atin, chaymanta hark'asqa kayta atin. Ñawpaqtaña qhawaqpa qallarisqan uraykachiykunaqa imaynan kanku hinallataqmi qhipakun.
+	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Huk debrid llamk'ayqa huk willañiqita qhawaqpa t'inkinta qullqichasqa yupayniykiwan uraykachin, chaymanta TDMman huk chiqan t'inkita qun. Sapallayki yupayniykita llamk'achiy: huk yupayta utaq t'inkinkunata rakinakuyqa llamk'aykunapa kamachikuykunata p'akiyta atin, chaymanta hark'asqa kayta atin. Ñawpaqtaña qhawaqpa qallarisqan uraykachiykunaqa imaynan kanku hinallataqmi qhipakun.
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -611,7 +611,7 @@
 	All the uploader's	Tukuy kachaqpa
 #. text in helpers.rs
 #, machine
-	All three are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.	Kinsa kaqninkuqa kicha pukyu khipuyuqmi. MDMqa paykunata oficial lluqsiykunamanta sapanchasqa uraykachina kaqninwan chaskikun, sapa khipupa firmanta qhawarispa manaraq purichispa. Yaqa 140 MB, huk kutilla.
+	All three are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 140 MB, once.	Kinsa kaqninkuqa kicha pukyu khipuyuqmi. TDMqa paykunata oficial lluqsiykunamanta sapanchasqa uraykachina kaqninwan chaskikun, sapa khipupa firmanta qhawarispa manaraq purichispa. Yaqa 140 MB, huk kutilla.
 #. text in cnl.rs
 #. button in the Click'n'Load window: let this site send links (remembered)
 #, machine
@@ -931,7 +931,7 @@
 	Bosnia and Herzegovina	Bosnia y Herzegovina
 #. text in helpers.rs
 #, machine
-	Both are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	Iskayninmi kicha pukyu. MDMqa paykunata oficial lluqsichisqankunamanta kikinpa uraykachana kaqninwanmi chaskikun, chaymanta sapa willañiqipa firmanta qhawarin manaraq purichkaspa. Yaqa 100 MB, huk kutilla.
+	Both are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 100 MB, once.	Iskayninmi kicha pukyu. TDMqa paykunata oficial lluqsichisqankunamanta kikinpa uraykachana kaqninwanmi chaskikun, chaymanta sapa willañiqipa firmanta qhawarin manaraq purichkaspa. Yaqa 100 MB, huk kutilla.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1134,7 +1134,7 @@
 #. text in the Options window
 #. tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
 #, machine
-	Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Akllasqa kaptinqa, MDMpa iconanpi ñit'iyqa uraykachichkaqkunata rikuchin, Samachiy chaymanta Mana ruwaywan, iskay kutita ñit'iyqa ventanata kicharin; mana akllasqa kaptinqa, ñit'iyqa ventanata rikuchin utaq pakaykun.
+	Checked, a click on TDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Akllasqa kaptinqa, TDMpa iconanpi ñit'iyqa uraykachichkaqkunata rikuchin, Samachiy chaymanta Mana ruwaywan, iskay kutita ñit'iyqa ventanata kicharin; mana akllasqa kaptinqa, ñit'iyqa ventanata rikuchin utaq pakaykun.
 #. text in the Options window
 #. tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
@@ -1479,13 +1479,13 @@
 	Customize "Download progress" dialog	"Uraykachiy puriy" rimanakuyta allichay
 #. text in the Options window
 #, machine
-	Customize keys to prevent or force downloading with Tufan Download Manager	MDMwan uraykachiyta hark'anapaq utaq atipanapaq llaveskunata allichay
+	Customize keys to prevent or force downloading with TDM	TDMwan uraykachiyta hark'anapaq utaq atipanapaq llaveskunata allichay
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager Download panels in browsers	Wampunakunapi Tufan Download Manager Uraykachiy panelkunata allichay
+	Customize TDM download panels in browsers	Wampunakunapi Tufan Download Manager Uraykachiy panelkunata allichay
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager menu items in context menu of browsers	Tufan Download Managerimayna kachkan chayta wakichiy, mask'aqkunap kachkay qillqanapi
+	Customize TDM menu items in browser context menus	Tufan Download Managerimayna kachkan chayta wakichiy, mask'aqkunap kachkay qillqanapi
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1820,11 +1820,11 @@
 #. Video helpers: MDM's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading MDM's own copy...	MDMpa kikin khipunta uraykachichkan...
+	Downloading TDM's own copy...	TDMpa kikin khipunta uraykachichkan...
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
 #, machine
-	Downloading MDM's own copy... {percent}%	MDMpa kikinpata kopian uraykachichkan... {percent}%
+	Downloading TDM's own copy... {percent}%	TDMpa kikinpata kopian uraykachichkan... {percent}%
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1862,7 +1862,7 @@
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after Tufan Download Manager restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Wampunapa pakay qhawana ventananmanta uraykachisqakunaqa MDMpa listanpi qhipakun huk hinallataq, Tufan Download Manager musuqmanta qallariptinpas; galletankunaqa mana hayk'aqpas waqaychasqachu kanku. Yuyayllapi qhipananpaqqa, {options} → {general} → {checkbox} nisqata mana akllaychu.
+	Downloads from a browser's private window stay in TDM's list like any other, also after TDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Wampunapa pakay qhawana ventananmanta uraykachisqakunaqa TDMpa listanpi qhipakun huk hinallataq, Tufan Download Manager musuqmanta qallariptinpas; galletankunaqa mana hayk'aqpas waqaychasqachu kanku. Yuyayllapi qhipananpaqqa, {options} → {general} → {checkbox} nisqata mana akllaychu.
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -1974,7 +1974,7 @@
 #. text in crashui.rs
 #. crash report window button: end the frozen MDM and start it again
 #, machine
-	End and restart Tufan Download Manager	MDM-ta tukuchiy hinaspa hukmanta qallariy
+	End and restart Tufan Download Manager	TDM-ta tukuchiy hinaspa hukmanta qallariy
 #. text in the Add torrent window
 #, machine
 	Enter a magnet link or choose a .torrent file	Magnet t'inkita qillqay utaq .torrent willañiqita akllay
@@ -2929,7 +2929,7 @@
 #. text in helpers.rs
 #. Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 #, machine
-	Keep MDM's helpers up to date automatically	MDMpa yanapaqninkunata kikinmanta musuqyachiy
+	Keep TDM's helpers up to date automatically	TDMpa yanapaqninkunata kikinmanta musuqyachiy
 #. message or event log entry in the main window; text in the Options window
 #. checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
 #, machine
@@ -3026,7 +3026,7 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control Tufan Download Manager	Kay llaqta networkpi kaq telefonokuna utaq ruranakuna MDMta kamachiyta saqiy
+	Let phones and computers on the local network control Tufan Download Manager	Kay llaqta networkpi kaq telefonokuna utaq ruranakuna TDMta kamachiyta saqiy
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -3353,10 +3353,10 @@
 #. text in helpers.rs
 #. Video helpers: MDM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
 #, machine
-	Tufan Download Manager has no copy for this system: install Node.js or Deno, or use another program	MDMqa kay sistemapaq mana khipuyuqchu: Node.js icha Deno nisqata churay, icha huk programata llamk'achiy
+	Tufan Download Manager has no copy for this system: install Node.js or Deno, or use another program	TDMqa kay sistemapaq mana khipuyuqchu: Node.js icha Deno nisqata churay, icha huk programata llamk'achiy
 #. text in softgl.rs
 #, machine
-	Tufan Download Manager has no data folder	MDMpa willay khipuchanan mana kanchu
+	Tufan Download Manager has no data folder	TDMpa willay khipuchanan mana kanchu
 #. text in remote.rs
 #. remote control page (on a phone): no pairing code is shown in MDM; "Pair a device" is MDM's button
 #, machine
@@ -3364,45 +3364,45 @@
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked ffmpeg builds can't be read ({detail})	MDMpa qhawasqa ffmpeg ruwaykuna listanta mana ñawinchayta atirqanchu ({detail})
+	TDM's list of checked ffmpeg builds can't be read ({detail})	TDMpa qhawasqa ffmpeg ruwaykuna listanta mana ñawinchayta atirqanchu ({detail})
 #. text in errors.rs
 #. error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked ffmpeg builds could not be downloaded: {error}	MDMpa qhawasqa ffmpeg ruwaykuna listanta mana uraykachiyta atirqanchu: {error}
+	TDM's list of checked ffmpeg builds could not be downloaded: {error}	TDMpa qhawasqa ffmpeg ruwaykuna listanta mana uraykachiyta atirqanchu: {error}
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked ffmpeg builds has none for this computer	MDMpa qhawasqa ffmpeg ruwaykuna listanpiqa manam kanchu kay computadorapaq
+	TDM's list of checked ffmpeg builds has none for this computer	TDMpa qhawasqa ffmpeg ruwaykuna listanpiqa manam kanchu kay computadorapaq
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	MDMpa qhawasqa ffmpeg ruwaykuna listanqa ñawpaq llamk'achisqa listamanta aswan machu, chayrayku ffmpeg mana churakurqanchu
+	TDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	TDMpa qhawasqa ffmpeg ruwaykuna listanqa ñawpaq llamk'achisqa listamanta aswan machu, chayrayku ffmpeg mana churakurqanchu
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed	MDMpa qhawasqa ffmpeg ruwaykuna listanqa manam MDMpa kikin llavempi firmasqachu, chayrayku ffmpeg mana churakurqanchu
+	TDM's list of checked ffmpeg builds isn't signed by TDM's key, so ffmpeg wasn't installed	TDMpa qhawasqa ffmpeg ruwaykuna listanqa manam TDMpa kikin llavempi firmasqachu, chayrayku ffmpeg mana churakurqanchu
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked software renderers can't be read ({detail})	MDMpa qhawasqa software rendererkunaq listanta mana ñawinchayta atikunchu ({detail})
+	TDM's list of checked software renderers can't be read ({detail})	TDMpa qhawasqa software rendererkunaq listanta mana ñawinchayta atikunchu ({detail})
 #. text in errors.rs
 #. error installing Mesa's software renderer (it draws MDM's windows where there is no graphics card): MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked software renderers could not be downloaded: {error}	MDMpa qhawasqa software rendererkunaq listanta mana uraykachiyta atikunchu: {error}
+	TDM's list of checked software renderers could not be downloaded: {error}	TDMpa qhawasqa software rendererkunaq listanta mana uraykachiyta atikunchu: {error}
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked software renderers has none for this computer	MDMpa qhawasqa software rendererkunaq listanpi kay computadoraqpaq mana kanchu
+	TDM's list of checked software renderers has none for this computer	TDMpa qhawasqa software rendererkunaq listanpi kay computadoraqpaq mana kanchu
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked software renderers is older than one already used, so nothing was installed	MDMpa qhawasqa software rendererkunaq listan ñawpaqtaña llamk'achisqa listamanta aswan machu kachkan, chayrayku mana imapas churakunchu
+	TDM's list of checked software renderers is older than one already used, so nothing was installed	TDMpa qhawasqa software rendererkunaq listan ñawpaqtaña llamk'achisqa listamanta aswan machu kachkan, chayrayku mana imapas churakunchu
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed	MDMpa qhawasqa software rendererkunaq listan mana MDMpa firmayuqchu, chayrayku mana imapas churakunchu
+	TDM's list of checked software renderers isn't signed by TDM's key, so nothing was installed	TDMpa qhawasqa software rendererkunaq listan mana TDMpa firmayuqchu, chayrayku mana imapas churakunchu
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 #, machine
@@ -3785,7 +3785,7 @@
 #. text in extension.rs
 #. a check of Test browser integration (Linux, macOS): MDM found no browser it can connect to (one installed as a Flatpak isn't found)
 #, machine
-	No browser Tufan Download Manager can connect to was found	Manam taripayta atinchu mayqin wampunata MDMwan
+	No browser Tufan Download Manager can connect to was found	Manam taripayta atinchu mayqin wampunata TDMwan
 #. text in extension.rs
 #. a check of Test browser integration: no browser's extension has reached MDM
 #, machine
@@ -3851,7 +3851,7 @@
 #. the software renderer's window, offered once at a start where Windows' own software renderer (WARP, keep the name) draws MDM because no graphics card has a driver for it; llvmpipe (keep the name) is Mesa's software renderer; {size} = its download's size (e.g. 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
-	No graphics card here has a driver Tufan Download Manager can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? Tufan Download Manager draws with it from its next start.	Kaypi mana ima graphics cardpas MDMpaq llamk'aqniyuqchu, chayrayku Windows software renderer (WARP) ventanankunata siq'in, procesadortapas llamk'achin. Mesa software renderer (llvmpipe) aswan pisillawan siq'in. Huk kutilla uraykachiy ({size}, Mesa GitHubmanta)? Tufan Download Manager qatiq qallariyninmanta chaywan siq'inqa.
+	No graphics card here has a driver Tufan Download Manager can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? Tufan Download Manager draws with it from its next start.	Kaypi mana ima graphics cardpas TDMpaq llamk'aqniyuqchu, chayrayku Windows software renderer (WARP) ventanankunata siq'in, procesadortapas llamk'achin. Mesa software renderer (llvmpipe) aswan pisillawan siq'in. Huk kutilla uraykachiy ({size}, Mesa GitHubmanta)? Tufan Download Manager qatiq qallariyninmanta chaywan siq'inqa.
 #. tooltip (why a control is greyed) in langpick.rs
 #. tooltip of the greyed OK button in the language picker
 #, machine
@@ -3900,7 +3900,7 @@
 #. text in the Options window
 #. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Mana sistima llavero kutichirqanchu, chayrayku yaykuykuna hinaspa contraseñakuna MDMpa allinkayninpi waqaychasqa kanku, chayta qamlla ñawinchayta atinki.
+	No system keyring answered, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Mana sistima llavero kutichirqanchu, chayrayku yaykuykuna hinaspa contraseñakuna TDMpa allinkayninpi waqaychasqa kanku, chayta qamlla ñawinchayta atinki.
 #. text in the Add torrent window
 #. Add torrent: the title in the empty list of files, before a torrent is read
 #, machine
@@ -4076,7 +4076,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach MDM.	Wañuchisqa: manam kanchu networkpi MDMta chayanapaq.
+	Off: nothing on the network can reach TDM.	Wañuchisqa: manam kanchu networkpi TDMta chayanapaq.
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
 #, machine
@@ -4161,7 +4161,7 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.	Chiqanchasqa ruranakuna sapallanku imatapas rikunkuna utaq cambiankuna. Ñawpaq kutita, telefonopa navegadornin MDMpa kikin chiqanchayninmanta willanqa: chaypa fingerprintninqa hanaqpi kaqmi.
+	Only paired devices see or change anything. The first time, the phone's browser warns about TDM's own certificate: its fingerprint is the one above.	Chiqanchasqa ruranakuna sapallanku imatapas rikunkuna utaq cambiankuna. Ñawpaq kutita, telefonopa navegadornin TDMpa kikin chiqanchayninmanta willanqa: chaypa fingerprintninqa hanaqpi kaqmi.
 #. text in playlistdlg.rs
 #. in Download video, a list longer than MDM lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
@@ -4683,7 +4683,7 @@
 #. text in crashui.rs
 #. crash report window button: start MDM again
 #, machine
-	Restart Tufan Download Manager	MDMta watiqmanta qallariy
+	Restart Tufan Download Manager	TDMta watiqmanta qallariy
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	Kamasqa rakikunata kutichiy
@@ -5513,7 +5513,7 @@
 	Sunday	Inti
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	Support Tufan Download Manager	MDM-ta yanapay GitHub Sponsors nisqapi
+	Support Tufan Download Manager	TDM-ta yanapay GitHub Sponsors nisqapi
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -5780,14 +5780,14 @@
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed	Uraykachisqa ffmpegqa mana MDMpa qhawasqa ruwaykuna listanpi sutichasqa ruwaychu, chayrayku mana churakurqanchu
+	the downloaded ffmpeg isn't the build TDM's list of checked builds names, so it wasn't installed	Uraykachisqa ffmpegqa mana TDMpa qhawasqa ruwaykuna listanpi sutichasqa ruwaychu, chayrayku mana churakurqanchu
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	uraykachisqa programa mana firmachisqa checksumwan tupanchu
 #. text in errors.rs
 #. error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed	Uraykachisqa software renderer mana MDMpa qhawasqa listanpi sutichasqa kanchu, chayrayku mana churakunchu
+	the downloaded software renderer isn't the build TDM's list of checked builds names, so it wasn't installed	Uraykachisqa software renderer mana TDMpa qhawasqa listanpi sutichasqa kanchu, chayrayku mana churakunchu
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5993,7 +5993,7 @@
 #. text in errors.rs
 #. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
 #, machine
-	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	llika p'anqata kachamurqan khipu rantinpi (suyaq p'anqa, captcha utaq yaykuna): wamp'unapi t'inkita kichariy, chaypi tukuy, chaymanta uraykachiy MDMman kutimunqa
+	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	llika p'anqata kachamurqan khipu rantinpi (suyaq p'anqa, captcha utaq yaykuna): wamp'unapi t'inkita kichariy, chaypi tukuy, chaymanta uraykachiy TDMman kutimunqa
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
@@ -6060,7 +6060,7 @@
 #. text in the Options window
 #. Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and Tufan Download Manager doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Sistimapa llaveroqa wichqasqa kachkan, MDMpas mana kichanchu, chayrayku yaykuykuna hinaspa pakallaykuna MDMpa wakichiykunapi waqaychasqa kanku, chaykunata qamllam ñawinchayta atinki.
+	The system keyring is locked and TDM doesn't unlock it, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Sistimapa llaveroqa wichqasqa kachkan, TDMpas mana kichanchu, chayrayku yaykuykuna hinaspa pakallaykuna TDMpa wakichiykunapi waqaychasqa kanku, chaykunata qamllam ñawinchayta atinki.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -6226,7 +6226,7 @@
 #. text in errors.rs
 #. why a file can't be taken out of a ZIP on its server (#1775): it is compressed with a method MDM doesn't unpack there; {method} is the method's name (BZIP2, LZMA, Deflate64…)
 #, machine
-	this file is packed in a way Tufan Download Manager can't unpack from the server ({method}): download the whole archive	Kay khipu MDMpa servidor manta paskayta mana atisqanman hina ch'iqtasqa kachkan ({method}): tukuy archivota uraykachiy
+	this file is packed in a way Tufan Download Manager can't unpack from the server ({method}): download the whole archive	Kay khipu TDMpa servidor manta paskayta mana atisqanman hina ch'iqtasqa kachkan ({method}): tukuy archivota uraykachiy
 #. text in remote.rs
 #. remote control page (on a phone): the file chosen is too large for a .torrent file
 #, machine
@@ -6264,7 +6264,7 @@
 #. text in errors.rs
 #. Zip preview (#1775): the address isn't a ZIP archive whose list of files MDM can read on the server
 #, machine
-	this isn't a ZIP archive Tufan Download Manager can look inside on the server: download the whole file	Kayqa manam ZIP archivuchu, chayta MDMqa servidorpi ukhunta qhawayta atin: tukuy khiputa uraykachiy
+	this isn't a ZIP archive Tufan Download Manager can look inside on the server: download the whole file	Kayqa manam ZIP archivuchu, chayta TDMqa servidorpi ukhunta qhawayta atin: tukuy khiputa uraykachiy
 #. text in playlistdlg.rs
 #. in Download video, a playlist or channel that lists no video
 #, machine
@@ -6629,7 +6629,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).	Kay kudiguta {page} nisqapi qillqay, chaymanta MDMta saqiy; qamta suyaykuchkan (kudiguqa {time} nisqapi p'uchukanqa).
+	Type this code at {page} and allow TDM; waiting for you (the code expires in {time}).	Kay kudiguta {page} nisqapi qillqay, chaymanta TDMta saqiy; qamta suyaykuchkan (kudiguqa {time} nisqapi p'uchukanqa).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -6768,13 +6768,13 @@
 #. text in helpers.rs
 #. Video helpers: button: go back to the copy MDM downloads and checks itself
 #, machine
-	Use MDM's own copy	MDMpa kikin churayninta llamk'achiy
+	Use TDM's own copy	TDMpa kikin churayninta llamk'achiy
 #. text in helpers.rs
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Use MDM's own copy of {name}	{name}pa MDMpa kikin kaqninta llamk'achiy
+	Use TDM's own copy of {name}	{name}pa TDMpa kikin kaqninta llamk'achiy
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 #, machine
@@ -7034,7 +7034,7 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.	Windows Credential Manager mana kutichirqanchu, chayrayku yaykuykuna hinaspa contraseñakuna MDMpa allinkayninpi waqaychasqa kanku, qamwan Windows kawsayniykipaq ch'uyanchasqa.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in TDM's settings, encrypted for your Windows account.	Windows Credential Manager mana kutichirqanchu, chayrayku yaykuykuna hinaspa contraseñakuna TDMpa allinkayninpi waqaychasqa kanku, qamwan Windows kawsayniykipaq ch'uyanchasqa.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -7070,7 +7070,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
-	Wrong code. Show a new code in Tufan Download Manager and try again.	Pantay codigo. MDMpi huk mosoq codigota rikuchiy, chaymanta huktawan qallariy.
+	Wrong code. Show a new code in Tufan Download Manager and try again.	Pantay codigo. TDMpi huk mosoq codigota rikuchiy, chaymanta huktawan qallariy.
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
@@ -7122,7 +7122,7 @@
 	Your browser	Qanpa maskayniyki
 #. text in the Options window
 #, machine
-	Your default browser isn't one Tufan Download Manager knows: a current Chrome's User-Agent	Maskaq ñawpaqmanta akllasqaykiqa MDMpa riqsisqan manam kanchu: kunan Chrome-pa User-Agentnin
+	Your default browser isn't one Tufan Download Manager knows: a current Chrome's User-Agent	Maskaq ñawpaqmanta akllasqaykiqa TDMpa riqsisqan manam kanchu: kunan Chrome-pa User-Agentnin
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
@@ -7159,7 +7159,7 @@
 #. text in the Options window
 #. Options → Sites Logins → Use my yt-dlp config file: its tooltip
 #, machine
-	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Tufan Download Manager chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	yt-dlpqa kikinpa config khipunkunatapas ñawinchan (Windowspi %APPDATA%\\yt-dlp\\config.txt, Linuxpi hinaspa macOSpi ~/.config/yt-dlp/config). MDMpa akllasqan, qarpunqa, suti hinaspa allin kayqa aswan allinraqmi, ichaqa chaypi kaq akllanakuna, videokunata qhipachina utaq suysuna, chaykunapas llamk'ankutaqmi.
+	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Tufan Download Manager chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	yt-dlpqa kikinpa config khipunkunatapas ñawinchan (Windowspi %APPDATA%\\yt-dlp\\config.txt, Linuxpi hinaspa macOSpi ~/.config/yt-dlp/config). TDMpa akllasqan, qarpunqa, suti hinaspa allin kayqa aswan allinraqmi, ichaqa chaypi kaq akllanakuna, videokunata qhipachina utaq suysuna, chaykunapas llamk'ankutaqmi.
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
 #, machine
@@ -7269,7 +7269,7 @@
 #. text in the Options window
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
-	{device} is paired. It can control Tufan Download Manager now.	{device} tupasqa kachkan. Kunanqa MDMta kamachiyta atin.
+	{device} is paired. It can control Tufan Download Manager now.	{device} tupasqa kachkan. Kunanqa TDMta kamachiyta atin.
 #. text in remote.rs; text in traypanel.rs
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -7319,7 +7319,7 @@
 	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	{file}qa direccionkunapa lista kanapaq ancha hatunmi ({size}). Importqa qillqa khipukunata, web p'anqakunata, .ef2 exportakunatapas {limit}kama ñawinchachkan.
 #. text in a dialog box
 #, machine
-	{file} was moved elsewhere by dragging it out of MDM, and Tufan Download Manager couldn't learn where. Look for it where you dropped it.	{file} MDM-manta arrastrasqa karqan, chaymanta Tufan Download Manager mana yachayta atirqanchu mayman. Maskay maypi churanki chaypi.
+	{file} was moved elsewhere by dragging it out of TDM, and TDM couldn't learn where. Look for it where you dropped it.	{file} TDM-manta arrastrasqa karqan, chaymanta Tufan Download Manager mana yachayta atirqanchu mayman. Maskay maypi churanki chaypi.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -7507,7 +7507,7 @@
 #. text in helpers.rs
 #. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
 #, machine
-	{runtime}, MDM's earlier copy: Node.js takes its place at the next update	{runtime}, MDMpa ñawpaq khipun: Node.js musuqyachisqa kaptin chaypa rantinpi kanqa
+	{runtime}, TDM's earlier copy: Node.js takes its place at the next update	{runtime}, TDMpa ñawpaq khipun: Node.js musuqyachisqa kaptin chaypa rantinpi kanqa
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
@@ -7523,7 +7523,7 @@
 #. text in errors.rs
 #. a debrid service's error: too many requests; MDM waits and retries
 #, machine
-	{service} asks to slow down; Tufan Download Manager will try again in a minute	{service}qa aslla mañakuyta mañakun; MDMqa huk minutupi huktawan ruwasaq.
+	{service} asks to slow down; Tufan Download Manager will try again in a minute	{service}qa aslla mañakuyta mañakun; TDMqa huk minutupi huktawan ruwasaq.
 #. text in errors.rs
 #. a debrid service's error: it wants the user to allow this computer (it sent an email)
 #, machine
@@ -7533,7 +7533,7 @@
 	{service} can't get this torrent: nobody shares it, or its link can't be read	{service} kay torrentta chaskiyta mana atinchu: manam pipas rakinchu, utaq k'askachayninta mana ñawiriyta atinchu
 #. text in errors.rs
 #, machine
-	{service} can't reach this file host right now; Tufan Download Manager will try again later	{service}qa kunan kay willañiqi hostman chayayta mana atinchu; MDMqa qhipaman huktawan ruwasaq
+	{service} can't reach this file host right now; Tufan Download Manager will try again later	{service}qa kunan kay willañiqi hostman chayayta mana atinchu; TDMqa qhipaman huktawan ruwasaq
 #. text in errors.rs
 #. a torrent through a debrid service: a file ticked in Add torrent isn't among the files the service has, so nothing was downloaded (rather than every file); {service} its name, {file} the file's path in the torrent
 #, machine
@@ -7572,7 +7572,7 @@
 	{service}: this needs a premium account	{service}: kayqa huk premium willayta munakun
 #. text in errors.rs
 #, machine
-	{service}: too many downloads at once through your account; Tufan Download Manager will try again	{service}: achka willañiqikuna kikin pachapi cuenta nisqaykiwan uraykachisqa; MDMqa huktawan yachaykuchinqa
+	{service}: too many downloads at once through your account; Tufan Download Manager will try again	{service}: achka willañiqikuna kikin pachapi cuenta nisqaykiwan uraykachisqa; TDMqa huktawan yachaykuchinqa
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up
 #, machine
@@ -7735,7 +7735,7 @@ extension	Add it from the Chrome Web Store	Chrome Web Store nisqamanta yapay
 #. text in the browser extension
 #. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; MDM is the app's short name, keep it; short
 #, machine
-extension	Added to Tufan Download Manager	MDMman yapasqa
+extension	Added to Tufan	TDMman yapasqa
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 #, machine
@@ -7982,7 +7982,7 @@ extension	Forget	Qunqay
 #. text in the browser extension
 #. button on the download button over a video when the app didn't answer: opens the app's download page; MDM is the app's short name, keep it; very short
 #, machine
-extension	Get Tufan Download Manager	MDMta tariy
+extension	Get Tufan	TDMta tariy
 #. text in the browser extension
 #. the extension's description in the browser's list of extensions; keep the name Tufan Download Manager as it is
 #, machine
@@ -8106,7 +8106,7 @@ extension	Looking up took too long	Qhawariyqa ancha unaytañam churarqan
 #. text in the browser extension
 #. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
 #, machine
-extension	Tufan Download Manager didn't answer	Tufan Download Managermana kutichirqanchu
+extension	Tufan didn't answer	Tufan Download Managermana kutichirqanchu
 #. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 #, machine
@@ -8372,7 +8372,7 @@ extension	Send to Link grabber	Link grabber nisqaman kachay
 #. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Tufan Download Manager's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Sending to MDM...	MDMman kachachkan...
+extension	Sending to Tufan...	TDMman kachachkan...
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: downloads go to another Tufan Download Manager, a server, at this address; short
 #, machine
@@ -8449,7 +8449,7 @@ extension	Starting...	Qallarin...
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
-extension	Support Tufan Download Manager	MDM-ta yanapay
+extension	Support Tufan	TDM-ta yanapay
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
 #, machine
@@ -9232,7 +9232,7 @@ menu	OpenGL froze inside the graphics driver here	OpenGL kaypi gráficos control
 #. menu command in the main window
 #. View → Draw with: a greyed note; this computer's OpenGL (its graphics driver) is too old, so MDM doesn't draw with it
 #, machine
-menu	OpenGL here is too old to draw Tufan Download Manager	Kaypi OpenGLqa MDMta siq'inanpaq ancha machu
+menu	OpenGL here is too old to draw Tufan Download Manager	Kaypi OpenGLqa TDMta siq'inanpaq ancha machu
 #. menu command in the main window
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window stayed empty for 10 seconds, so MDM started again another way
 #, machine
@@ -9326,7 +9326,7 @@ menu	Software (llvmpipe) draws from the next start	Software (llvmpipe) qatiq qal
 #. menu command in the main window
 #. View → Draw with: a greyed note; what draws the windows: Mesa's software renderer, llvmpipe (keep the name), because no graphics card here has a driver MDM can draw with
 #, machine
-menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	Software (llvmpipe): mana ima graphics cardpas kaypi MDMpaq llamk'aqniyuqchu
+menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	Software (llvmpipe): mana ima graphics cardpas kaypi TDMpaq llamk'aqniyuqchu
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9348,7 +9348,7 @@ menu	Stop Download	Uraykachiyta sayachiy
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &MDM	&MDM-ta yanapay
+menu	Support Tufan Download Manager	&TDM-ta yanapay
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

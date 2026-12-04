@@ -442,7 +442,7 @@ pub enum Error {
     /// A web page came instead of the file (a file host's countdown or captcha, a sign-in wall,
     /// an expired link's notice, #533, #701): the browser gets past it, MDM doesn't.
     #[error(
-        "the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to MDM"
+        "the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager"
     )]
     GotWebPage,
     /// The server's answer is no larger than a web page (`sent` bytes) where the browser's own
@@ -4045,8 +4045,7 @@ impl FirstAsk<'_> {
         let (shared, cancel) = (self.shared, self.cancel);
         let host = url.host_str().unwrap_or("?");
         shared.event(format!(
-            "{host}: refused the way a browser connects too; asking once more as Mister \
-             Download Manager itself ({own})"
+            "{host}: refused the way a browser connects too; asking once more as Tufan Download Manager itself ({own})"
         ));
         let opts = speaking_own(opts, own);
         let client = client(&opts, url, self.as_get, self.seen)?;
@@ -4054,8 +4053,7 @@ impl FirstAsk<'_> {
             Ok(answer) => {
                 crate::agent::remember_own(url);
                 shared.event(format!(
-                    "{host}: let Mister Download Manager through under its own name; \
-                     downloading so (remembered for this session)"
+                    "{host}: let Tufan Download Manager through under its own name; downloading so (remembered for this session)"
                 ));
                 Ok((opts, client, answer))
             }

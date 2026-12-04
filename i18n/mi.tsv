@@ -302,7 +302,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Ka tikiake tētahi ratonga debrid i te hononga a te kaihautū kōnae mā tō ake pūkete utu, ā, ka hoatu he hononga tōtika ki a MDM. Whakamahia tō ake pūkete anake: ko te tiri i tētahi pūkete, i ōna hononga rānei ka takahi i ngā tikanga o ngā ratonga, ā, ka taea te whakatarewa. Ko ngā tikiake kua tīmata kē i te pūtirotiro ka noho tonu.
+	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Ka tikiake tētahi ratonga debrid i te hononga a te kaihautū kōnae mā tō ake pūkete utu, ā, ka hoatu he hononga tōtika ki a TDM. Whakamahia tō ake pūkete anake: ko te tiri i tētahi pūkete, i ōna hononga rānei ka takahi i ngā tikanga o ngā ratonga, ā, ka taea te whakatarewa. Ko ngā tikiake kua tīmata kē i te pūtirotiro ka noho tonu.
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -324,7 +324,7 @@
 #. message or event log entry in the main window
 #. event log, at start: MDM was closed while this download was being moved to another folder; {folder} is where its file is now
 #, machine
-	A move was cut short when Tufan Download Manager closed: the download is in {folder}	I haukotia te nekehanga i te katinga o MDM: kei {folder} te tikiake
+	A move was cut short when Tufan Download Manager closed: the download is in {folder}	I haukotia te nekehanga i te katinga o TDM: kei {folder} te tikiake
 #. text in the settings
 #. Options → DNS: the NextDNS configuration ID typed isn't one
 #, machine
@@ -611,7 +611,7 @@
 	All the uploader's	Ngā mea katoa a te kaitukuake
 #. text in helpers.rs
 #, machine
-	All three are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.	E toru katoa he pūtake tuwhera. Ka tikiakehia e Tufan Download Manager mai i ā rātou tukunga mana me tana kaiwhakarato ake, ā, ka tirohia te waitohu o ia kōnae i mua i te whakahaere. Tata ki te 140 MB, kotahi anake.
+	All three are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 140 MB, once.	E toru katoa he pūtake tuwhera. Ka tikiakehia e Tufan Download Manager mai i ā rātou tukunga mana me tana kaiwhakarato ake, ā, ka tirohia te waitohu o ia kōnae i mua i te whakahaere. Tata ki te 140 MB, kotahi anake.
 #. text in cnl.rs
 #. button in the Click'n'Load window: let this site send links (remembered)
 #, machine
@@ -931,7 +931,7 @@
 	Bosnia and Herzegovina	Bosnia me Herzegovina
 #. text in helpers.rs
 #, machine
-	Both are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	E rua ngā mea e wātea ana. Ka tikiakehia e Tufan Download Manager mai i ō rātou tukunga mana mā tana ake kaiwhakatikiake, ā, ka tirohia te waitohu o ia kōnae i mua i te whakahaere. Tata ki te 100 MB, kotahi anake.
+	Both are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 100 MB, once.	E rua ngā mea e wātea ana. Ka tikiakehia e Tufan Download Manager mai i ō rātou tukunga mana mā tana ake kaiwhakatikiake, ā, ka tirohia te waitohu o ia kōnae i mua i te whakahaere. Tata ki te 100 MB, kotahi anake.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1134,7 +1134,7 @@
 #. text in the Options window
 #. tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
 #, machine
-	Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Ki te tohua, ka whakaatu te pāwhiri i te ata Tufan Download Manager i ngā mea e tikiakehia ana, me te Okioki me te Whakakore, ā, ka whakatuwhera te pāwhiri rua i te matapihi; ki te kore e tohua, ka whakaatu, ka huna rānei te pāwhiri i te matapihi
+	Checked, a click on TDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Ki te tohua, ka whakaatu te pāwhiri i te ata Tufan Download Manager i ngā mea e tikiakehia ana, me te Okioki me te Whakakore, ā, ka whakatuwhera te pāwhiri rua i te matapihi; ki te kore e tohua, ka whakaatu, ka huna rānei te pāwhiri i te matapihi
 #. text in the Options window
 #. tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
@@ -1142,7 +1142,7 @@
 #. text in the Options window
 #. tooltip of "Keep private-window downloads in the list": checked, downloads from a browser's private (incognito) window are saved in the list and survive MDM closing or restarting; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved.
 #, machine
-	Checked, downloads from a browser's private window are saved in the list and are still there when Tufan Download Manager restarts; unchecked, they are kept in memory only and are gone when Tufan Download Manager closes. Their cookies are never saved	Ki te tohua, ka tiakina ngā tikiake mai i te matapihi tūmataiti o te pūtirotiro ki te rārangi, ā, ka noho tonu i muri i te tīmatanga anō o MDM; ki te kore e tohua, ka puritia ki te mahara anake, ā, ka ngaro ina kati a MDM. Kāore rawa ō rātou pihikete e tiakina.
+	Checked, downloads from a browser's private window are saved in the list and are still there when Tufan Download Manager restarts; unchecked, they are kept in memory only and are gone when Tufan Download Manager closes. Their cookies are never saved	Ki te tohua, ka tiakina ngā tikiake mai i te matapihi tūmataiti o te pūtirotiro ki te rārangi, ā, ka noho tonu i muri i te tīmatanga anō o TDM; ki te kore e tohua, ka puritia ki te mahara anake, ā, ka ngaro ina kati a TDM. Kāore rawa ō rātou pihikete e tiakina.
 #. message or event log entry in the main window
 #. event log entry after Recheck: {have} and {total} are sizes ("1.2 GB of 4 GB there")
 #, machine
@@ -1479,13 +1479,13 @@
 	Customize "Download progress" dialog	Whakaritea te pouaka kōrero "Tikiake e haere ana"
 #. text in the Options window
 #, machine
-	Customize keys to prevent or force downloading with Tufan Download Manager	Whakaritea ngā kī hei ārai, hei akiaki rānei i te tikiake mā te MDM
+	Customize keys to prevent or force downloading with TDM	Whakaritea ngā kī hei ārai, hei akiaki rānei i te tikiake mā te TDM
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager Download panels in browsers	Whakaritea ngā paewhiri Tikiake Tufan Download Manager i ngā pūtirotiro
+	Customize TDM download panels in browsers	Whakaritea ngā paewhiri Tikiake Tufan Download Manager i ngā pūtirotiro
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager menu items in context menu of browsers	Whakaritea ngā tūemi tahua Tufan Download Manager i te tahua horopaki o ngā pūtirotiro
+	Customize TDM menu items in browser context menus	Whakaritea ngā tūemi tahua Tufan Download Manager i te tahua horopaki o ngā pūtirotiro
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1695,7 +1695,7 @@
 #. text in the Options window
 #. Options, Downloads, under "Show download complete dialog": snoozed with "Until MDM restarts"
 #, machine
-	Download complete is snoozed until Tufan Download Manager restarts	Kua whakatārewatia te tikiake kua oti kia tīmata anō a MDM
+	Download complete is snoozed until Tufan Download Manager restarts	Kua whakatārewatia te tikiake kua oti kia tīmata anō a TDM
 #. text in the Options window
 #. Options, Downloads, under "Show download complete dialog": {time} when the snooze ends, like "14:30"
 #. {time} = a time of day (keep the braces as they are)
@@ -1820,11 +1820,11 @@
 #. Video helpers: MDM's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading MDM's own copy...	Kei te tikiake i te kape a MDM...
+	Downloading TDM's own copy...	Kei te tikiake i te kape a TDM...
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
 #, machine
-	Downloading MDM's own copy... {percent}%	Kei te tikiake i te kape a MDM... {percent}%
+	Downloading TDM's own copy... {percent}%	Kei te tikiake i te kape a TDM... {percent}%
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1862,7 +1862,7 @@
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after Tufan Download Manager restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Ko ngā tikiake mai i te matapihi tūmataiti o te pūtirotiro ka noho ki te rārangi o Tufan Download Manager pēnei i ētahi atu, ahakoa i muri i te tīmatanga anō o MDM; kāore rawa ō rātou pihikete e tiakina. Kia mau ki te mahara anake, wetewetohia {options} → {general} → {checkbox}.
+	Downloads from a browser's private window stay in TDM's list like any other, also after TDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Ko ngā tikiake mai i te matapihi tūmataiti o te pūtirotiro ka noho ki te rārangi o Tufan Download Manager pēnei i ētahi atu, ahakoa i muri i te tīmatanga anō o TDM; kāore rawa ō rātou pihikete e tiakina. Kia mau ki te mahara anake, wetewetohia {options} → {general} → {checkbox}.
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -1974,7 +1974,7 @@
 #. text in crashui.rs
 #. crash report window button: end the frozen MDM and start it again
 #, machine
-	End and restart Tufan Download Manager	Whakamutua ka tīmata anō i te MDM
+	End and restart Tufan Download Manager	Whakamutua ka tīmata anō i te TDM
 #. text in the Add torrent window
 #, machine
 	Enter a magnet link or choose a .torrent file	Whakaurua he hononga autō, kōwhiria rānei he kōnae .torrent
@@ -2401,7 +2401,7 @@
 #. text in the download list (sizes, speeds, status)
 #. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and it is in memory only, gone from the list when MDM closes
 #, machine
-	From a private window: in memory only, gone from the list when Tufan Download Manager closes	Mai i te matapihi tūmataiti: kei te mahara anake, ka ngaro i te rārangi ina kati a MDM
+	From a private window: in memory only, gone from the list when Tufan Download Manager closes	Mai i te matapihi tūmataiti: kei te mahara anake, ka ngaro i te rārangi ina kati a TDM
 #. text in the download list (sizes, speeds, status)
 #. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and MDM's list keeps it after a restart (Options → General → Keep private-window downloads in the list)
 #, machine
@@ -2823,7 +2823,7 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
-	it is not an archive Tufan Download Manager extracts	ehara i te pūrangaranga ka tangohia e MDM
+	it is not an archive Tufan Download Manager extracts	ehara i te pūrangaranga ka tangohia e TDM
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2848,7 +2848,7 @@
 #. text in the Batch download window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to Tufan Download Manager download queue. Use the asterisk wildcard for the file name pattern.	Ka taea te tāpiri i tētahi rōpū ingoa kōnae raupapa pēnei i te img001.jpg, img002.jpg, me ētahi atu,\nimg100.jpg ki te rārangi tikiake MDM. Whakamahia te tohu whetū hei tauira ingoa kōnae.
+	It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to Tufan Download Manager download queue. Use the asterisk wildcard for the file name pattern.	Ka taea te tāpiri i tētahi rōpū ingoa kōnae raupapa pēnei i te img001.jpg, img002.jpg, me ētahi atu,\nimg100.jpg ki te rārangi tikiake TDM. Whakamahia te tohu whetū hei tauira ingoa kōnae.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2929,7 +2929,7 @@
 #. text in helpers.rs
 #. Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 #, machine
-	Keep MDM's helpers up to date automatically	Kia mau tonu ngā kaiāwhina a Tufan Download Manager ki te whakahou aunoa
+	Keep TDM's helpers up to date automatically	Kia mau tonu ngā kaiāwhina a Tufan Download Manager ki te whakahou aunoa
 #. message or event log entry in the main window; text in the Options window
 #. checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
 #, machine
@@ -3026,7 +3026,7 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control Tufan Download Manager	Tukua ngā waea me ngā rorohiko i te whatunga ā-rohe ki te whakahaere i te MDM
+	Let phones and computers on the local network control Tufan Download Manager	Tukua ngā waea me ngā rorohiko i te whatunga ā-rohe ki te whakahaere i te TDM
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -3356,7 +3356,7 @@
 	Tufan Download Manager has no copy for this system: install Node.js or Deno, or use another program	Kāore he kape a Tufan Download Manager mō tēnei pūnaha: tāutahia a Node.js, a Deno rānei, whakamahia rānei tētahi atu hōtaka
 #. text in softgl.rs
 #, machine
-	Tufan Download Manager has no data folder	Kāore he kōpaki raraunga a MDM
+	Tufan Download Manager has no data folder	Kāore he kōpaki raraunga a TDM
 #. text in remote.rs
 #. remote control page (on a phone): no pairing code is shown in MDM; "Pair a device" is MDM's button
 #, machine
@@ -3364,45 +3364,45 @@
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked ffmpeg builds can't be read ({detail})	Kāore e taea te pānui i te rārangi a Tufan Download Manager o ngā hanga ffmpeg kua tirohia ({detail})
+	TDM's list of checked ffmpeg builds can't be read ({detail})	Kāore e taea te pānui i te rārangi a Tufan Download Manager o ngā hanga ffmpeg kua tirohia ({detail})
 #. text in errors.rs
 #. error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked ffmpeg builds could not be downloaded: {error}	Kāore i taea te tikiake i te rārangi a Tufan Download Manager o ngā hanga ffmpeg kua tirohia: {error}
+	TDM's list of checked ffmpeg builds could not be downloaded: {error}	Kāore i taea te tikiake i te rārangi a Tufan Download Manager o ngā hanga ffmpeg kua tirohia: {error}
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked ffmpeg builds has none for this computer	Kāore he hanga a te rārangi a Tufan Download Manager o ngā hanga ffmpeg kua tirohia mō tēnei rorohiko
+	TDM's list of checked ffmpeg builds has none for this computer	Kāore he hanga a te rārangi a Tufan Download Manager o ngā hanga ffmpeg kua tirohia mō tēnei rorohiko
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	He tawhito rawa te rārangi a Tufan Download Manager o ngā hanga ffmpeg kua tirohia i tētahi i whakamahia kētia, nō reira kāore i tāutaia te ffmpeg
+	TDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	He tawhito rawa te rārangi a Tufan Download Manager o ngā hanga ffmpeg kua tirohia i tētahi i whakamahia kētia, nō reira kāore i tāutaia te ffmpeg
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed	Kāore te rārangi a Tufan Download Manager o ngā hanga ffmpeg kua tirohia i haina e te kī a MDM, nō reira kāore i tāutaia te ffmpeg
+	TDM's list of checked ffmpeg builds isn't signed by TDM's key, so ffmpeg wasn't installed	Kāore te rārangi a Tufan Download Manager o ngā hanga ffmpeg kua tirohia i haina e te kī a TDM, nō reira kāore i tāutaia te ffmpeg
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked software renderers can't be read ({detail})	Kāore e taea te pānui i te rārangi a Tufan Download Manager o ngā kaiwhakaahua pūmanawa kua tirohia ({detail})
+	TDM's list of checked software renderers can't be read ({detail})	Kāore e taea te pānui i te rārangi a Tufan Download Manager o ngā kaiwhakaahua pūmanawa kua tirohia ({detail})
 #. text in errors.rs
 #. error installing Mesa's software renderer (it draws MDM's windows where there is no graphics card): MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked software renderers could not be downloaded: {error}	Kāore i taea te tikiake i te rārangi a Tufan Download Manager o ngā kaiwhakaahua pūmanawa kua tirohia: {error}
+	TDM's list of checked software renderers could not be downloaded: {error}	Kāore i taea te tikiake i te rārangi a Tufan Download Manager o ngā kaiwhakaahua pūmanawa kua tirohia: {error}
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked software renderers has none for this computer	Kāore he kaiwhakaahua pūmanawa i te rārangi a Tufan Download Manager o ngā kaiwhakaahua pūmanawa kua tirohia mō tēnei rorohiko
+	TDM's list of checked software renderers has none for this computer	Kāore he kaiwhakaahua pūmanawa i te rārangi a Tufan Download Manager o ngā kaiwhakaahua pūmanawa kua tirohia mō tēnei rorohiko
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked software renderers is older than one already used, so nothing was installed	He tawhito ake te rārangi a Tufan Download Manager o ngā kaiwhakaahua pūmanawa kua tirohia i tētahi kua whakamahia kē, nō reira kāore he mea i tāuta
+	TDM's list of checked software renderers is older than one already used, so nothing was installed	He tawhito ake te rārangi a Tufan Download Manager o ngā kaiwhakaahua pūmanawa kua tirohia i tētahi kua whakamahia kē, nō reira kāore he mea i tāuta
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed	Kāore te rārangi a Tufan Download Manager o ngā kaiwhakaahua pūmanawa kua tirohia i hainatia e te kī a MDM, nō reira kāore he mea i tāuta
+	TDM's list of checked software renderers isn't signed by TDM's key, so nothing was installed	Kāore te rārangi a Tufan Download Manager o ngā kaiwhakaahua pūmanawa kua tirohia i hainatia e te kī a TDM, nō reira kāore he mea i tāuta
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 #, machine
@@ -3900,7 +3900,7 @@
 #. text in the Options window
 #. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Kāore i whakautu te pūmau matua pūnaha, nō reira ka puritia ngā takiuru me ngā kupuhipa ki ngā tautuhinga a MDM, māu anake e pānui.
+	No system keyring answered, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Kāore i whakautu te pūmau matua pūnaha, nō reira ka puritia ngā takiuru me ngā kupuhipa ki ngā tautuhinga a TDM, māu anake e pānui.
 #. text in the Add torrent window
 #. Add torrent: the title in the empty list of files, before a torrent is read
 #, machine
@@ -4076,7 +4076,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach MDM.	Weto: kāore he mea i te whatunga e tae atu ki te MDM.
+	Off: nothing on the network can reach TDM.	Weto: kāore he mea i te whatunga e tae atu ki te TDM.
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
 #, machine
@@ -4134,7 +4134,7 @@
 #. text in the Options window
 #. Archive passwords window: how the list is used
 #, machine
-	One password per line, tried in this order on an encrypted archive before Tufan Download Manager asks. The one that fits moves to the top.	Kotahi te kupuhipa mō ia rārangi, ka whakamātauria i tēnei raupapa ki runga i tētahi pūranga whakamunatia i mua i te pātai a MDM. Ka neke te mea e hāngai ana ki runga.
+	One password per line, tried in this order on an encrypted archive before Tufan Download Manager asks. The one that fits moves to the top.	Kotahi te kupuhipa mō ia rārangi, ka whakamātauria i tēnei raupapa ki runga i tētahi pūranga whakamunatia i mua i te pātai a TDM. Ka neke te mea e hāngai ana ki runga.
 #. option (radio button) in the Scheduler window
 #, machine
 	One-time downloading	Tikiake kotahi-wā
@@ -4161,7 +4161,7 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.	Ko ngā pūrere takirua anake ka kite, ka huri rānei i tētahi mea. I te wā tuatahi, ka whakatūpato te pūtirotiro o te waea mō te tiwhikete a MDM: ko tōna tapumati te mea kei runga ake.
+	Only paired devices see or change anything. The first time, the phone's browser warns about TDM's own certificate: its fingerprint is the one above.	Ko ngā pūrere takirua anake ka kite, ka huri rānei i tētahi mea. I te wā tuatahi, ka whakatūpato te pūtirotiro o te waea mō te tiwhikete a TDM: ko tōna tapumati te mea kei runga ake.
 #. text in playlistdlg.rs
 #. in Download video, a list longer than MDM lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
@@ -4683,7 +4683,7 @@
 #. text in crashui.rs
 #. crash report window button: start MDM again
 #, machine
-	Restart Tufan Download Manager	Tīmata anō i te MDM
+	Restart Tufan Download Manager	Tīmata anō i te TDM
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	Whakahokia ngā kāwai taunoa
@@ -5770,7 +5770,7 @@
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	The download list could not be saved: {error}. Changes are kept while Tufan Download Manager runs.	Kāore i taea te tiaki i te rārangi tikiake: {error}. Ka mau tonu ngā huringa i te wā e rere ana a MDM.
+	The download list could not be saved: {error}. Changes are kept while Tufan Download Manager runs.	Kāore i taea te tiaki i te rārangi tikiake: {error}. Ka mau tonu ngā huringa i te wā e rere ana a TDM.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Tufan Download Manager is a modern, powerful, and easy-to-use download manager designed to organize and accelerate your downloads. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.	Ko te kaiwhakahaere tikiake e mōhio ana koe, i hanga anō kia tere ake. He kore utu, he puna tuwhera i raro i te GNU GPL, putanga 3, muri iho rānei. Ka kitea ngā ataata e yt-dlp; ka rere ngā awa i runga i te librqbit.
@@ -5780,14 +5780,14 @@
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed	Ehara te ffmpeg kua tikiakehia i te hanga e whakaingoatia ana i te rārangi a Tufan Download Manager o ngā hanga kua tirohia, nō reira kāore i tāutaia
+	the downloaded ffmpeg isn't the build TDM's list of checked builds names, so it wasn't installed	Ehara te ffmpeg kua tikiakehia i te hanga e whakaingoatia ana i te rārangi a Tufan Download Manager o ngā hanga kua tirohia, nō reira kāore i tāutaia
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	kāore te hōtaka i tikiakehia i ōrite ki tana hātepe arowhai i hainatia
 #. text in errors.rs
 #. error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed	ehara te kaiwhakaahua pūmanawa kua tikiakehia i te hanganga e whakaingoatia ana e te rārangi a Tufan Download Manager o ngā hanganga kua tirohia, nō reira kāore i tāuta
+	the downloaded software renderer isn't the build TDM's list of checked builds names, so it wasn't installed	ehara te kaiwhakaahua pūmanawa kua tikiakehia i te hanganga e whakaingoatia ana e te rārangi a Tufan Download Manager o ngā hanganga kua tirohia, nō reira kāore i tāuta
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5993,7 +5993,7 @@
 #. text in errors.rs
 #. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
 #, machine
-	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	i tukuna e te pae he whārangi tukutuku hei utu mō te kōnae (he whārangi tatari, he captcha, he takiuru rānei): whakatuwheratia te hononga ki tō pūtirotiro, whakaotia ki reira, ā, ka hoki mai te tikiake ki MDM
+	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	i tukuna e te pae he whārangi tukutuku hei utu mō te kōnae (he whārangi tatari, he captcha, he takiuru rānei): whakatuwheratia te hononga ki tō pūtirotiro, whakaotia ki reira, ā, ka hoki mai te tikiake ki TDM
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
@@ -6060,7 +6060,7 @@
 #. text in the Options window
 #. Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and Tufan Download Manager doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Kua raka te pūmau matua pūnaha, ā, kāore a Tufan Download Manager e iriraka, nō reira ka puritia ngā takiuru me ngā kupuhipa ki ngā tautuhinga a MDM, māu anake e pānui.
+	The system keyring is locked and TDM doesn't unlock it, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Kua raka te pūmau matua pūnaha, ā, kāore a Tufan Download Manager e iriraka, nō reira ka puritia ngā takiuru me ngā kupuhipa ki ngā tautuhinga a TDM, māu anake e pānui.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -6629,7 +6629,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).	Patohia tēnei waehere ki {page} ka whakaae ki a MDM; e tatari ana māu (ka pau te waehere i roto i {time}).
+	Type this code at {page} and allow TDM; waiting for you (the code expires in {time}).	Patohia tēnei waehere ki {page} ka whakaae ki a TDM; e tatari ana māu (ka pau te waehere i roto i {time}).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -6687,7 +6687,7 @@
 #. text in finish.rs
 #. Snooze menu of the Download complete window: show no Download complete window until MDM is started again
 #, machine
-	Until Tufan Download Manager restarts	Kia tīmata anō a MDM
+	Until Tufan Download Manager restarts	Kia tīmata anō a TDM
 #. button in the Options window
 #. button (short): move the account up the list (accounts are asked in the list's order)
 #, machine
@@ -6768,13 +6768,13 @@
 #. text in helpers.rs
 #. Video helpers: button: go back to the copy MDM downloads and checks itself
 #, machine
-	Use MDM's own copy	Whakamahia te tārua ake a MDM
+	Use TDM's own copy	Whakamahia te tārua ake a TDM
 #. text in helpers.rs
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Use MDM's own copy of {name}	Whakamahia te kape ake a Tufan Download Manager o {name}
+	Use TDM's own copy of {name}	Whakamahia te kape ake a Tufan Download Manager o {name}
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 #, machine
@@ -7034,7 +7034,7 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.	Kāore i whakautu te Kaiwhakahaere Tiwhikete Windows, nō reira ka puritia ngā takiuru me ngā kupuhipa ki ngā tautuhinga a MDM, kua whakamuna mō tō pūkete Windows.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in TDM's settings, encrypted for your Windows account.	Kāore i whakautu te Kaiwhakahaere Tiwhikete Windows, nō reira ka puritia ngā takiuru me ngā kupuhipa ki ngā tautuhinga a TDM, kua whakamuna mō tō pūkete Windows.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -7122,7 +7122,7 @@
 	Your browser	Tō pūtirotiro
 #. text in the Options window
 #, machine
-	Your default browser isn't one Tufan Download Manager knows: a current Chrome's User-Agent	Ehara tō pūtirotiro taunoa i tētahi e mōhiotia ana e MDM: he User-Agent o Chrome o nāianei
+	Your default browser isn't one Tufan Download Manager knows: a current Chrome's User-Agent	Ehara tō pūtirotiro taunoa i tētahi e mōhiotia ana e TDM: he User-Agent o Chrome o nāianei
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
@@ -7139,7 +7139,7 @@
 #. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest MDM can use
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Your own program ({version}) is too old: Tufan Download Manager needs {oldest} or newer	He tawhito rawa tō hōtaka ake ({version}): Me {oldest}, he mea hōu ake rānei a MDM
+	Your own program ({version}) is too old: Tufan Download Manager needs {oldest} or newer	He tawhito rawa tō hōtaka ake ({version}): Me {oldest}, he mea hōu ake rānei a TDM
 #. text in helpers.rs
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
@@ -7159,7 +7159,7 @@
 #. text in the Options window
 #. Options → Sites Logins → Use my yt-dlp config file: its tooltip
 #, machine
-	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Tufan Download Manager chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	Ka pānui hoki a yt-dlp i ōna ake kōnae whirihoranga (i runga i a Windows %APPDATA%\\yt-dlp\\config.txt, i runga i a Linux me macOS ~/.config/yt-dlp/config). Ko te nuinga o ngā mea ka kōwhiria e MDM, te kōpaki, te ingoa me te kounga, ka toa tonu, engari ka pā hoki ngā kōwhiringa e peke ana, e tātari ana rānei i ngā ataata.
+	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Tufan Download Manager chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	Ka pānui hoki a yt-dlp i ōna ake kōnae whirihoranga (i runga i a Windows %APPDATA%\\yt-dlp\\config.txt, i runga i a Linux me macOS ~/.config/yt-dlp/config). Ko te nuinga o ngā mea ka kōwhiria e TDM, te kōpaki, te ingoa me te kounga, ka toa tonu, engari ka pā hoki ngā kōwhiringa e peke ana, e tātari ana rānei i ngā ataata.
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
 #, machine
@@ -7319,7 +7319,7 @@
 	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	He nui rawa te {file} hei rārangi wāhitau ({size}). Ka pānuihia e te Kawemai ngā kōnae kuputuhi, ngā whārangi tukutuku me ngā kaweake .ef2 tae atu ki te {limit}.
 #. text in a dialog box
 #, machine
-	{file} was moved elsewhere by dragging it out of MDM, and Tufan Download Manager couldn't learn where. Look for it where you dropped it.	I nekehia a {file} ki tētahi atu wāhi mā te tō i waho o MDM, ā, kāore i taea e Tufan Download Manager te ako ki hea. Rapua ki te wāhi i whakatakahia e koe.
+	{file} was moved elsewhere by dragging it out of TDM, and TDM couldn't learn where. Look for it where you dropped it.	I nekehia a {file} ki tētahi atu wāhi mā te tō i waho o TDM, ā, kāore i taea e Tufan Download Manager te ako ki hea. Rapua ki te wāhi i whakatakahia e koe.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -7449,7 +7449,7 @@
 #. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one MDM can use
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
 #, machine
-	{name} {version} is too old: Tufan Download Manager needs {oldest} or newer	He tawhito rawa a {name} {version}: Me {oldest}, he mea hōu ake rānei a MDM
+	{name} {version} is too old: Tufan Download Manager needs {oldest} or newer	He tawhito rawa a {name} {version}: Me {oldest}, he mea hōu ake rānei a TDM
 #. message or event log entry in the main window
 #. a video's or gallery's log: it failed in a way that usually means yt-dlp (or gallery-dl) is out of date with the site; {name} = yt-dlp or gallery-dl, {version} = the version used
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -7507,7 +7507,7 @@
 #. text in helpers.rs
 #. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
 #, machine
-	{runtime}, MDM's earlier copy: Node.js takes its place at the next update	{runtime}, te kape o mua o MDM: Ka whakakapi a Node.js i te whakahou e whai ake nei
+	{runtime}, TDM's earlier copy: Node.js takes its place at the next update	{runtime}, te kape o mua o TDM: Ka whakakapi a Node.js i te whakahou e whai ake nei
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
@@ -7572,7 +7572,7 @@
 	{service}: this needs a premium account	{service}: me whai pūkete moni tāpiri tēnei
 #. text in errors.rs
 #, machine
-	{service}: too many downloads at once through your account; Tufan Download Manager will try again	{service}: he nui rawa ngā tikiake i te wā kotahi mā tō pūkete; ka ngana anō a MDM
+	{service}: too many downloads at once through your account; Tufan Download Manager will try again	{service}: he nui rawa ngā tikiake i te wā kotahi mā tō pūkete; ka ngana anō a TDM
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up
 #, machine
@@ -7735,7 +7735,7 @@ extension	Add it from the Chrome Web Store	Tāpirihia mai i te Chrome Web Store
 #. text in the browser extension
 #. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; MDM is the app's short name, keep it; short
 #, machine
-extension	Added to Tufan Download Manager	Kua tāpirihia ki MDM
+extension	Added to Tufan	Kua tāpirihia ki TDM
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 #, machine
@@ -7982,7 +7982,7 @@ extension	Forget	Wareware
 #. text in the browser extension
 #. button on the download button over a video when the app didn't answer: opens the app's download page; MDM is the app's short name, keep it; very short
 #, machine
-extension	Get Tufan Download Manager	Tikina MDM
+extension	Get Tufan	Tikina TDM
 #. text in the browser extension
 #. the extension's description in the browser's list of extensions; keep the name Tufan Download Manager as it is
 #, machine
@@ -8106,7 +8106,7 @@ extension	Looking up took too long	He roa rawa te rapu
 #. text in the browser extension
 #. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
 #, machine
-extension	Tufan Download Manager didn't answer	Kāore a Tufan Download Manager i whakautu
+extension	Tufan didn't answer	Kāore a Tufan Download Manager i whakautu
 #. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 #, machine
@@ -8372,7 +8372,7 @@ extension	Send to Link grabber	Tukuna ki te kaihopu hononga
 #. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Tufan Download Manager's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Sending to MDM...	Kei te tuku ki MDM...
+extension	Sending to Tufan...	Kei te tuku ki TDM...
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: downloads go to another Tufan Download Manager, a server, at this address; short
 #, machine
@@ -8449,7 +8449,7 @@ extension	Starting...	Kei te tīmata...
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
-extension	Support Tufan Download Manager	Tautoko i a MDM
+extension	Support Tufan	Tautoko i a TDM
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
 #, machine
@@ -8939,7 +8939,7 @@ menu	Aero	Aero
 #. menu command in the main window
 #. View → Draw with: a greyed note under the choices; the choice takes effect when MDM is started again
 #, machine
-menu	Applies the next time Tufan Download Manager starts	Ka whai mana a te wā ka tīmata anō a MDM
+menu	Applies the next time Tufan Download Manager starts	Ka whai mana a te wā ka tīmata anō a TDM
 #. menu command in the main window
 #. View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
 #, machine
@@ -9232,7 +9232,7 @@ menu	OpenGL froze inside the graphics driver here	I whakatotoka a OpenGL i roto 
 #. menu command in the main window
 #. View → Draw with: a greyed note; this computer's OpenGL (its graphics driver) is too old, so MDM doesn't draw with it
 #, machine
-menu	OpenGL here is too old to draw Tufan Download Manager	He tawhito rawa a OpenGL i konei hei tuhi i a MDM
+menu	OpenGL here is too old to draw Tufan Download Manager	He tawhito rawa a OpenGL i konei hei tuhi i a TDM
 #. menu command in the main window
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window stayed empty for 10 seconds, so MDM started again another way
 #, machine
@@ -9326,7 +9326,7 @@ menu	Software (llvmpipe) draws from the next start	Ka tuhi te Pūmanawa (llvmpip
 #. menu command in the main window
 #. View → Draw with: a greyed note; what draws the windows: Mesa's software renderer, llvmpipe (keep the name), because no graphics card here has a driver MDM can draw with
 #, machine
-menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	Pūmanawa (llvmpipe): kāore he kāri whakairoiro i konei he atekōkiri mō MDM
+menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	Pūmanawa (llvmpipe): kāore he kāri whakairoiro i konei he atekōkiri mō TDM
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9348,7 +9348,7 @@ menu	Stop Download	Kati te Tītaha
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &MDM	Tautoko &MDM
+menu	Support Tufan Download Manager	Tautoko &TDM
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

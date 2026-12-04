@@ -15,14 +15,14 @@ use crate::winui::{self, ButtonKind, r};
 pub const REPO: &str = "https://github.com/sakimlabs/tufan-download-manager";
 /// The creator's GitHub Sponsors page: Help → Support Tufan Download Manager, About's last line. The website, the
 /// extension's popup and the repository's Sponsor button (.github/FUNDING.yml) point there too.
-pub const SPONSORS: &str = "https://sakim.xyz";
+pub const SPONSORS: &str = "https://github.com/sakimlabs/tufan-download-manager/issues";
 const LATEST: &str = "https://api.github.com/repos/sakimlabs/tufan-download-manager/releases/latest";
 /// The repository on GitHub (`owner/name`): its release pages when GitHub's API refuses for its
 /// rate limit (#1337).
 const REPO_PATH: &str = "sakimlabs/tufan-download-manager";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const COMMIT: &str = env!("TUFAN_COMMIT");
-/// While MDM runs, the automatic check comes again this often (it also checks at every start).
+/// While Tufan Download Manager runs, the automatic check comes again this often (it also checks at every start).
 pub const CHECK_EVERY: i64 = 24 * 3600;
 /// The check at start waits this long (the window, the list and the downloads first).
 pub const CHECK_AFTER_START: std::time::Duration = std::time::Duration::from_secs(5);
@@ -97,7 +97,7 @@ pub fn support() {
 }
 
 /// A new GitHub issue on the Bug report form (.github/ISSUE_TEMPLATE/bug.yml), filled with
-/// what MDM knows: its version, the system and its version, how it was installed, the
+/// what TDM knows: its version, the system and its version, how it was installed, the
 /// language. The parameters are the form's field ids (all text fields: GitHub's page drops a
 /// dropdown's value from the address).
 pub fn report_problem() {
@@ -116,7 +116,7 @@ pub fn report_problem() {
         });
 }
 
-/// The Bug report form's fields MDM fills in: (field id, value).
+/// The Bug report form's fields TDM fills in: (field id, value).
 fn report_fields() -> Vec<(&'static str, String)> {
     #[cfg(windows)]
     let os_version = crate::win32::windows_version();
@@ -226,7 +226,7 @@ async fn latest() -> Result<Found, String> {
         web: var("MDM_UPDATE_WEB", tufan_tools::github::WEB),
         raw: var("MDM_UPDATE_RAW", tufan_tools::github::RAW),
     };
-    // Options' proxy, DNS and network adapter, as MDM's own downloads have them (#36, #35,
+    // Options' proxy, DNS and network adapter, as Tufan Download Manager's own downloads have them (#36, #35,
     // #1558: a SOCKS proxy too), within 20 s a step.
     let net = tufan_engine::Options {
         connect_timeout: Duration::from_secs(20),
@@ -439,7 +439,7 @@ pub struct Updates {
     result: Option<Result<Found, String>>,
     /// Update now: the release file on its way (crate::update).
     job: Option<crate::update::Job>,
-    /// What Update now came to, when it didn't close MDM.
+    /// What Update now came to, when it didn't close TDM.
     status: Option<UpdateStatus>,
     /// Update now pressed by a test (`/show update-now`, feature `test-update`).
     press: bool,
@@ -481,7 +481,7 @@ impl Updates {
     }
 
     /// `weekly`: the automatic check (its switch is here, under the answer). `Done(true)`:
-    /// the update is going in place, MDM closes for it (and starts again).
+    /// the update is going in place, TDM closes for it (and starts again).
     pub fn show(
         &mut self,
         ctx: &egui::Context,
@@ -493,7 +493,7 @@ impl Updates {
             self.slot = None;
         }
         let install = tufan_tools::update::Install::detect();
-        // The release file arrived (checked) and is in place (on the job's thread): MDM closes
+        // The release file arrived (checked) and is in place (on the job's thread): TDM closes
         // once the new copy (or the installer) has started.
         if let Some(res) = self.job.as_ref().and_then(crate::update::Job::result) {
             self.job = None;
@@ -583,7 +583,7 @@ impl Updates {
                         // A package of another package manager (pacman, …): that one updates it.
                         let have = if install == tufan_tools::update::Install::System {
                             crate::i18n::fmt(
-                                // i18n: Check for updates, under the new version's line, when MDM was installed by the Linux system's package manager (pacman, ...), which MDM can't update itself
+                                // i18n: Check for updates, under the new version's line, when TDM was installed by the Linux system's package manager (pacman, ...), which TDM can't update itself
                                 crate::i18n::t(
                                     "You have version {version}, from your system's package manager: update it there.",
                                 ),
@@ -752,7 +752,7 @@ impl Updates {
                         ui,
                         o + vec2(11.0, bottom + 4.0),
                         weekly,
-                        // i18n: check box in the update window: look for a new version every time MDM starts
+                        // i18n: check box in the update window: look for a new version every time TDM starts
                         "Check for updates at every start",
                         true,
                         Some(o.x + status_right),
@@ -911,9 +911,9 @@ impl About {
                         let p = ui.painter().clone();
                         let ink = winui::TEXT();
                         egui::Image::from_bytes(
-                            "bytes://mdm-48.png",
-                            include_bytes!("../assets/icons/app/mdm-48.png"),
-                        )
+                                                    "bytes://tufan-48.png",
+                                                    include_bytes!("../assets/icons/app/tufan-48.png"),
+                                                )
                         .paint_at(ui, winui::r(o, 16.0, 16.0, 48.0, 48.0));
                         winui::text(
                             &p,
@@ -1829,7 +1829,7 @@ mod tests {
         }
         let calls = regex::Regex::new(r#"(?:open_page|HelpPage)\(\s*"([^"]+)""#).unwrap();
         let site =
-            regex::Regex::new(r"https://misterdownloadmanager\.com/help/([\w.-]*)(#[\w-]+)?")
+            regex::Regex::new(r"https://tufandownloadmanager\.com/help/([\w.-]*)(#[\w-]+)?")
                 .unwrap();
         let mut files = vec![];
         let mut dirs = vec![root().join("crates"), root().join("extension")];

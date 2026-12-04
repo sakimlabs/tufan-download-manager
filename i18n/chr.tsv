@@ -799,7 +799,7 @@
 	Bosnia and Herzegovina	ᏉᏍᏂᎠ ᎠᎴ ᎲᏤᎪᏫᎾ
 #. text in helpers.rs
 #, machine
-	Both are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	ᎢᏧᎳ ᏂᏚᎾᏓᏁᎸᎾ. Tufan Download Manager ᏚᎾᏓᏁᎸᎢ ᏗᏓᏂᏱᏍᎩ ᏕᎬᏔᏗᏍᎪᎢ ᎠᎴ ᏕᎦᏁᎷᎩᏍᎪᎢ ᏂᏓᏓᏁᎸᎢ ᏚᏙᎥᎢ ᎢᎬᏱ ᏂᏚᎾᏓᏁᎸᎾ. 100 MB ᎢᏴᏛ, ᏌᏉ.
+	Both are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 100 MB, once.	ᎢᏧᎳ ᏂᏚᎾᏓᏁᎸᎾ. Tufan Download Manager ᏚᎾᏓᏁᎸᎢ ᏗᏓᏂᏱᏍᎩ ᏕᎬᏔᏗᏍᎪᎢ ᎠᎴ ᏕᎦᏁᎷᎩᏍᎪᎢ ᏂᏓᏓᏁᎸᎢ ᏚᏙᎥᎢ ᎢᎬᏱ ᏂᏚᎾᏓᏁᎸᎾ. 100 MB ᎢᏴᏛ, ᏌᏉ.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1279,13 +1279,13 @@
 	Customize "Download progress" dialog	ᏗᎪᏢᏍᏗ "ᏗᎦᏃᏍᏓᏅᎢ ᎤᎾᏓᏟᏌᏅᎢ" ᏗᏓᏃᎮᏗ
 #. text in the Options window
 #, machine
-	Customize keys to prevent or force downloading with Tufan Download Manager	ᏗᎪᏢᏍᏗ ᏗᏍᏚᎢᏍᏗ ᏗᎦᏘᎴᏍᏗ ᎠᎴ ᏗᎦᏃᏍᏓᏅᎢ ᎤᎾᏓᏟᏌᏅᎢ Tufan Download Manager ᎢᎬᏗ
+	Customize keys to prevent or force downloading with TDM	ᏗᎪᏢᏍᏗ ᏗᏍᏚᎢᏍᏗ ᏗᎦᏘᎴᏍᏗ ᎠᎴ ᏗᎦᏃᏍᏓᏅᎢ ᎤᎾᏓᏟᏌᏅᎢ Tufan Download Manager ᎢᎬᏗ
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager Download panels in browsers	ᏗᎪᏢᏍᏗ Tufan Download Manager ᏗᎦᏃᏍᏓᏅᎢ ᏗᏓᏁᏟᏴᏍᏗ ᏗᏃᏔᏍᎩ ᎾᎿ
+	Customize TDM download panels in browsers	ᏗᎪᏢᏍᏗ Tufan Download Manager ᏗᎦᏃᏍᏓᏅᎢ ᏗᏓᏁᏟᏴᏍᏗ ᏗᏃᏔᏍᎩ ᎾᎿ
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager menu items in context menu of browsers	ᏗᎪᏢᏍᏗ Tufan Download Manager ᏗᏓᏁᏟᏴᏍᏗ ᏗᏓᏁᏟᏴᏍᏗ ᏗᏃᏔᏍᎩ ᎾᎿ
+	Customize TDM menu items in browser context menus	ᏗᎪᏢᏍᏗ Tufan Download Manager ᏗᏓᏁᏟᏴᏍᏗ ᏗᏓᏁᏟᏴᏍᏗ ᏗᏃᏔᏍᎩ ᎾᎿ
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1612,11 +1612,11 @@
 #. Video helpers: MDM's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading MDM's own copy...	Tufan Download ManagerᎤᏩᏒ ᏚᏬᏪᎳᏅᎢ...
+	Downloading TDM's own copy...	Tufan Download ManagerᎤᏩᏒ ᏚᏬᏪᎳᏅᎢ...
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
 #, machine
-	Downloading MDM's own copy... {percent}%	Tufan Download ManagerᎤᏩᏒ ᏚᏬᏪᎳᏅᎢ... {percent}%
+	Downloading TDM's own copy... {percent}%	Tufan Download ManagerᎤᏩᏒ ᏚᏬᏪᎳᏅᎢ... {percent}%
 #. text in archtest.rs
 #. in a download's log: after its archive test found damaged files, only their bytes are downloaded again from the same server; {size} like "1.20 MB"
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1649,7 +1649,7 @@
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after Tufan Download Manager restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎤᏤᎵᎦ ᏗᎧᏃᏗᏱ ᏗᏙᏓᏕᏒᎢ ᏕᎦᎸᏫᏍᏓᏁᎭ Tufan Download Manager ᎤᏤᎵᎦ ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎾᏍᎩᏯ, Tufan Download Manager ᏔᎵᏁ ᎢᎬᎴᏅᎯ ᎾᏍᏉ; ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎥᏝ ᎢᏳᏩᎯᏓᏍᏗ ᏱᎩ. ᎾᏍᎩ ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎤᏩᏒ ᎢᏳᏩᎯᏓᏍᏗ ᎢᏳᎵᏍᏙᏗᏱ, ᏞᏍᏗ ᎢᎬᏂᎨᏒ ᎢᎬᏁᎸᎩ {options} → {general} → {checkbox}.
+	Downloads from a browser's private window stay in TDM's list like any other, also after TDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎤᏤᎵᎦ ᏗᎧᏃᏗᏱ ᏗᏙᏓᏕᏒᎢ ᏕᎦᎸᏫᏍᏓᏁᎭ Tufan Download Manager ᎤᏤᎵᎦ ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎾᏍᎩᏯ, Tufan Download Manager ᏔᎵᏁ ᎢᎬᎴᏅᎯ ᎾᏍᏉ; ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎥᏝ ᎢᏳᏩᎯᏓᏍᏗ ᏱᎩ. ᎾᏍᎩ ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎤᏩᏒ ᎢᏳᏩᎯᏓᏍᏗ ᎢᏳᎵᏍᏙᏗᏱ, ᏞᏍᏗ ᎢᎬᏂᎨᏒ ᎢᎬᏁᎸᎩ {options} → {general} → {checkbox}.
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -1761,7 +1761,7 @@
 #. text in crashui.rs
 #. crash report window button: end the frozen MDM and start it again
 #, machine
-	End and restart Tufan Download Manager	ᎠᎴᏅᏗ ᎠᎴ ᏔᎵᏁ ᎤᎴᏅᏗ MDM
+	End and restart Tufan Download Manager	ᎠᎴᏅᏗ ᎠᎴ ᏔᎵᏁ ᎤᎴᏅᏗ TDM
 #. text in the Add torrent window
 #, machine
 	Enter a magnet link or choose a .torrent file	ᎪᏪᎶᏗ magnet link ᎾᏍᎩᎾᏃ ᎦᏑᏰᏍᏗ .torrent ᎢᏗᏢ
@@ -2713,7 +2713,7 @@
 #. text in helpers.rs
 #. Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 #, machine
-	Keep MDM's helpers up to date automatically	Tufan Download ManagerᎤᏩᏒ ᏗᏍᏕᎵᏍᎩ ᏂᎪᎯᎸ ᏂᏓᏙᏢᏍᎬᎢ
+	Keep TDM's helpers up to date automatically	Tufan Download ManagerᎤᏩᏒ ᏗᏍᏕᎵᏍᎩ ᏂᎪᎯᎸ ᏂᏓᏙᏢᏍᎬᎢ
 #. message or event log entry in the main window; text in the Options window
 #. checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
 #, machine
@@ -2810,7 +2810,7 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control Tufan Download Manager	ᎤᎾᏕᏗ ᏗᏓᏚᎪᏗ ᎠᎴ ᏗᏓᏚᎪᏗ ᎢᏗᏢ ᎤᏃᎴᎢ ᎢᏗᏢ MDM
+	Let phones and computers on the local network control Tufan Download Manager	ᎤᎾᏕᏗ ᏗᏓᏚᎪᏗ ᎠᎴ ᏗᏓᏚᎪᏗ ᎢᏗᏢ ᎤᏃᎴᎢ ᎢᏗᏢ TDM
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -3140,24 +3140,24 @@
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked ffmpeg builds can't be read ({detail})	Tufan Download ManagerᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᏰᎵ ᏱᎪᎵᏰᏗ ({detail})
+	TDM's list of checked ffmpeg builds can't be read ({detail})	Tufan Download ManagerᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᏰᎵ ᏱᎪᎵᏰᏗ ({detail})
 #. text in errors.rs
 #. error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked ffmpeg builds could not be downloaded: {error}	Tufan Download ManagerᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᏰᎵ ᏱᏗᎦᏃᏔᏅ: {error}
+	TDM's list of checked ffmpeg builds could not be downloaded: {error}	Tufan Download ManagerᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᏰᎵ ᏱᏗᎦᏃᏔᏅ: {error}
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked ffmpeg builds has none for this computer	Tufan Download ManagerᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᎪᏢᏗ ᏱᎩ ᎯᎠ ᎢᏯᏛᏁᏗ ᎨᏒᎢ
+	TDM's list of checked ffmpeg builds has none for this computer	Tufan Download ManagerᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᎪᏢᏗ ᏱᎩ ᎯᎠ ᎢᏯᏛᏁᏗ ᎨᏒᎢ
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Tufan Download ManagerᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎤᏪᏘᏳ ᎡᏍᎦᏂ ᎢᏳᏍᏗ ᎢᏯᏛᏁᏗ ᎨᏒᎢ, ᎾᏍᎩ ᎢᏳᏍᏗ ffmpeg ᎥᏝ ᏱᎪᏢᏔᏅ
+	TDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Tufan Download ManagerᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎤᏪᏘᏳ ᎡᏍᎦᏂ ᎢᏳᏍᏗ ᎢᏯᏛᏁᏗ ᎨᏒᎢ, ᎾᏍᎩ ᎢᏳᏍᏗ ffmpeg ᎥᏝ ᏱᎪᏢᏔᏅ
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed	Tufan Download ManagerᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᏱᏚᏙᎥ Tufan Download Manager ᎤᏩᏒ ᎤᏤᎵ ᏗᎪᏪᎵ, ᎾᏍᎩ ᎢᏳᏍᏗ ffmpeg ᎥᏝ ᏱᎪᏢᏔᏅ
+	TDM's list of checked ffmpeg builds isn't signed by TDM's key, so ffmpeg wasn't installed	Tufan Download ManagerᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᏱᏚᏙᎥ Tufan Download Manager ᎤᏩᏒ ᎤᏤᎵ ᏗᎪᏪᎵ, ᎾᏍᎩ ᎢᏳᏍᏗ ffmpeg ᎥᏝ ᏱᎪᏢᏔᏅ
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 #, machine
@@ -3525,7 +3525,7 @@
 #. text in extension.rs
 #. a check of Test browser integration (Linux, macOS): MDM found no browser it can connect to (one installed as a Flatpak isn't found)
 #, machine
-	No browser Tufan Download Manager can connect to was found	MDM-ᎠᏗᏍᏓᎷᎩᏍᏗ ᏂᏓᏩᏛᎲᎾ
+	No browser Tufan Download Manager can connect to was found	TDM-ᎠᏗᏍᏓᎷᎩᏍᏗ ᏂᏓᏩᏛᎲᎾ
 #. text in extension.rs
 #. a check of Test browser integration: no browser's extension has reached MDM
 #, machine
@@ -3635,7 +3635,7 @@
 #. text in the Options window
 #. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.	ᎥᏝ ᎪᎱᏍᏗ ᏱᏚᏁᏤᎴ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᎢᏳᏍᏗ ᏗᏙᎳᏅᏍᏗᏱ ᎠᎴ ᏗᏍᎦᎶᏗᏱ ᏚᏍᏆᏂᎪᏔᏅ Tufan Download Manager ᎤᏤᎵᎦ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᏂᎯᏉ ᎢᎬᏩᏰᎵᏗ ᎨᏒᎢ.
+	No system keyring answered, so sign-ins and passwords are kept in TDM's settings, which only you can read.	ᎥᏝ ᎪᎱᏍᏗ ᏱᏚᏁᏤᎴ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᎢᏳᏍᏗ ᏗᏙᎳᏅᏍᏗᏱ ᎠᎴ ᏗᏍᎦᎶᏗᏱ ᏚᏍᏆᏂᎪᏔᏅ Tufan Download Manager ᎤᏤᎵᎦ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᏂᎯᏉ ᎢᎬᏩᏰᎵᏗ ᎨᏒᎢ.
 #. text in the Add torrent window
 #. Add torrent: the title in the empty list of files, before a torrent is read
 #, machine
@@ -3799,7 +3799,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach MDM.	ᎢᏗᏢ: ᎥᏝ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ MDM.
+	Off: nothing on the network can reach TDM.	ᎢᏗᏢ: ᎥᏝ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ TDM.
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
 #, machine
@@ -3884,7 +3884,7 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.	ᎢᏗᎾᏓᏟᏃᏅᎯᏉ ᎢᎬᏩᏃᎷᎩ ᎠᎴ ᎢᎬᏩᏁᏟᏴᏍᎩ ᏂᎦᎥᎢ. ᎢᎬᏱᏱ, ᎢᎦᎷᎨᏍᏗ ᎤᏃᎴ-ᎠᏂᏃᏔᏅᎯ Tufan Download Manager ᎤᏩᏒ ᎤᏤᎵᎦ ᎪᏪᎵ ᎤᏃᎯᏳᏓᏁᎯ ᎤᏃᏍᏕᏍᏗ: ᎤᏃᏰᏂ-ᎤᏃᎴᏍᏙᏗ ᎦᎸᎳᏗᏢ ᏥᎩ.
+	Only paired devices see or change anything. The first time, the phone's browser warns about TDM's own certificate: its fingerprint is the one above.	ᎢᏗᎾᏓᏟᏃᏅᎯᏉ ᎢᎬᏩᏃᎷᎩ ᎠᎴ ᎢᎬᏩᏁᏟᏴᏍᎩ ᏂᎦᎥᎢ. ᎢᎬᏱᏱ, ᎢᎦᎷᎨᏍᏗ ᎤᏃᎴ-ᎠᏂᏃᏔᏅᎯ Tufan Download Manager ᎤᏩᏒ ᎤᏤᎵᎦ ᎪᏪᎵ ᎤᏃᎯᏳᏓᏁᎯ ᎤᏃᏍᏕᏍᏗ: ᎤᏃᏰᏂ-ᎤᏃᎴᏍᏙᏗ ᎦᎸᎳᏗᏢ ᏥᎩ.
 #. text in playlistdlg.rs
 #. in Download video, a list longer than MDM lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
@@ -4395,7 +4395,7 @@
 #. text in crashui.rs
 #. crash report window button: start MDM again
 #, machine
-	Restart Tufan Download Manager	ᏔᎵᏁ ᎤᎴᏅᏗ MDM
+	Restart Tufan Download Manager	ᏔᎵᏁ ᎤᎴᏅᏗ TDM
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	ᏙᎴᎰᏍᏗ ᏗᏓᏟᎶᏍᏔᏅᎢ
@@ -5459,7 +5459,7 @@
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed	ᏗᎦᏃᏔᏅᎯ ffmpeg ᎥᏝ ᏱᎩ ᎾᏍᎩ ᎢᏳᏍᏗ Tufan Download Manager ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ᏚᏙᏢᏒ ᏚᏙᎥ, ᎾᏍᎩ ᎢᏳᏍᏗ ᎥᏝ ᏱᎪᏢᏔᏅ
+	the downloaded ffmpeg isn't the build TDM's list of checked builds names, so it wasn't installed	ᏗᎦᏃᏔᏅᎯ ffmpeg ᎥᏝ ᏱᎩ ᎾᏍᎩ ᎢᏳᏍᏗ Tufan Download Manager ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ᏚᏙᏢᏒ ᏚᏙᎥ, ᎾᏍᎩ ᎢᏳᏍᏗ ᎥᏝ ᏱᎪᏢᏔᏅ
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	ᎦᎶᎥᏔᏅ ᏗᎪᏢᏙᏗ ᎥᏝ ᎤᏠᏱ ᏱᎩ ᎤᏤᎵ ᎪᏪᎳᏅ checksum
@@ -5728,7 +5728,7 @@
 #. text in the Options window
 #. Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and Tufan Download Manager doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.	ᏗᏟᎶᏍᏔᏅᎯ ᎤᏍᏚᏢᏛ ᎠᎴ Tufan Download Manager ᎥᏝ ᏱᏚᏍᏚᎢᏍᏗ, ᎾᏍᎩᏃ ᎢᏳᏍᏗ ᏗᏙᎳᏅᏍᏗᏱ ᎠᎴ ᏗᏍᎦᎶᏗᏱ ᏚᏍᏆᏂᎪᏔᏅ Tufan Download Manager ᎤᏤᎵᎦ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᏂᎯᏉ ᎢᎬᏩᏰᎵᏗ ᎨᏒᎢ.
+	The system keyring is locked and TDM doesn't unlock it, so sign-ins and passwords are kept in TDM's settings, which only you can read.	ᏗᏟᎶᏍᏔᏅᎯ ᎤᏍᏚᏢᏛ ᎠᎴ Tufan Download Manager ᎥᏝ ᏱᏚᏍᏚᎢᏍᏗ, ᎾᏍᎩᏃ ᎢᏳᏍᏗ ᏗᏙᎳᏅᏍᏗᏱ ᎠᎴ ᏗᏍᎦᎶᏗᏱ ᏚᏍᏆᏂᎪᏔᏅ Tufan Download Manager ᎤᏤᎵᎦ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᏂᎯᏉ ᎢᎬᏩᏰᎵᏗ ᎨᏒᎢ.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -6293,7 +6293,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).	ᎯᎠ ລະຫັດ ᎰᏪᎳᎦ ᎾᎿ {page} ᎠᎴ Tufan Download Manager ᎭፍቀᏗ; ᎬᎦᏘᏴᎢ (ᎯᎠ ລະຫັດ ᎤᎵᏍᏆᏗ {time}).
+	Type this code at {page} and allow TDM; waiting for you (the code expires in {time}).	ᎯᎠ ລະຫັດ ᎰᏪᎳᎦ ᎾᎿ {page} ᎠᎴ Tufan Download Manager ᎭፍቀᏗ; ᎬᎦᏘᏴᎢ (ᎯᎠ ລະຫັດ ᎤᎵᏍᏆᏗ {time}).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -6432,13 +6432,13 @@
 #. text in helpers.rs
 #. Video helpers: button: go back to the copy MDM downloads and checks itself
 #, machine
-	Use MDM's own copy	Tufan Download ManagerᎤᏤᎵᎦ ᎭᏚᎢᏍᏓ
+	Use TDM's own copy	Tufan Download ManagerᎤᏤᎵᎦ ᎭᏚᎢᏍᏓ
 #. text in helpers.rs
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Use MDM's own copy of {name}	ᎢᎪᏢᎯ Tufan Download Manager ᎤᏩᏒ ᎤᏤᎵ {name}
+	Use TDM's own copy of {name}	ᎢᎪᏢᎯ Tufan Download Manager ᎤᏩᏒ ᎤᏤᎵ {name}
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 #, machine
@@ -6690,7 +6690,7 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.	Windows Credential Manager ᎥᏝ ᏱᏚᏁᏤᎴ, ᎾᏍᎩᏃ ᎢᏳᏍᏗ ᏗᏙᎳᏅᏍᏗᏱ ᎠᎴ ᏗᏍᎦᎶᏗᏱ ᏚᏍᏆᏂᎪᏔᏅ Tufan Download Manager ᎤᏤᎵᎦ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᎤᏕᎵᏛ ᏂᎯ Windows ᎢᏣᏤᎵᎦ ᎢᎬᏩᏰᎵᏗ ᎨᏒᎢ.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in TDM's settings, encrypted for your Windows account.	Windows Credential Manager ᎥᏝ ᏱᏚᏁᏤᎴ, ᎾᏍᎩᏃ ᎢᏳᏍᏗ ᏗᏙᎳᏅᏍᏗᏱ ᎠᎴ ᏗᏍᎦᎶᏗᏱ ᏚᏍᏆᏂᎪᏔᏅ Tufan Download Manager ᎤᏤᎵᎦ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᎤᏕᎵᏛ ᏂᎯ Windows ᎢᏣᏤᎵᎦ ᎢᎬᏩᏰᎵᏗ ᎨᏒᎢ.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -6971,7 +6971,7 @@
 	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	{file} ᎤᏔᎾᏓᎪᏗ {size} ᎢᎬᏁᏗ ᏂᎨᏒᎾ. Import ᎪᎵᏰᏗ ᏗᎪᏪᎵ, ᎢᏗᏔᎴᎬᎢ, ᎠᎴ .ef2 ᏗᎦᎴᏴᏔᏅᎢ {limit} ᎢᏴᎦᏘ.
 #. text in a dialog box
 #, machine
-	{file} was moved elsewhere by dragging it out of MDM, and Tufan Download Manager couldn't learn where. Look for it where you dropped it.	{file} ᏗᎦᏁᏟᏴᏍᏔᏅᎯ ᎢᏗᎬᏔᏅᎯ Tufan Download Manager ᏅᏓᎬᏩᏓᎴᏅᏛ, ᎠᎴ Tufan Download Manager ᎥᏝ ᏱᏚᎭ ᎾᎿ. ᎯᏯᎦᏔ ᎾᎿ ᎯᏍᏚᎢᏔᏅᎯ.
+	{file} was moved elsewhere by dragging it out of TDM, and TDM couldn't learn where. Look for it where you dropped it.	{file} ᏗᎦᏁᏟᏴᏍᏔᏅᎯ ᎢᏗᎬᏔᏅᎯ Tufan Download Manager ᏅᏓᎬᏩᏓᎴᏅᏛ, ᎠᎴ Tufan Download Manager ᎥᏝ ᏱᏚᎭ ᎾᎿ. ᎯᏯᎦᏔ ᎾᎿ ᎯᏍᏚᎢᏔᏅᎯ.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -7155,7 +7155,7 @@
 #. text in helpers.rs
 #. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
 #, machine
-	{runtime}, MDM's earlier copy: Node.js takes its place at the next update	{runtime}, Tufan Download Manager ᎤᏤᎵ ᎢᎬᏱᏱ ᎪᏪᎵ: Node.js ᎾᏍᎩ ᎤᏓᏁᏟᏴᏍᎪᎢ ᎤᎵᏍᏆᎸᏗ ᎢᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ
+	{runtime}, TDM's earlier copy: Node.js takes its place at the next update	{runtime}, Tufan Download Manager ᎤᏤᎵ ᎢᎬᏱᏱ ᎪᏪᎵ: Node.js ᎾᏍᎩ ᎤᏓᏁᏟᏴᏍᎪᎢ ᎤᎵᏍᏆᎸᏗ ᎢᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
@@ -7358,7 +7358,7 @@ extension	Add it from the Chrome Web Store	Chrome Web Store ᏗᏟᏃᏍᏔᏅ�
 #. text in the browser extension
 #. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; MDM is the app's short name, keep it; short
 #, machine
-extension	Added to Tufan Download Manager	Tufan Download ManagerᎭᏫᏂᏗᏢ ᏗᏓᎴᏔᏅᎢ
+extension	Added to Tufan	Tufan Download ManagerᎭᏫᏂᏗᏢ ᏗᏓᎴᏔᏅᎢ
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 #, machine
@@ -7605,7 +7605,7 @@ extension	Forget	ᎤᏓᏅᏓᏗ
 #. text in the browser extension
 #. button on the download button over a video when the app didn't answer: opens the app's download page; MDM is the app's short name, keep it; very short
 #, machine
-extension	Get Tufan Download Manager	Tufan Download ManagerᎭᏩᏛᎯ
+extension	Get Tufan	Tufan Download ManagerᎭᏩᏛᎯ
 #. text in the browser extension
 #. the extension's description in the browser's list of extensions; keep the name Tufan Download Manager as it is
 #, machine
@@ -7729,7 +7729,7 @@ extension	Looking up took too long	ᏗᎪᏪᎵ ᎦᏅᎯᏓ ᎨᏒᎢ
 #. text in the browser extension
 #. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
 #, machine
-extension	Tufan Download Manager didn't answer	Tufan Download ManagerᎥᏝ ᏗᏓᎴᏔᏅᎢ
+extension	Tufan didn't answer	Tufan Download ManagerᎥᏝ ᏗᏓᎴᏔᏅᎢ
 #. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 #, machine
@@ -7995,7 +7995,7 @@ extension	Send to Link grabber	ᏕᎯᏅᏏ Link grabber ᏗᎦᏟᏴᏍᏗ Ꭸ�
 #. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Tufan Download Manager's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Sending to MDM...	Tufan Download ManagerᏗᏓᎴᏔᏅᎢ...
+extension	Sending to Tufan...	Tufan Download ManagerᏗᏓᎴᏔᏅᎢ...
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: downloads go to another Tufan Download Manager, a server, at this address; short
 #, machine
@@ -8072,7 +8072,7 @@ extension	Starting...	ᎠᎴᏅᏗᎭ...
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
-extension	Support Tufan Download Manager	Tufan Download ManagerᎠᎵᏍᏕᎸᏙᏗ
+extension	Support Tufan	Tufan Download ManagerᎠᎵᏍᏕᎸᏙᏗ
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
 #, machine
@@ -8949,7 +8949,7 @@ menu	Stop Download	ᎠᏠᏯᏍᏗ ᎤᎵᏍᏛ
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &MDM	Tufan Download Manager&ᎠᎵᏍᏕᎸᏙᏗ
+menu	Support Tufan Download Manager	Tufan Download Manager&ᎠᎵᏍᏕᎸᏙᏗ
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

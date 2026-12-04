@@ -611,7 +611,7 @@
 	All the uploader's	Tất cả phụ đề của người tải lên
 #. text in helpers.rs
 #, machine
-	All three are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.	Cả ba đều là mã nguồn mở. Tufan Download Manager tải chúng từ các bản phát hành chính thức của chúng bằng trình tải xuống riêng và kiểm tra chữ ký của từng tệp trước khi chạy. Khoảng 140 MB, một lần.
+	All three are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 140 MB, once.	Cả ba đều là mã nguồn mở. Tufan Download Manager tải chúng từ các bản phát hành chính thức của chúng bằng trình tải xuống riêng và kiểm tra chữ ký của từng tệp trước khi chạy. Khoảng 140 MB, một lần.
 #. text in cnl.rs
 #. button in the Click'n'Load window: let this site send links (remembered)
 #, machine
@@ -931,7 +931,7 @@
 	Bosnia and Herzegovina	Bosnia và Herzegovina
 #. text in helpers.rs
 #, machine
-	Both are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	Cả hai đều là mã nguồn mở. Tufan Download Manager lấy chúng từ các bản phát hành chính thức của chúng bằng trình tải xuống riêng và kiểm tra chữ ký của từng tệp trước khi chạy. Khoảng 100 MB, một lần.
+	Both are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 100 MB, once.	Cả hai đều là mã nguồn mở. Tufan Download Manager lấy chúng từ các bản phát hành chính thức của chúng bằng trình tải xuống riêng và kiểm tra chữ ký của từng tệp trước khi chạy. Khoảng 100 MB, một lần.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1134,11 +1134,11 @@
 #. text in the Options window
 #. tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
 #, machine
-	Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Khi chọn, nhấp vào biểu tượng của Tufan Download Manager sẽ hiển thị các mục đang tải xuống, với Tạm dừng và Hủy, và nhấp đúp sẽ mở cửa sổ; khi bỏ chọn, nhấp vào sẽ hiển thị hoặc ẩn cửa sổ
+	Checked, a click on TDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Khi chọn, nhấp vào biểu tượng của Tufan Download Manager sẽ hiển thị các mục đang tải xuống, với Tạm dừng và Hủy, và nhấp đúp sẽ mở cửa sổ; khi bỏ chọn, nhấp vào sẽ hiển thị hoặc ẩn cửa sổ
 #. text in the Options window
 #. tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
-	Checked, closing the window keeps Tufan Download Manager running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits Tufan Download Manager	Khi chọn tùy chọn này, đóng cửa sổ sẽ giữ Tufan Download Manager chạy: chương trình sẽ ẩn vào vùng thông báo nếu có, hoặc thu nhỏ xuống thanh tác vụ nếu không, và các lượt tải xuống sẽ tiếp tục; nếu không chọn, đóng cửa sổ sẽ thoát MDM.
+	Checked, closing the window keeps Tufan Download Manager running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits Tufan Download Manager	Khi chọn tùy chọn này, đóng cửa sổ sẽ giữ Tufan Download Manager chạy: chương trình sẽ ẩn vào vùng thông báo nếu có, hoặc thu nhỏ xuống thanh tác vụ nếu không, và các lượt tải xuống sẽ tiếp tục; nếu không chọn, đóng cửa sổ sẽ thoát TDM.
 #. text in the Options window
 #. tooltip of "Keep private-window downloads in the list": checked, downloads from a browser's private (incognito) window are saved in the list and survive MDM closing or restarting; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved.
 #, machine
@@ -1479,13 +1479,13 @@
 	Customize "Download progress" dialog	Tùy chỉnh hộp thoại "Tiến độ tải xuống"
 #. text in the Options window
 #, machine
-	Customize keys to prevent or force downloading with Tufan Download Manager	Tùy chỉnh các phím để ngăn hoặc buộc tải xuống bằng MDM
+	Customize keys to prevent or force downloading with TDM	Tùy chỉnh các phím để ngăn hoặc buộc tải xuống bằng TDM
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager Download panels in browsers	Tùy chỉnh bảng điều khiển tải xuống Tufan Download Manager trong trình duyệt
+	Customize TDM download panels in browsers	Tùy chỉnh bảng điều khiển tải xuống Tufan Download Manager trong trình duyệt
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager menu items in context menu of browsers	Tùy chỉnh các mục menu Tufan Download Manager trong menu ngữ cảnh của trình duyệt
+	Customize TDM menu items in browser context menus	Tùy chỉnh các mục menu Tufan Download Manager trong menu ngữ cảnh của trình duyệt
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1820,11 +1820,11 @@
 #. Video helpers: MDM's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading MDM's own copy...	Đang tải xuống bản sao của MDM...
+	Downloading TDM's own copy...	Đang tải xuống bản sao của TDM...
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
 #, machine
-	Downloading MDM's own copy... {percent}%	Đang tải xuống bản sao của MDM... {percent}%
+	Downloading TDM's own copy... {percent}%	Đang tải xuống bản sao của TDM... {percent}%
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1862,7 +1862,7 @@
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after Tufan Download Manager restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Các bản tải xuống từ cửa sổ riêng tư của trình duyệt vẫn nằm trong danh sách của Tufan Download Manager như bất kỳ bản nào khác, ngay cả sau khi Tufan Download Manager khởi động lại; cookie của chúng không bao giờ được lưu. Để chỉ giữ chúng trong bộ nhớ, bỏ chọn {options} → {general} → {checkbox}.
+	Downloads from a browser's private window stay in TDM's list like any other, also after TDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Các bản tải xuống từ cửa sổ riêng tư của trình duyệt vẫn nằm trong danh sách của Tufan Download Manager như bất kỳ bản nào khác, ngay cả sau khi Tufan Download Manager khởi động lại; cookie của chúng không bao giờ được lưu. Để chỉ giữ chúng trong bộ nhớ, bỏ chọn {options} → {general} → {checkbox}.
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -1974,7 +1974,7 @@
 #. text in crashui.rs
 #. crash report window button: end the frozen MDM and start it again
 #, machine
-	End and restart Tufan Download Manager	Kết thúc và khởi động lại MDM
+	End and restart Tufan Download Manager	Kết thúc và khởi động lại TDM
 #. text in the Add torrent window
 #, machine
 	Enter a magnet link or choose a .torrent file	Nhập liên kết magnet hoặc chọn tệp .torrent
@@ -2848,7 +2848,7 @@
 #. text in the Batch download window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to Tufan Download Manager download queue. Use the asterisk wildcard for the file name pattern.	Có thể thêm một nhóm tên tệp tuần tự như img001.jpg, img002.jpg, v.v.,\nimg100.jpg vào hàng đợi tải xuống của MDM. Sử dụng ký tự đại diện dấu hoa thị cho mẫu tên tệp.
+	It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to Tufan Download Manager download queue. Use the asterisk wildcard for the file name pattern.	Có thể thêm một nhóm tên tệp tuần tự như img001.jpg, img002.jpg, v.v.,\nimg100.jpg vào hàng đợi tải xuống của TDM. Sử dụng ký tự đại diện dấu hoa thị cho mẫu tên tệp.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2929,7 +2929,7 @@
 #. text in helpers.rs
 #. Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 #, machine
-	Keep MDM's helpers up to date automatically	Tự động cập nhật các trình hỗ trợ của MDM
+	Keep TDM's helpers up to date automatically	Tự động cập nhật các trình hỗ trợ của TDM
 #. message or event log entry in the main window; text in the Options window
 #. checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
 #, machine
@@ -3026,7 +3026,7 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control Tufan Download Manager	Cho phép điện thoại và máy tính trên mạng cục bộ điều khiển MDM
+	Let phones and computers on the local network control Tufan Download Manager	Cho phép điện thoại và máy tính trên mạng cục bộ điều khiển TDM
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -3364,45 +3364,45 @@
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked ffmpeg builds can't be read ({detail})	Không thể đọc danh sách bản dựng ffmpeg đã kiểm tra của Tufan Download Manager ({detail})
+	TDM's list of checked ffmpeg builds can't be read ({detail})	Không thể đọc danh sách bản dựng ffmpeg đã kiểm tra của Tufan Download Manager ({detail})
 #. text in errors.rs
 #. error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked ffmpeg builds could not be downloaded: {error}	Không thể tải xuống danh sách bản dựng ffmpeg đã kiểm tra của MDM: {error}
+	TDM's list of checked ffmpeg builds could not be downloaded: {error}	Không thể tải xuống danh sách bản dựng ffmpeg đã kiểm tra của TDM: {error}
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked ffmpeg builds has none for this computer	Danh sách bản dựng ffmpeg được Tufan Download Manager kiểm tra không có bản dựng nào dành cho hệ điều hành và bộ xử lý của máy tính này
+	TDM's list of checked ffmpeg builds has none for this computer	Danh sách bản dựng ffmpeg được Tufan Download Manager kiểm tra không có bản dựng nào dành cho hệ điều hành và bộ xử lý của máy tính này
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Danh sách bản dựng ffmpeg đã kiểm tra của Tufan Download Manager cũ hơn danh sách đã dùng, nên ffmpeg không được cài đặt
+	TDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Danh sách bản dựng ffmpeg đã kiểm tra của Tufan Download Manager cũ hơn danh sách đã dùng, nên ffmpeg không được cài đặt
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed	Danh sách bản dựng ffmpeg đã kiểm tra của Tufan Download Manager không được ký bằng khóa của MDM, nên ffmpeg không được cài đặt
+	TDM's list of checked ffmpeg builds isn't signed by TDM's key, so ffmpeg wasn't installed	Danh sách bản dựng ffmpeg đã kiểm tra của Tufan Download Manager không được ký bằng khóa của TDM, nên ffmpeg không được cài đặt
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked software renderers can't be read ({detail})	Không thể đọc danh sách trình kết xuất phần mềm đã kiểm tra của Tufan Download Manager ({detail})
+	TDM's list of checked software renderers can't be read ({detail})	Không thể đọc danh sách trình kết xuất phần mềm đã kiểm tra của Tufan Download Manager ({detail})
 #. text in errors.rs
 #. error installing Mesa's software renderer (it draws MDM's windows where there is no graphics card): MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked software renderers could not be downloaded: {error}	Không thể tải xuống danh sách trình kết xuất phần mềm đã kiểm tra của MDM: {error}
+	TDM's list of checked software renderers could not be downloaded: {error}	Không thể tải xuống danh sách trình kết xuất phần mềm đã kiểm tra của TDM: {error}
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked software renderers has none for this computer	Danh sách trình kết xuất phần mềm đã kiểm tra của Tufan Download Manager không có bản nào cho máy tính này
+	TDM's list of checked software renderers has none for this computer	Danh sách trình kết xuất phần mềm đã kiểm tra của Tufan Download Manager không có bản nào cho máy tính này
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked software renderers is older than one already used, so nothing was installed	Danh sách trình kết xuất phần mềm đã kiểm tra của Tufan Download Manager cũ hơn bản đã dùng, nên không có gì được cài đặt
+	TDM's list of checked software renderers is older than one already used, so nothing was installed	Danh sách trình kết xuất phần mềm đã kiểm tra của Tufan Download Manager cũ hơn bản đã dùng, nên không có gì được cài đặt
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed	Danh sách trình kết xuất phần mềm đã kiểm tra của Tufan Download Manager không được ký bằng khóa của MDM, nên không có gì được cài đặt
+	TDM's list of checked software renderers isn't signed by TDM's key, so nothing was installed	Danh sách trình kết xuất phần mềm đã kiểm tra của Tufan Download Manager không được ký bằng khóa của TDM, nên không có gì được cài đặt
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 #, machine
@@ -3900,7 +3900,7 @@
 #. text in the Options window
 #. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Không có chuỗi khóa hệ thống nào phản hồi, vì vậy thông tin đăng nhập và mật khẩu được giữ trong cài đặt của MDM, chỉ bạn mới có thể đọc.
+	No system keyring answered, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Không có chuỗi khóa hệ thống nào phản hồi, vì vậy thông tin đăng nhập và mật khẩu được giữ trong cài đặt của TDM, chỉ bạn mới có thể đọc.
 #. text in the Add torrent window
 #. Add torrent: the title in the empty list of files, before a torrent is read
 #, machine
@@ -4076,7 +4076,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach MDM.	Tắt: không có gì trên mạng có thể truy cập MDM.
+	Off: nothing on the network can reach TDM.	Tắt: không có gì trên mạng có thể truy cập TDM.
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
 #, machine
@@ -4161,7 +4161,7 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.	Chỉ các thiết bị đã ghép nối mới có thể xem hoặc thay đổi bất cứ điều gì. Lần đầu tiên, trình duyệt của điện thoại cảnh báo về chứng chỉ của MDM: dấu vân tay của nó là dấu vân tay ở trên.
+	Only paired devices see or change anything. The first time, the phone's browser warns about TDM's own certificate: its fingerprint is the one above.	Chỉ các thiết bị đã ghép nối mới có thể xem hoặc thay đổi bất cứ điều gì. Lần đầu tiên, trình duyệt của điện thoại cảnh báo về chứng chỉ của TDM: dấu vân tay của nó là dấu vân tay ở trên.
 #. text in playlistdlg.rs
 #. in Download video, a list longer than MDM lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
@@ -4683,7 +4683,7 @@
 #. text in crashui.rs
 #. crash report window button: start MDM again
 #, machine
-	Restart Tufan Download Manager	Khởi động lại MDM
+	Restart Tufan Download Manager	Khởi động lại TDM
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	Khôi phục các danh mục tích hợp
@@ -5780,14 +5780,14 @@
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed	ffmpeg đã tải xuống không phải là bản dựng được đặt tên trong danh sách bản dựng đã kiểm tra của MDM, nên nó không được cài đặt
+	the downloaded ffmpeg isn't the build TDM's list of checked builds names, so it wasn't installed	ffmpeg đã tải xuống không phải là bản dựng được đặt tên trong danh sách bản dựng đã kiểm tra của TDM, nên nó không được cài đặt
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	chương trình đã tải xuống không khớp với tổng kiểm tra đã ký của nó
 #. text in errors.rs
 #. error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed	Trình kết xuất phần mềm đã tải xuống không phải là bản dựng mà danh sách các bản dựng đã kiểm tra của Tufan Download Manager nêu tên, nên nó không được cài đặt
+	the downloaded software renderer isn't the build TDM's list of checked builds names, so it wasn't installed	Trình kết xuất phần mềm đã tải xuống không phải là bản dựng mà danh sách các bản dựng đã kiểm tra của Tufan Download Manager nêu tên, nên nó không được cài đặt
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5993,7 +5993,7 @@
 #. text in errors.rs
 #. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
 #, machine
-	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	Trang web đã trả về một trang thay vì tệp (trang chờ, mã CAPTCHA hoặc trang đăng nhập): mở liên kết trong trình duyệt, hoàn tất ở đó rồi tệp sẽ được chuyển lại cho MDM
+	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	Trang web đã trả về một trang thay vì tệp (trang chờ, mã CAPTCHA hoặc trang đăng nhập): mở liên kết trong trình duyệt, hoàn tất ở đó rồi tệp sẽ được chuyển lại cho TDM
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
@@ -6060,7 +6060,7 @@
 #. text in the Options window
 #. Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and Tufan Download Manager doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Chuỗi khóa hệ thống bị khóa và Tufan Download Manager không mở khóa, vì vậy thông tin đăng nhập và mật khẩu được giữ trong cài đặt của MDM, chỉ bạn mới có thể đọc.
+	The system keyring is locked and TDM doesn't unlock it, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Chuỗi khóa hệ thống bị khóa và Tufan Download Manager không mở khóa, vì vậy thông tin đăng nhập và mật khẩu được giữ trong cài đặt của TDM, chỉ bạn mới có thể đọc.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -6629,7 +6629,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).	Nhập mã này tại {page} và cho phép MDM; đang chờ bạn (mã sẽ hết hạn sau {time}).
+	Type this code at {page} and allow TDM; waiting for you (the code expires in {time}).	Nhập mã này tại {page} và cho phép TDM; đang chờ bạn (mã sẽ hết hạn sau {time}).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -6768,13 +6768,13 @@
 #. text in helpers.rs
 #. Video helpers: button: go back to the copy MDM downloads and checks itself
 #, machine
-	Use MDM's own copy	Sử dụng bản sao của MDM
+	Use TDM's own copy	Sử dụng bản sao của TDM
 #. text in helpers.rs
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Use MDM's own copy of {name}	Sử dụng bản sao của Tufan Download Manager cho {name}
+	Use TDM's own copy of {name}	Sử dụng bản sao của Tufan Download Manager cho {name}
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 #, machine
@@ -7034,7 +7034,7 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.	Trình quản lý Thông tin xác thực của Windows không phản hồi, vì vậy thông tin đăng nhập và mật khẩu được giữ trong cài đặt của MDM, được mã hóa cho tài khoản Windows của bạn.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in TDM's settings, encrypted for your Windows account.	Trình quản lý Thông tin xác thực của Windows không phản hồi, vì vậy thông tin đăng nhập và mật khẩu được giữ trong cài đặt của TDM, được mã hóa cho tài khoản Windows của bạn.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -7269,7 +7269,7 @@
 #. text in the Options window
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
-	{device} is paired. It can control Tufan Download Manager now.	{device} đã được ghép nối. Giờ đây, nó có thể điều khiển MDM.
+	{device} is paired. It can control Tufan Download Manager now.	{device} đã được ghép nối. Giờ đây, nó có thể điều khiển TDM.
 #. text in remote.rs; text in traypanel.rs
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -7319,7 +7319,7 @@
 	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	{file} quá lớn để làm danh sách địa chỉ ({size}). Nhập chỉ đọc các tệp văn bản, trang web và xuất .ef2 có kích thước tối đa {limit}.
 #. text in a dialog box
 #, machine
-	{file} was moved elsewhere by dragging it out of MDM, and Tufan Download Manager couldn't learn where. Look for it where you dropped it.	{file} đã được di chuyển đi nơi khác khi kéo ra khỏi MDM, nhưng Tufan Download Manager không thể biết vị trí mới. Tìm tệp ở nơi bạn đã thả.
+	{file} was moved elsewhere by dragging it out of TDM, and TDM couldn't learn where. Look for it where you dropped it.	{file} đã được di chuyển đi nơi khác khi kéo ra khỏi TDM, nhưng Tufan Download Manager không thể biết vị trí mới. Tìm tệp ở nơi bạn đã thả.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -7507,7 +7507,7 @@
 #. text in helpers.rs
 #. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
 #, machine
-	{runtime}, MDM's earlier copy: Node.js takes its place at the next update	{runtime}, bản sao cũ hơn của MDM: Node.js sẽ thay thế ở bản cập nhật tiếp theo
+	{runtime}, TDM's earlier copy: Node.js takes its place at the next update	{runtime}, bản sao cũ hơn của TDM: Node.js sẽ thay thế ở bản cập nhật tiếp theo
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
@@ -7735,7 +7735,7 @@ extension	Add it from the Chrome Web Store	Thêm từ Chrome Web Store
 #. text in the browser extension
 #. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; MDM is the app's short name, keep it; short
 #, machine
-extension	Added to Tufan Download Manager	Đã thêm vào MDM
+extension	Added to Tufan	Đã thêm vào TDM
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 #, machine
@@ -7982,7 +7982,7 @@ extension	Forget	Quên
 #. text in the browser extension
 #. button on the download button over a video when the app didn't answer: opens the app's download page; MDM is the app's short name, keep it; very short
 #, machine
-extension	Get Tufan Download Manager	Tải MDM
+extension	Get Tufan	Tải TDM
 #. text in the browser extension
 #. the extension's description in the browser's list of extensions; keep the name Tufan Download Manager as it is
 #, machine
@@ -8106,7 +8106,7 @@ extension	Looking up took too long	Việc tìm kiếm mất quá nhiều thời 
 #. text in the browser extension
 #. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
 #, machine
-extension	Tufan Download Manager didn't answer	Tufan Download Managerkhông phản hồi
+extension	Tufan didn't answer	Tufan Download Managerkhông phản hồi
 #. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 #, machine
@@ -8372,7 +8372,7 @@ extension	Send to Link grabber	Gửi đến Trình lấy liên kết
 #. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Tufan Download Manager's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Sending to MDM...	Đang gửi đến MDM...
+extension	Sending to Tufan...	Đang gửi đến TDM...
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: downloads go to another Tufan Download Manager, a server, at this address; short
 #, machine
@@ -8449,7 +8449,7 @@ extension	Starting...	Đang bắt đầu...
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
-extension	Support Tufan Download Manager	Hỗ trợ MDM
+extension	Support Tufan	Hỗ trợ TDM
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
 #, machine
@@ -9232,7 +9232,7 @@ menu	OpenGL froze inside the graphics driver here	OpenGL bị treo trong trình 
 #. menu command in the main window
 #. View → Draw with: a greyed note; this computer's OpenGL (its graphics driver) is too old, so MDM doesn't draw with it
 #, machine
-menu	OpenGL here is too old to draw Tufan Download Manager	OpenGL ở đây quá cũ để vẽ MDM
+menu	OpenGL here is too old to draw Tufan Download Manager	OpenGL ở đây quá cũ để vẽ TDM
 #. menu command in the main window
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window stayed empty for 10 seconds, so MDM started again another way
 #, machine
@@ -9326,7 +9326,7 @@ menu	Software (llvmpipe) draws from the next start	Phần mềm (llvmpipe) vẽ 
 #. menu command in the main window
 #. View → Draw with: a greyed note; what draws the windows: Mesa's software renderer, llvmpipe (keep the name), because no graphics card here has a driver MDM can draw with
 #, machine
-menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	Phần mềm (llvmpipe): không có cạc đồ họa nào ở đây có trình điều khiển cho MDM
+menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	Phần mềm (llvmpipe): không có cạc đồ họa nào ở đây có trình điều khiển cho TDM
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9348,7 +9348,7 @@ menu	Stop Download	Dừng tải xuống
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &MDM	Hỗ trợ &MDM
+menu	Support Tufan Download Manager	Hỗ trợ &TDM
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

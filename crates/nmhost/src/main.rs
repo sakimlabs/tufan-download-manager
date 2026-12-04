@@ -388,7 +388,7 @@ fn links_command(m: &Message) -> Result<tufan_ipc::Command, (&'static str, &'sta
     // A part goes to the app even with nothing in it MDM downloads: the list is complete only
     // with all its parts.
     if links.is_empty() && m.links_part.is_none() {
-        return Err(("refused", "no link MDM downloads"));
+        return Err(("refused", "no link TDM downloads"));
     }
     // The pictures on the page among the links handed over, each once.
     let listed: std::collections::HashSet<&str> = links.iter().map(String::as_str).collect();

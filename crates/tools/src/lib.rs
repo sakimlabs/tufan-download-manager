@@ -100,10 +100,10 @@ pub enum Error {
     #[error("{0} is being installed or updated already")]
     Busy(String),
     /// MDM's list of the ffmpeg builds it checked let none in (`ffmpeg`).
-    #[error("MDM's list of checked ffmpeg builds: {0}")]
+    #[error("TDM's list of checked ffmpeg builds: {0}")]
     FfmpegList(ffmpeg::ListError),
     /// The same list let no build of Mesa's software renderer in (`mesa`, #476).
-    #[error("MDM's list of checked software renderers: {0}")]
+    #[error("TDM's list of checked software renderers: {0}")]
     MesaList(ffmpeg::ListError),
 }
 
@@ -243,8 +243,8 @@ pub(crate) async fn signed_list(
     Ok(String::from_utf8_lossy(&sums).into_owned())
 }
 
-/// MDM's own name, sent when it fetches its helpers and its updates.
-pub const USER_AGENT: &str = concat!("MisterDownloadManager/", env!("CARGO_PKG_VERSION"));
+/// Tufan's own name, sent when it fetches its helpers and its updates.
+pub const USER_AGENT: &str = concat!("TufanDownloadManager/", env!("CARGO_PKG_VERSION"));
 
 /// How MDM downloads its helpers and its updates: through its own engine (several connections,
 /// resumable), as MDM itself, through `proxy` (Options → Proxy / Socks).

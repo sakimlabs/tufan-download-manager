@@ -302,7 +302,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Perkhidmatan debrid memuat turun fail daripada pautan hos fail menggunakan akaun berbayar anda sendiri, kemudian memberikan pautan terus kepada MDM. Gunakan akaun anda sendiri sahaja: berkongsi akaun atau pautannya melanggar syarat perkhidmatan dan boleh menyebabkan akaun digantung. Muat turun yang telah dimulakan oleh pelayar kekal seperti sedia kala.
+	A debrid service downloads a file host's link with your own paid account and gives Tufan Download Manager a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Perkhidmatan debrid memuat turun fail daripada pautan hos fail menggunakan akaun berbayar anda sendiri, kemudian memberikan pautan terus kepada TDM. Gunakan akaun anda sendiri sahaja: berkongsi akaun atau pautannya melanggar syarat perkhidmatan dan boleh menyebabkan akaun digantung. Muat turun yang telah dimulakan oleh pelayar kekal seperti sedia kala.
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -609,7 +609,7 @@
 	All the uploader's	Semua pengunggah
 #. text in helpers.rs
 #, machine
-	All three are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.	Ketiga-tiganya adalah sumber terbuka. Tufan Download Manager mendapatkannya daripada keluaran rasmi mereka dengan pemuat turunnya sendiri dan menyemak tandatangan setiap fail sebelum ia dijalankan. Kira-kira 140 MB, sekali.
+	All three are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 140 MB, once.	Ketiga-tiganya adalah sumber terbuka. Tufan Download Manager mendapatkannya daripada keluaran rasmi mereka dengan pemuat turunnya sendiri dan menyemak tandatangan setiap fail sebelum ia dijalankan. Kira-kira 140 MB, sekali.
 #. text in cnl.rs
 #. button in the Click'n'Load window: let this site send links (remembered)
 #, machine
@@ -929,7 +929,7 @@
 	Bosnia and Herzegovina	Bosnia dan Herzegovina
 #. text in helpers.rs
 #, machine
-	Both are open source. Tufan Download Manager gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	Kedua-duanya adalah sumber terbuka. Tufan Download Manager mendapatkannya daripada keluaran rasmi mereka dengan pemuat turunnya sendiri dan menyemak tandatangan setiap fail sebelum ia dijalankan. Kira-kira 100 MB, sekali.
+	Both are open source. Tufan Download Manager downloads them from their official releases and checks each file's signature before running them. About 100 MB, once.	Kedua-duanya adalah sumber terbuka. Tufan Download Manager mendapatkannya daripada keluaran rasmi mereka dengan pemuat turunnya sendiri dan menyemak tandatangan setiap fail sebelum ia dijalankan. Kira-kira 100 MB, sekali.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1132,7 +1132,7 @@
 #. text in the Options window
 #. tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
 #, machine
-	Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Jika ditanda, klik pada ikon Tufan Download Manager menunjukkan perkara yang sedang dimuat turun, dengan pilihan Jeda dan Batal, dan klik dua kali membuka tetingkap; jika tidak ditanda, klik menunjukkan atau menyembunyikan tetingkap
+	Checked, a click on TDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window	Jika ditanda, klik pada ikon Tufan Download Manager menunjukkan perkara yang sedang dimuat turun, dengan pilihan Jeda dan Batal, dan klik dua kali membuka tetingkap; jika tidak ditanda, klik menunjukkan atau menyembunyikan tetingkap
 #. text in the Options window
 #. tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
@@ -1476,13 +1476,13 @@
 	Customize "Download progress" dialog	Sesuaikan dialog "Kemajuan muat turun"
 #. text in the Options window
 #, machine
-	Customize keys to prevent or force downloading with Tufan Download Manager	Sesuaikan kekunci untuk menghalang atau memaksa muat turun dengan MDM
+	Customize keys to prevent or force downloading with TDM	Sesuaikan kekunci untuk menghalang atau memaksa muat turun dengan TDM
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager Download panels in browsers	Sesuaikan panel Muat Turun Tufan Download Manager dalam pelayar
+	Customize TDM download panels in browsers	Sesuaikan panel Muat Turun Tufan Download Manager dalam pelayar
 #. text in the Options window
 #, machine
-	Customize Tufan Download Manager menu items in context menu of browsers	Sesuaikan item menu Tufan Download Manager dalam menu konteks pelayar
+	Customize TDM menu items in browser context menus	Sesuaikan item menu Tufan Download Manager dalam menu konteks pelayar
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1817,11 +1817,11 @@
 #. Video helpers: MDM's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading MDM's own copy...	Sedang memuat turun salinan Tufan Download Manager sendiri...
+	Downloading TDM's own copy...	Sedang memuat turun salinan Tufan Download Manager sendiri...
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
 #, machine
-	Downloading MDM's own copy... {percent}%	Sedang memuat turun salinan Tufan Download Manager sendiri... {percent}%
+	Downloading TDM's own copy... {percent}%	Sedang memuat turun salinan Tufan Download Manager sendiri... {percent}%
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1859,7 +1859,7 @@
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after Tufan Download Manager restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Muat turun daripada tetingkap peribadi pelayar kekal dalam senarai Tufan Download Manager seperti muat turun lain, termasuk selepas Tufan Download Manager dimulakan semula; kuki tidak pernah disimpan. Untuk menyimpannya dalam memori sahaja, nyahtanda {options} → {general} → {checkbox}.
+	Downloads from a browser's private window stay in TDM's list like any other, also after TDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	Muat turun daripada tetingkap peribadi pelayar kekal dalam senarai Tufan Download Manager seperti muat turun lain, termasuk selepas Tufan Download Manager dimulakan semula; kuki tidak pernah disimpan. Untuk menyimpannya dalam memori sahaja, nyahtanda {options} → {general} → {checkbox}.
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -1890,14 +1890,14 @@
 	Drag the file into a folder or an app	Seret fail ke dalam folder atau aplikasi
 #. message or event log entry in the main window
 #, machine
-	Dragged out of Download complete and moved to a place Tufan Download Manager couldn't learn	Diseret keluar daripada Muat turun selesai dan dialihkan ke tempat yang tidak dapat diketahui oleh MDM
+	Dragged out of Download complete and moved to a place Tufan Download Manager couldn't learn	Diseret keluar daripada Muat turun selesai dan dialihkan ke tempat yang tidak dapat diketahui oleh TDM
 #. message or event log entry in the main window
 #, machine
 	Dragged out of Download complete and moved to {folder}	Diseret keluar daripada Muat turun selesai dan dialihkan ke {folder}
 #. message or event log entry in the main window
 #. a download's note: its file was dragged out of the download list and moved somewhere MDM can't tell (a program took it, the Recycle Bin)
 #, machine
-	Dragged out of the list and moved to a place Tufan Download Manager couldn't learn	Diseret keluar daripada senarai dan dialihkan ke tempat yang tidak dapat diketahui oleh MDM
+	Dragged out of the list and moved to a place Tufan Download Manager couldn't learn	Diseret keluar daripada senarai dan dialihkan ke tempat yang tidak dapat diketahui oleh TDM
 #. message or event log entry in the main window
 #. a download's note: its file was dragged out of the download list and moved to that folder
 #, machine
@@ -1971,7 +1971,7 @@
 #. text in crashui.rs
 #. crash report window button: end the frozen MDM and start it again
 #, machine
-	End and restart Tufan Download Manager	Tamatkan dan mulakan semula MDM
+	End and restart Tufan Download Manager	Tamatkan dan mulakan semula TDM
 #. text in the Add torrent window
 #, machine
 	Enter a magnet link or choose a .torrent file	Masukkan pautan magnet atau pilih fail .torrent
@@ -2820,7 +2820,7 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
-	it is not an archive Tufan Download Manager extracts	ia bukan jenis arkib yang boleh diekstrak oleh MDM
+	it is not an archive Tufan Download Manager extracts	ia bukan jenis arkib yang boleh diekstrak oleh TDM
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2845,7 +2845,7 @@
 #. text in the Batch download window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to Tufan Download Manager download queue. Use the asterisk wildcard for the file name pattern.	Anda boleh menambah kumpulan nama fail berjujukan seperti img001.jpg, img002.jpg, dsb.,\nimg100.jpg ke baris gilir muat turun MDM. Gunakan kad bebas asterisk untuk corak nama fail.
+	It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to Tufan Download Manager download queue. Use the asterisk wildcard for the file name pattern.	Anda boleh menambah kumpulan nama fail berjujukan seperti img001.jpg, img002.jpg, dsb.,\nimg100.jpg ke baris gilir muat turun TDM. Gunakan kad bebas asterisk untuk corak nama fail.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2926,7 +2926,7 @@
 #. text in helpers.rs
 #. Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 #, machine
-	Keep MDM's helpers up to date automatically	Kemas kini pembantu Tufan Download Manager secara automatik
+	Keep TDM's helpers up to date automatically	Kemas kini pembantu Tufan Download Manager secara automatik
 #. message or event log entry in the main window; text in the Options window
 #. checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
 #, machine
@@ -3023,7 +3023,7 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control Tufan Download Manager	Benarkan telefon dan komputer pada rangkaian tempatan mengawal MDM
+	Let phones and computers on the local network control Tufan Download Manager	Benarkan telefon dan komputer pada rangkaian tempatan mengawal TDM
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -3361,45 +3361,45 @@
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked ffmpeg builds can't be read ({detail})	Senarai binaan ffmpeg yang disemak Tufan Download Manager tidak dapat dibaca ({detail})
+	TDM's list of checked ffmpeg builds can't be read ({detail})	Senarai binaan ffmpeg yang disemak Tufan Download Manager tidak dapat dibaca ({detail})
 #. text in errors.rs
 #. error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked ffmpeg builds could not be downloaded: {error}	Senarai binaan ffmpeg yang disemak Tufan Download Manager tidak dapat dimuat turun: {error}
+	TDM's list of checked ffmpeg builds could not be downloaded: {error}	Senarai binaan ffmpeg yang disemak Tufan Download Manager tidak dapat dimuat turun: {error}
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked ffmpeg builds has none for this computer	Senarai binaan ffmpeg yang disahkan oleh Tufan Download Manager tidak mengandungi binaan untuk komputer ini
+	TDM's list of checked ffmpeg builds has none for this computer	Senarai binaan ffmpeg yang disahkan oleh Tufan Download Manager tidak mengandungi binaan untuk komputer ini
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Senarai binaan ffmpeg yang disemak Tufan Download Manager lebih lama daripada yang telah digunakan, jadi ffmpeg tidak dipasang
+	TDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	Senarai binaan ffmpeg yang disemak Tufan Download Manager lebih lama daripada yang telah digunakan, jadi ffmpeg tidak dipasang
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed	Senarai binaan ffmpeg yang disemak Tufan Download Manager tidak ditandatangani oleh kunci MDM, jadi ffmpeg tidak dipasang
+	TDM's list of checked ffmpeg builds isn't signed by TDM's key, so ffmpeg wasn't installed	Senarai binaan ffmpeg yang disemak Tufan Download Manager tidak ditandatangani oleh kunci TDM, jadi ffmpeg tidak dipasang
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked software renderers can't be read ({detail})	Senarai pemapar perisian yang disemak Tufan Download Manager tidak dapat dibaca ({detail})
+	TDM's list of checked software renderers can't be read ({detail})	Senarai pemapar perisian yang disemak Tufan Download Manager tidak dapat dibaca ({detail})
 #. text in errors.rs
 #. error installing Mesa's software renderer (it draws MDM's windows where there is no graphics card): MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked software renderers could not be downloaded: {error}	Senarai pemapar perisian yang disemak Tufan Download Manager tidak dapat dimuat turun: {error}
+	TDM's list of checked software renderers could not be downloaded: {error}	Senarai pemapar perisian yang disemak Tufan Download Manager tidak dapat dimuat turun: {error}
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked software renderers has none for this computer	Senarai pemapar perisian yang disemak Tufan Download Manager tiada binaan untuk komputer ini
+	TDM's list of checked software renderers has none for this computer	Senarai pemapar perisian yang disemak Tufan Download Manager tiada binaan untuk komputer ini
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked software renderers is older than one already used, so nothing was installed	Senarai pemapar perisian yang disemak Tufan Download Manager lebih lama daripada senarai yang telah digunakan, jadi tiada apa-apa yang dipasang
+	TDM's list of checked software renderers is older than one already used, so nothing was installed	Senarai pemapar perisian yang disemak Tufan Download Manager lebih lama daripada senarai yang telah digunakan, jadi tiada apa-apa yang dipasang
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
 #, machine
-	MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed	Senarai pemapar perisian yang disemak Tufan Download Manager tidak ditandatangani oleh kunci MDM, jadi tiada apa-apa yang dipasang
+	TDM's list of checked software renderers isn't signed by TDM's key, so nothing was installed	Senarai pemapar perisian yang disemak Tufan Download Manager tidak ditandatangani oleh kunci TDM, jadi tiada apa-apa yang dipasang
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 #, machine
@@ -3848,7 +3848,7 @@
 #. the software renderer's window, offered once at a start where Windows' own software renderer (WARP, keep the name) draws MDM because no graphics card has a driver for it; llvmpipe (keep the name) is Mesa's software renderer; {size} = its download's size (e.g. 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
-	No graphics card here has a driver Tufan Download Manager can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? Tufan Download Manager draws with it from its next start.	Tiada kad grafik di sini yang mempunyai pemacu yang boleh digunakan oleh MDM, jadi pemapar perisian Windows (WARP) melukis tetingkapnya dan membuat pemproses sibuk. Pemapar perisian Mesa (llvmpipe) melukisnya dengan jauh lebih kurang. Muat turun sekali ({size}, daripada binaan Mesa di GitHub)? Tufan Download Manager melukis dengannya dari permulaan seterusnya.
+	No graphics card here has a driver Tufan Download Manager can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? Tufan Download Manager draws with it from its next start.	Tiada kad grafik di sini yang mempunyai pemacu yang boleh digunakan oleh TDM, jadi pemapar perisian Windows (WARP) melukis tetingkapnya dan membuat pemproses sibuk. Pemapar perisian Mesa (llvmpipe) melukisnya dengan jauh lebih kurang. Muat turun sekali ({size}, daripada binaan Mesa di GitHub)? Tufan Download Manager melukis dengannya dari permulaan seterusnya.
 #. tooltip (why a control is greyed) in langpick.rs
 #. tooltip of the greyed OK button in the language picker
 #, machine
@@ -3897,7 +3897,7 @@
 #. text in the Options window
 #. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Tiada rantai kunci sistem menjawab, jadi log masuk dan kata laluan disimpan dalam tetapan MDM, yang hanya anda boleh baca.
+	No system keyring answered, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Tiada rantai kunci sistem menjawab, jadi log masuk dan kata laluan disimpan dalam tetapan TDM, yang hanya anda boleh baca.
 #. text in the Add torrent window
 #. Add torrent: the title in the empty list of files, before a torrent is read
 #, machine
@@ -4072,7 +4072,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach MDM.	Mati: tiada apa-apa pada rangkaian boleh mencapai MDM.
+	Off: nothing on the network can reach TDM.	Mati: tiada apa-apa pada rangkaian boleh mencapai TDM.
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
 #, machine
@@ -4156,7 +4156,7 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.	Hanya peranti berpasangan melihat atau mengubah apa-apa. Kali pertama, pelayar telefon memberi amaran tentang sijil Tufan Download Manager sendiri: cap jarinya adalah yang di atas.
+	Only paired devices see or change anything. The first time, the phone's browser warns about TDM's own certificate: its fingerprint is the one above.	Hanya peranti berpasangan melihat atau mengubah apa-apa. Kali pertama, pelayar telefon memberi amaran tentang sijil Tufan Download Manager sendiri: cap jarinya adalah yang di atas.
 #. text in playlistdlg.rs
 #. in Download video, a list longer than MDM lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
@@ -4677,7 +4677,7 @@
 #. text in crashui.rs
 #. crash report window button: start MDM again
 #, machine
-	Restart Tufan Download Manager	Mulakan semula MDM
+	Restart Tufan Download Manager	Mulakan semula TDM
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	Pulihkan kategori terbina dalam
@@ -5774,14 +5774,14 @@
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed	ffmpeg yang dimuat turun bukan binaan yang dinamakan dalam senarai binaan yang disemak MDM, jadi ia tidak dipasang
+	the downloaded ffmpeg isn't the build TDM's list of checked builds names, so it wasn't installed	ffmpeg yang dimuat turun bukan binaan yang dinamakan dalam senarai binaan yang disemak TDM, jadi ia tidak dipasang
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	program yang dimuat turun tidak sepadan dengan jumlah semak yang ditandatangani
 #. text in errors.rs
 #. error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed	pemapar perisian yang dimuat turun bukan binaan yang dinamakan dalam senarai binaan yang disemak MDM, jadi ia tidak dipasang
+	the downloaded software renderer isn't the build TDM's list of checked builds names, so it wasn't installed	pemapar perisian yang dimuat turun bukan binaan yang dinamakan dalam senarai binaan yang disemak TDM, jadi ia tidak dipasang
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5985,7 +5985,7 @@
 #. text in errors.rs
 #. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
 #, machine
-	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	Laman web menghantar halaman dan bukannya fail (halaman menunggu, captcha atau log masuk): buka pautan dalam pelayar anda, selesaikan proses itu di sana, dan muat turun akan diteruskan dalam MDM
+	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Tufan Download Manager	Laman web menghantar halaman dan bukannya fail (halaman menunggu, captcha atau log masuk): buka pautan dalam pelayar anda, selesaikan proses itu di sana, dan muat turun akan diteruskan dalam TDM
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
@@ -6052,7 +6052,7 @@
 #. text in the Options window
 #. Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and Tufan Download Manager doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.	Rantai kunci sistem dikunci dan Tufan Download Manager tidak membukanya, jadi log masuk dan kata laluan disimpan dalam tetapan MDM, yang hanya anda boleh baca.
+	The system keyring is locked and TDM doesn't unlock it, so sign-ins and passwords are kept in TDM's settings, which only you can read.	Rantai kunci sistem dikunci dan Tufan Download Manager tidak membukanya, jadi log masuk dan kata laluan disimpan dalam tetapan TDM, yang hanya anda boleh baca.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -6621,7 +6621,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).	Taip kod ini di {page} dan benarkan MDM; menunggu anda (kod tamat tempoh dalam {time}).
+	Type this code at {page} and allow TDM; waiting for you (the code expires in {time}).	Taip kod ini di {page} dan benarkan TDM; menunggu anda (kod tamat tempoh dalam {time}).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -6760,13 +6760,13 @@
 #. text in helpers.rs
 #. Video helpers: button: go back to the copy MDM downloads and checks itself
 #, machine
-	Use MDM's own copy	Gunakan salinan Tufan Download Manager sendiri
+	Use TDM's own copy	Gunakan salinan Tufan Download Manager sendiri
 #. text in helpers.rs
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
 #. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Use MDM's own copy of {name}	Gunakan salinan Tufan Download Manager sendiri bagi {name}
+	Use TDM's own copy of {name}	Gunakan salinan Tufan Download Manager sendiri bagi {name}
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 #, machine
@@ -7026,7 +7026,7 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.	Pengurus Kelayakan Windows tidak menjawab, jadi log masuk dan kata laluan disimpan dalam tetapan MDM, disulitkan untuk akaun Windows anda.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in TDM's settings, encrypted for your Windows account.	Pengurus Kelayakan Windows tidak menjawab, jadi log masuk dan kata laluan disimpan dalam tetapan TDM, disulitkan untuk akaun Windows anda.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -7151,7 +7151,7 @@
 #. text in the Options window
 #. Options → Sites Logins → Use my yt-dlp config file: its tooltip
 #, machine
-	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Tufan Download Manager chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	yt-dlp juga membaca fail konfigurasinya sendiri (pada Windows %APPDATA%\\yt-dlp\\config.txt, pada Linux dan macOS ~/.config/yt-dlp/config). Kebanyakan pilihan MDM, seperti folder, nama dan kualiti, tetap digunakan, tetapi pilihan di sana yang melangkau atau menapis video turut terpakai.
+	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Tufan Download Manager chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	yt-dlp juga membaca fail konfigurasinya sendiri (pada Windows %APPDATA%\\yt-dlp\\config.txt, pada Linux dan macOS ~/.config/yt-dlp/config). Kebanyakan pilihan TDM, seperti folder, nama dan kualiti, tetap digunakan, tetapi pilihan di sana yang melangkau atau menapis video turut terpakai.
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
 #, machine
@@ -7311,7 +7311,7 @@
 	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	Fail {file} terlalu besar untuk dijadikan senarai alamat ({size}). Import membaca fail teks, halaman web dan eksport .ef2 yang bersaiz sehingga {limit}.
 #. text in a dialog box
 #, machine
-	{file} was moved elsewhere by dragging it out of MDM, and Tufan Download Manager couldn't learn where. Look for it where you dropped it.	{file} telah dialihkan ke tempat lain dengan menyeretnya keluar dari MDM, dan Tufan Download Manager tidak dapat mengetahui lokasinya. Cari fail itu di tempat anda melepaskannya.
+	{file} was moved elsewhere by dragging it out of TDM, and TDM couldn't learn where. Look for it where you dropped it.	{file} telah dialihkan ke tempat lain dengan menyeretnya keluar dari TDM, dan Tufan Download Manager tidak dapat mengetahui lokasinya. Cari fail itu di tempat anda melepaskannya.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -7499,7 +7499,7 @@
 #. text in helpers.rs
 #. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
 #, machine
-	{runtime}, MDM's earlier copy: Node.js takes its place at the next update	{runtime}, salinan Tufan Download Manager yang lebih lama: Node.js akan menggantikannya pada kemas kini seterusnya
+	{runtime}, TDM's earlier copy: Node.js takes its place at the next update	{runtime}, salinan Tufan Download Manager yang lebih lama: Node.js akan menggantikannya pada kemas kini seterusnya
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
@@ -7713,7 +7713,7 @@ extension	Add it from the Chrome Web Store	Tambahkannya daripada Chrome Web Stor
 #. text in the browser extension
 #. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; MDM is the app's short name, keep it; short
 #, machine
-extension	Added to Tufan Download Manager	Ditambah ke MDM
+extension	Added to Tufan	Ditambah ke TDM
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 extension	Added to the queue	Ditambah pada baris gilir
@@ -7959,7 +7959,7 @@ extension	Forget	Lupakan
 #. text in the browser extension
 #. button on the download button over a video when the app didn't answer: opens the app's download page; MDM is the app's short name, keep it; very short
 #, machine
-extension	Get Tufan Download Manager	Dapatkan MDM
+extension	Get Tufan	Dapatkan TDM
 #. text in the browser extension
 #. the extension's description in the browser's list of extensions; keep the name Tufan Download Manager as it is
 #, machine
@@ -8083,7 +8083,7 @@ extension	Looking up took too long	Pencarian mengambil masa terlalu lama
 #. text in the browser extension
 #. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
 #, machine
-extension	Tufan Download Manager didn't answer	Tufan Download Managertidak menjawab
+extension	Tufan didn't answer	Tufan Download Managertidak menjawab
 #. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 #, machine
@@ -8349,7 +8349,7 @@ extension	Send to Link grabber	Hantar ke Pengambil Pautan
 #. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Tufan Download Manager's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Sending to MDM...	Menghantar ke MDM...
+extension	Sending to Tufan...	Menghantar ke TDM...
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: downloads go to another Tufan Download Manager, a server, at this address; short
 #, machine
@@ -8426,7 +8426,7 @@ extension	Starting...	Memulakan...
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
-extension	Support Tufan Download Manager	Sokong MDM
+extension	Support Tufan	Sokong TDM
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
 #, machine
@@ -9096,7 +9096,7 @@ menu	OpenGL didn't start here	OpenGL tidak dapat dimulakan di sini
 menu	OpenGL froze inside the graphics driver here	OpenGL terhenti dalam pemacu grafik di sini
 #. menu command in the main window
 #. View → Draw with: a greyed note; this computer's OpenGL (its graphics driver) is too old, so MDM doesn't draw with it
-menu	OpenGL here is too old to draw Tufan Download Manager	OpenGL di sini terlalu usang untuk melukis MDM
+menu	OpenGL here is too old to draw Tufan Download Manager	OpenGL di sini terlalu usang untuk melukis TDM
 #. menu command in the main window
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window stayed empty for 10 seconds, so MDM started again another way
 menu	OpenGL's first frame didn't show within 10 seconds	Bingkai pertama OpenGL tidak muncul dalam 10 saat
@@ -9170,7 +9170,7 @@ menu	Software (llvmpipe) draws from the next start	Pemapar perisian (llvmpipe) m
 #. menu command in the main window
 #. View → Draw with: a greyed note; what draws the windows: Mesa's software renderer, llvmpipe (keep the name), because no graphics card here has a driver MDM can draw with
 #, machine
-menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	Perisian (llvmpipe): tiada kad grafik di sini yang mempunyai pemacu untuk MDM
+menu	Software (llvmpipe): no graphics card here has a driver for Tufan Download Manager	Perisian (llvmpipe): tiada kad grafik di sini yang mempunyai pemacu untuk TDM
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Speed &Limiter	Pengehad &Kelajuan
@@ -9186,7 +9186,7 @@ menu	Stop	Hentikan
 menu	Stop Download	Hentikan muat turun
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	Support &MDM	Sokong &MDM
+menu	Support Tufan Download Manager	Sokong &TDM
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

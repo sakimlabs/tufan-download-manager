@@ -22,7 +22,7 @@ use sha2::{Digest, Sha256};
 pub const NO_ROOTS: &str = "this system has no trusted certificates to check the server with \
                             (install the ca-certificates package)";
 
-/// The crypto provider MDM's own TLS configurations use (the one reqwest uses too).
+/// The crypto provider TDM's own TLS configurations use (the one reqwest uses too).
 pub(crate) fn provider() -> Arc<CryptoProvider> {
     Arc::new(rustls::crypto::aws_lc_rs::default_provider())
 }
@@ -829,7 +829,7 @@ mod tests {
         configure(reqwest::Client::builder())
             .build()
             .expect("the system's verifier takes Mozilla's roots");
-        crate::ftp::client_config(&[]).expect("so does MDM's own TLS configuration");
+        crate::ftp::client_config(&[]).expect("so does TDM's own TLS configuration");
     }
 
     /// A root Mozilla trusts only for some names is left out of the fallback: its plain
