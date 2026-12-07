@@ -111,30 +111,25 @@
     "message": "帮助"
   },
   "popup_project_updates": {
-    "message": "Project & Updates",
-    "description": "link in the toolbar button's popup to the project's GitHub repository"
+    "message": "Project & Updates"
   },
   "popup_support": {
-    "message": "赞助 Tufan"
+    "message": "赞助 TDM"
   },
   "popup_fix": {
     "message": "如何修复"
   },
   "popup_by_hand": {
-    "message": "This copy was loaded manually and won't update automatically.",
-    "description": "one line at the top of the toolbar button's popup when the extension was loaded by hand (Load unpacked, with Developer mode on) in Chrome, Edge, Brave, Opera or Vivaldi; followed by the link popup_store_chrome"
+    "message": "This copy was loaded manually and won't update automatically."
   },
   "popup_by_hand_firefox": {
-    "message": "This copy was loaded manually: it won't update automatically, and the browser removes it when it restarts.",
-    "description": "one line at the top of the toolbar button's popup when the add-on was loaded by hand in Firefox (Load Temporary Add-on, in about:debugging); followed by the link popup_store_firefox; the browser here is Firefox (or Zen, LibreWolf)"
+    "message": "This copy was loaded manually: it won't update automatically, and the browser removes it when it restarts."
   },
   "popup_store_chrome": {
-    "message": "View Project on GitHub",
-    "description": "link after popup_by_hand in the toolbar button's popup: opens the Tufan Download Manager project page on GitHub in a new tab; keep the name GitHub as it is"
+    "message": "View Project on GitHub"
   },
   "popup_store_firefox": {
-    "message": "View Project on GitHub",
-    "description": "link after popup_by_hand_firefox in the toolbar button's popup: opens the Tufan Download Manager project page on GitHub in a new tab; keep the name GitHub as it is"
+    "message": "View Project on GitHub"
   },
   "popup_declined": {
     "message": "已留给浏览器：$name$",
@@ -257,7 +252,7 @@
     "message": "配对"
   },
   "popup_remote_help": {
-    "message": "请先打开其地址并接受证书，然后输入其“选项”→“远程”→“配对设备”中显示的配对码（或 tufandownloadmanager-cli pair）。"
+    "message": "Open its address once and accept its certificate, then enter a code from its Options, Remote, Pair a device (or tufandownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "下载任务发送到 $address$",
@@ -278,7 +273,7 @@
     "message": "配对码错误。"
   },
   "remote_no_code": {
-    "message": "Tufan 未显示配对码：请先在 Tufan 中点击“配对设备”。"
+    "message": "Tufan Download Manager未显示配对码：请先在 Tufan Download Manager 中点击“配对设备”。"
   },
   "remote_too_soon": {
     "message": "请稍等片刻后重试。"
@@ -372,19 +367,19 @@
     "message": "下载最佳画质"
   },
   "video_sending": {
-    "message": "正在发送到 Tufan..."
+    "message": "正在发送到 TDM..."
   },
   "video_added": {
-    "message": "已添加到 Tufan"
+    "message": "已添加到 TDM"
   },
   "video_show": {
     "message": "显示"
   },
   "video_no_answer": {
-    "message": "Tufan 未响应"
+    "message": "Tufan Download Manager未响应"
   },
   "video_get_app": {
-    "message": "获取 Tufan"
+    "message": "获取 TDM"
   },
   "video_retry": {
     "message": "重试"
@@ -858,6 +853,12 @@
   },
   "popup_video_reset_done": {
     "message": "已回到原位，菜单显示所有内容，适用于所有网站"
+  },
+  "popup_ask_save_each": {
+    "message": "Ask where to save each video"
+  },
+  "popup_ask_save_each_title": {
+    "message": "When a video quality is picked, open a Save As dialog to choose the destination folder and file name"
   },
   "status_links_sent": {
     "message": "已发送链接：$count$",

@@ -7242,9 +7242,18 @@ mod startup_tests {
     #[test]
     fn the_installer_writes_the_same_entry() {
         let iss = include_str!("../../../tools/installer/tufan.iss");
+        // Inno Setup quotes the quoted path with doubled quotes: the value is
+        // "<app>\tufandownloadmanager.exe" /startup — the same string startup_command writes.
         assert!(iss.contains(
-            r#"ValueName: "TufanDownloadManager"; ValueData: "{app}\\{#AppExe}" /startup"#
+            r#"ValueName: "TufanDownloadManager"; ValueData: """{app}\{#AppExe}"" /startup""#
         ));
+        // The path and the argument, in order, inside that value.
+        let entry = iss
+            .split('\n')
+            .find(|l| l.contains(r#"ValueName: "TufanDownloadManager""#))
+            .expect("installer Run entry");
+        assert!(entry.contains(r#""""{app}\{#AppExe}"""#));
+        assert!(entry.contains("/startup"));
     }
 }
 

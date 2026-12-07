@@ -65,9 +65,9 @@ UninstallDisplayName={#AppName}
 OutputDir={#Root}\target\dist
 ; x64's keeps the name it had before there were others: Tufan's Update now looks for it by name.
 #if Arch == "x64"
-OutputBaseFilename=TufanDownloadManager-{#AppVersion}-Setup-x64
+OutputBaseFilename=TufanDownloadManager-{#AppVersion}-setup
 #else
-OutputBaseFilename=TufanDownloadManager-{#AppVersion}-Setup-{#Arch}
+OutputBaseFilename=TufanDownloadManager-{#AppVersion}-setup-{#Arch}
 #endif
 ; A 64 MB dictionary (#25): an 8 MB one (lzma2/max) only finds what repeats close by in the
 ; solid archive. A few MB smaller; building needs about 750 MB of memory, installing 64 MB.
@@ -126,6 +126,7 @@ Source: "{#Root}\crates\app\assets\icons\app\tufan-uninstall-v1.1.1.ico"; DestDi
 ; the stores.
 Source: "{#Root}\target\extension\chromium\*"; DestDir: "{app}\extension\chromium"; Flags: ignoreversion recursesubdirs
 Source: "{#Root}\target\extension\tufan-firefox.xpi"; DestDir: "{app}\extension"; DestName: "Tufan-Firefox-Extension.xpi"; Flags: ignoreversion
+Source: "{#Root}\target\extension\TufanDownloadManager-Browser-Extension.zip"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Root}\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 Source: "{#Root}\ATTRIBUTION.md"; DestDir: "{app}"; DestName: "ATTRIBUTION.txt"; Flags: ignoreversion
 

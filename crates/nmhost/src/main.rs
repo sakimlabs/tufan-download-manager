@@ -71,7 +71,7 @@ use tufan_ipc::browsers::HOST_NAME;
 use tufan_ipc::browsers::{
     Family, Holder, HostEntries, RegView, Repair, WINDOWS_HOST_KEYS, test_registry,
 };
-use tufan_ipc::extension::{FIREFOX_ID, chromium_ids};
+use tufan_ipc::extension::{FIREFOX_ID, STORE_ID, chromium_ids, store_id};
 
 /// Chrome's external extensions: an entry naming the store's extension makes Chrome offer it at
 /// its next start ("New extension added"), the user turning it on there. HKLM's is read from the

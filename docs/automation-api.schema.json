@@ -568,7 +568,7 @@
           ]
         },
         "checksum": {
-          "description": "The checksum the finished file must have, as the command line takes it (`sha256:…`, a\nbare hex value, …): `mdm_engine::verify::Hash` reads it.",
+          "description": "The checksum the finished file must have, as the command line takes it (`sha256:…`, a\nbare hex value, …): `tufan_engine::verify::Hash` reads it.",
           "type": [
             "string",
             "null"
@@ -706,7 +706,7 @@
         },
         "pair": {
           "default": false,
-          "description": "The remote control (#157, `misterdownloadmanager-cli pair`): show a new pairing code;\nanswered with it, the page's addresses and a QR code to scan ([`api::PairAnswer`]).",
+          "description": "The remote control (#157, `tufandownloadmanager-cli pair`): show a new pairing code;\nanswered with it, the page's addresses and a QR code to scan ([`api::PairAnswer`]).",
           "type": "boolean"
         },
         "panel_hide_site": {
@@ -806,6 +806,26 @@
         "referer": {
           "default": null,
           "description": "From the browser: request context to reuse.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "save_as": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SaveAs"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "From the browser's quality menu with \"Ask where to save each video\" enabled:\nstarts a Save As dialog to let the user choose destination folder and filename,\nthen downloads the selected quality through Tufan's engine."
+        },
+        "save_as_poll": {
+          "default": null,
+          "description": "Poll for the result of a Save As dialog started with `save_as`.",
           "type": [
             "string",
             "null"
@@ -937,6 +957,32 @@
       "required": [
         "token"
       ],
+      "type": "object"
+    },
+    "SaveAs": {
+      "description": "The save-as request: which quality choice to save, with token and store_id",
+      "properties": {
+        "choice": {
+          "default": 0,
+          "description": "The choice's place in the look-up's `choices`.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "storeId": {
+          "default": null,
+          "description": "The cookie store the choice was made in: the look-up's, or it isn't taken.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "token": {
+          "default": "",
+          "description": "The look-up's token.",
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "Skipped": {
@@ -1173,9 +1219,9 @@
       "type": "object"
     }
   },
-  "$id": "https://misterdownloadmanager.com/automation-api.schema.json",
+  "$id": "https://tufandownloadmanager.com/automation-api.schema.json",
   "$ref": "#/$defs/Request",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One JSON line to the port in ipc.json (on 127.0.0.1), one line back. A request is `Request`. A command (an address to add, start_queue) is answered `ok`; a question is answered with the JSON object for it (`ListAnswer`, `ActAnswer`, `ApiAnswer`) or an `ErrorAnswer`. A wrong token is answered `denied`, an app that doesn't answer within 2 seconds `timeout`. The browser's quality menu (`video_lookup`, `video_poll`, `video_pick`, sent by its native host) is answered with a `VideoLookupAnswer`; the browser popup's list (`recent`, `recent_act`, sent by its native host too, #1496) with a `RecentAnswer` or a `RecentActAnswer`. Guide: https://misterdownloadmanager.com/help/command-line.html#the-automation-api",
+  "description": "One JSON line to the port in ipc.json (on 127.0.0.1), one line back. A request is `Request`. A command (an address to add, start_queue) is answered `ok`; a question is answered with the JSON object for it (`ListAnswer`, `ActAnswer`, `ApiAnswer`) or an `ErrorAnswer`. A wrong token is answered `denied`, an app that doesn't answer within 2 seconds `timeout`. The browser's quality menu (`video_lookup`, `video_poll`, `video_pick`, sent by its native host) is answered with a `VideoLookupAnswer`; the browser popup's list (`recent`, `recent_act`, sent by its native host too, #1496) with a `RecentAnswer` or a `RecentActAnswer`. Guide: https://tufandownloadmanager.com/help/command-line.html#the-automation-api",
   "title": "Mister Download Manager automation API"
 }

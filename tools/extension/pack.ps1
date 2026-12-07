@@ -70,4 +70,14 @@ foreach ($pair in @(@("chromium", "tufan-chromium.zip"), @("firefox", "tufan-fir
     }
   } finally { $archive.Dispose() }
 }
-"built $out (chromium, firefox, safari, chrome-store, tufan-chromium.zip, tufan-firefox.xpi, tufan-chrome-store.zip; version $version)"
+
+# Compatibility copy: TufanDownloadManager-Browser-Extension.zip for the runtime
+$compatZip = Join-Path $out "TufanDownloadManager-Browser-Extension.zip"
+Copy-Item (Join-Path $out "tufan-chromium.zip") $compatZip -Force
+if (-not (Test-Path $compatZip) -or (Get-Item $compatZip).Length -eq 0) {
+  throw "failed to create non-empty $compatZip"
+}
+# Validate compatibility ZIP was successfully created
+Write-Output "Compatibility ZIP validated: $compatZip exists and is non-empty"
+
+"built $out (chromium, firefox, safari, chrome-store, tufan-chromium.zip, TufanDownloadManager-Browser-Extension.zip, tufan-firefox.xpi, tufan-chrome-store.zip; version $version)"

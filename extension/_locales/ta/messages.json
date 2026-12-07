@@ -111,30 +111,25 @@
     "message": "உதவி"
   },
   "popup_project_updates": {
-    "message": "Project & Updates",
-    "description": "link in the toolbar button's popup to the project's GitHub repository"
+    "message": "Project & Updates"
   },
   "popup_support": {
-    "message": "Tufan-ஐ ஆதரிக்கவும்"
+    "message": "TDM-ஐ ஆதரிக்கவும்"
   },
   "popup_fix": {
     "message": "எப்படிச் சரிசெய்வது"
   },
   "popup_by_hand": {
-    "message": "This copy was loaded manually and won't update automatically.",
-    "description": "one line at the top of the toolbar button's popup when the extension was loaded by hand (Load unpacked, with Developer mode on) in Chrome, Edge, Brave, Opera or Vivaldi; followed by the link popup_store_chrome"
+    "message": "This copy was loaded manually and won't update automatically."
   },
   "popup_by_hand_firefox": {
-    "message": "This copy was loaded manually: it won't update automatically, and the browser removes it when it restarts.",
-    "description": "one line at the top of the toolbar button's popup when the add-on was loaded by hand in Firefox (Load Temporary Add-on, in about:debugging); followed by the link popup_store_firefox; the browser here is Firefox (or Zen, LibreWolf)"
+    "message": "This copy was loaded manually: it won't update automatically, and the browser removes it when it restarts."
   },
   "popup_store_chrome": {
-    "message": "View Project on GitHub",
-    "description": "link after popup_by_hand in the toolbar button's popup: opens the Tufan Download Manager project page on GitHub in a new tab; keep the name GitHub as it is"
+    "message": "View Project on GitHub"
   },
   "popup_store_firefox": {
-    "message": "View Project on GitHub",
-    "description": "link after popup_by_hand_firefox in the toolbar button's popup: opens the Tufan Download Manager project page on GitHub in a new tab; keep the name GitHub as it is"
+    "message": "View Project on GitHub"
   },
   "popup_declined": {
     "message": "உலாவியில் விடப்பட்டது: $name$",
@@ -257,7 +252,7 @@
     "message": "இணை"
   },
   "popup_remote_help": {
-    "message": "அதன் முகவரியை ஒருமுறை திறந்து அதன் சான்றிதழை ஏற்றுக்கொண்டு, அதன் விருப்பத்தேர்வுகள், ரிமோட், சாதனத்தை இணை (அல்லது tufandownloadmanager-cli pair) என்பதிலிருந்து ஒரு குறியீட்டை உள்ளிடவும்."
+    "message": "Open its address once and accept its certificate, then enter a code from its Options, Remote, Pair a device (or tufandownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "பதிவிறக்கங்கள் $address$ க்குச் செல்கின்றன",
@@ -372,19 +367,19 @@
     "message": "சிறந்த தரத்தைப் பதிவிறக்கவும்"
   },
   "video_sending": {
-    "message": "Tufan-க்கு அனுப்புகிறது..."
+    "message": "TDM-க்கு அனுப்புகிறது..."
   },
   "video_added": {
-    "message": "Tufan இல் சேர்க்கப்பட்டது"
+    "message": "Tufan Download Managerஇல் சேர்க்கப்பட்டது"
   },
   "video_show": {
     "message": "காட்டு"
   },
   "video_no_answer": {
-    "message": "Tufan பதிலளிக்கவில்லை"
+    "message": "Tufan Download Managerபதிலளிக்கவில்லை"
   },
   "video_get_app": {
-    "message": "Tufan ஐப் பெறவும்"
+    "message": "Tufan Download Managerஐப் பெறவும்"
   },
   "video_retry": {
     "message": "மீண்டும் முயற்சி"
@@ -858,6 +853,12 @@
   },
   "popup_video_reset_done": {
     "message": "அதன் மூலையில் மீண்டும், அதன் மெனுவில் எல்லாமே, எல்லா தளங்களிலும் காட்டப்படுகிறது"
+  },
+  "popup_ask_save_each": {
+    "message": "Ask where to save each video"
+  },
+  "popup_ask_save_each_title": {
+    "message": "When a video quality is picked, open a Save As dialog to choose the destination folder and file name"
   },
   "status_links_sent": {
     "message": "அனுப்பப்பட்ட இணைப்புகள்: $count$",

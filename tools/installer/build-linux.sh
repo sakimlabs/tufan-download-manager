@@ -49,6 +49,7 @@ mkdir -p "$tree/usr/bin" "$tree/usr/share/applications" \
   "$tree/usr/share/icons/hicolor/256x256/apps" "$tree/usr/share/tufandownloadmanager" \
   "$tree/usr/share/doc/tufandownloadmanager"
 for p in "${programs[@]}"; do install -m 755 "$bin/$p" "$tree/usr/bin/$p"; done
+cp "$root/target/extension/TufanDownloadManager-Browser-Extension.zip" "$tree/usr/bin/"
 # Crash reports: the release's symbols from the programs' debug info (the -symbols zip), then the
 # programs without it or their symbol table (#25; the build id that matches them to the symbols,
 # and the unwind tables, stay).
@@ -92,6 +93,7 @@ mkdir -p "$plain"
 for p in "${programs[@]}"; do cp "$tree/usr/bin/$p" "$plain/"; done
 cp -r "$tree/usr/share/tufandownloadmanager/extension-chromium" "$plain/extension-chromium"
 cp "$tree/usr/share/tufandownloadmanager/tufan-firefox.xpi" "$plain/"
+cp "$root/target/extension/TufanDownloadManager-Browser-Extension.zip" "$plain/"
 cp "$root/LICENSE" "$root/ATTRIBUTION.md" "$plain/"
 tar -C "$stage" -czf "$dist/$name.tar.gz" "$name"
 

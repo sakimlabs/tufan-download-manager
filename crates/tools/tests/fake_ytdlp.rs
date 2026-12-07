@@ -1017,7 +1017,7 @@ fn part_checks(me: &Path) {
     );
     assert!(
         log.iter()
-            .any(|l| l == "ffmpeg reads the part through MDM's connections"),
+            .any(|l| l == "ffmpeg reads the part through TDM's connections"),
         "{log:?}"
     );
     // Its progress: the bytes brought in, against the part's share of the streams (1.5 MB); some

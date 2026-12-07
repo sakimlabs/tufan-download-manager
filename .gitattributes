@@ -11,5 +11,7 @@ crates/*/tests/fixtures/** -text
 fuzz/seeds/** -text
 # Scripts that run inside Linux (mdm-lab copies them in from a Windows checkout).
 tools/lab/wsl/*.sh text eol=lf
+# Linux installer script needs LF line endings for bash
+tools/installer/build-linux.sh text eol=lf
 # Batch files need CRLF (cmd.exe's parser); keep them so on every checkout.
 *.cmd text eol=crlf

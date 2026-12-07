@@ -187,10 +187,13 @@ jobs:
           git diff --exit-code -- extension/_locales
 
       # Chrome, Edge, Brave, Opera, Vivaldi (tufan-chromium.zip), Firefox (tufan-firefox.xpi) and
-            # the Chrome Web Store's copy (tufan-chrome-store.zip).
+      # the Chrome Web Store's copy (tufan-chrome-store.zip).
       - name: Pack for every browser
         shell: pwsh
         run: ./tools/extension/pack.ps1
+
+      - name: Validate extension compatibility ZIP
+        run: python3 tools/extensions/validate-extension-zip.py
 
       - name: Check the packages
         run: node tools/extension/check-pack.mjs

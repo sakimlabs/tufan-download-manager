@@ -368,8 +368,8 @@ mod tests {
     }
 
     const TUFAN: &str = "sakimlabs/tufan-download-manager";
-        const ZIP: &str = "TufanDownloadManager-9.9.9-x64.zip";
-        const SETUP: &str = "TufanDownloadManager-9.9.9-setup.exe";
+    const ZIP: &str = "MisterDownloadManager-9.9.9-x64.zip";
+    const SETUP: &str = "MisterDownloadManager-9.9.9-setup.exe";
 
     /// A release on the fake GitHub: its repository, its tag, its files as (name, fixture).
     type FakeRelease<'a> = (&'a str, &'a str, &'a [(&'a str, &'a str)]);

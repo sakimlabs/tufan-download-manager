@@ -111,30 +111,25 @@
     "message": "Súgó"
   },
   "popup_project_updates": {
-    "message": "Project & Updates",
-    "description": "link in the toolbar button's popup to the project's GitHub repository"
+    "message": "Project & Updates"
   },
   "popup_support": {
-    "message": "Tufan támogatása"
+    "message": "Tufan Download Managertámogatása"
   },
   "popup_fix": {
     "message": "Hogyan javítható"
   },
   "popup_by_hand": {
-    "message": "This copy was loaded manually and won't update automatically.",
-    "description": "one line at the top of the toolbar button's popup when the extension was loaded by hand (Load unpacked, with Developer mode on) in Chrome, Edge, Brave, Opera or Vivaldi; followed by the link popup_store_chrome"
+    "message": "This copy was loaded manually and won't update automatically."
   },
   "popup_by_hand_firefox": {
-    "message": "This copy was loaded manually: it won't update automatically, and the browser removes it when it restarts.",
-    "description": "one line at the top of the toolbar button's popup when the add-on was loaded by hand in Firefox (Load Temporary Add-on, in about:debugging); followed by the link popup_store_firefox; the browser here is Firefox (or Zen, LibreWolf)"
+    "message": "This copy was loaded manually: it won't update automatically, and the browser removes it when it restarts."
   },
   "popup_store_chrome": {
-    "message": "View Project on GitHub",
-    "description": "link after popup_by_hand in the toolbar button's popup: opens the Tufan Download Manager project page on GitHub in a new tab; keep the name GitHub as it is"
+    "message": "View Project on GitHub"
   },
   "popup_store_firefox": {
-    "message": "View Project on GitHub",
-    "description": "link after popup_by_hand_firefox in the toolbar button's popup: opens the Tufan Download Manager project page on GitHub in a new tab; keep the name GitHub as it is"
+    "message": "View Project on GitHub"
   },
   "popup_declined": {
     "message": "Böngészőnek meghagyva: $name$",
@@ -257,7 +252,7 @@
     "message": "Párosítás"
   },
   "popup_remote_help": {
-    "message": "Nyissa meg egyszer a címét, és fogadja el a tanúsítványát, majd adja meg a kódot a Beállítások, Távoli, Eszköz párosítása (vagy tufandownloadmanager-cli pair) menüpontból."
+    "message": "Open its address once and accept its certificate, then enter a code from its Options, Remote, Pair a device (or tufandownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "A letöltések ide mennek: $address$",
@@ -372,19 +367,19 @@
     "message": "A legjobb minőség letöltése"
   },
   "video_sending": {
-    "message": "Küldés az Tufan-nek..."
+    "message": "Küldés az TDM-nek..."
   },
   "video_added": {
-    "message": "Hozzáadva az Tufan-hez"
+    "message": "Hozzáadva az TDM-hez"
   },
   "video_show": {
     "message": "Megjelenítés"
   },
   "video_no_answer": {
-    "message": "Az Tufan nem válaszolt"
+    "message": "Az Tufan Download Manager nem válaszolt"
   },
   "video_get_app": {
-    "message": "Tufan beszerzése"
+    "message": "Tufan Download Managerbeszerzése"
   },
   "video_retry": {
     "message": "Újra"
@@ -858,6 +853,12 @@
   },
   "popup_video_reset_done": {
     "message": "Vissza a sarokba, a menü mindent mutat, minden webhelyen"
+  },
+  "popup_ask_save_each": {
+    "message": "Ask where to save each video"
+  },
+  "popup_ask_save_each_title": {
+    "message": "When a video quality is picked, open a Save As dialog to choose the destination folder and file name"
   },
   "status_links_sent": {
     "message": "Hivatkozások elküldve: $count$",
