@@ -258,7 +258,8 @@ pub(crate) async fn device_credentials(
         // Not allowed yet: Real-Debrid answers with an error until then (its wording isn't
         // documented); a service that is down or asks to slow down is said as such.
         Err(Fault::Service(
-            tufan_engine::ServiceFault::ServiceDown | tufan_engine::ServiceFault::TooManyRequests(_),
+            tufan_engine::ServiceFault::ServiceDown
+            | tufan_engine::ServiceFault::TooManyRequests(_),
         )) => Err(Fault::Service(tufan_engine::ServiceFault::ServiceDown)),
         Err(Fault::Service(_)) => Ok(None),
         Err(e) => Err(e),

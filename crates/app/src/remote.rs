@@ -111,7 +111,9 @@ const PAGE: &[&str] = &[
     // i18n: remote control page (on a phone): codes were tried too fast
     crate::i18n::mark("Wait a moment, then try again."),
     // i18n: remote control page (on a phone): MDM can't be reached while pairing
-    crate::i18n::mark("Tufan Download Manager does not answer. Check that it is running and on the same network."),
+    crate::i18n::mark(
+        "Tufan Download Manager does not answer. Check that it is running and on the same network.",
+    ),
     // i18n: remote control page (on a phone): MDM can't be reached now; the page keeps trying by itself
     crate::i18n::mark("Tufan Download Manager does not answer. Trying again..."),
     // i18n: remote control page (on a phone): free disk space on the computer; {size} e.g. "120 GB"
@@ -137,7 +139,9 @@ const PAGE: &[&str] = &[
     // i18n: remote control page (on a phone): the file chosen is too large for a .torrent file
     crate::i18n::mark("This file is too large to be a torrent."),
     // i18n: remote control page (on a phone): a magnet link or .torrent file was added; MDM reads the torrent's files first
-    crate::i18n::mark("Added. Tufan Download Manager is reading the torrent: it joins the list in a moment."),
+    crate::i18n::mark(
+        "Added. Tufan Download Manager is reading the torrent: it joins the list in a moment.",
+    ),
     // i18n: remote control page (on a phone): a download was added
     crate::i18n::mark("Added."),
     // i18n: remote control page (on a phone): the address typed isn't one MDM downloads (not http, https, ftp or magnet)

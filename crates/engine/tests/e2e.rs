@@ -1296,7 +1296,10 @@ async fn a_file_chosen_to_be_replaced_stays_when_the_download_fails() {
         tokio::time::sleep(std::time::Duration::from_millis(5)).await;
     }
     dl.cancel();
-    assert!(matches!(dl.wait().await, Err(tufan_engine::Error::Cancelled)));
+    assert!(matches!(
+        dl.wait().await,
+        Err(tufan_engine::Error::Cancelled)
+    ));
     assert_eq!(std::fs::read(&dest).unwrap(), b"the old file");
     s.set_faults(Faults::default());
 }
@@ -1643,7 +1646,10 @@ async fn a_resumed_download_learns_its_digest_from_a_validated_part() {
         tokio::time::sleep(std::time::Duration::from_millis(20)).await;
     }
     dl.cancel();
-    assert!(matches!(dl.wait().await, Err(tufan_engine::Error::Cancelled)));
+    assert!(matches!(
+        dl.wait().await,
+        Err(tufan_engine::Error::Cancelled)
+    ));
     tokio::time::timeout(SETTLE, s.settled()).await.unwrap();
     let saved = tufan_engine::state::ResumeState::load(&state).unwrap();
     assert!(
@@ -3065,7 +3071,10 @@ async fn pause_is_prompt_while_the_disk_flushes() {
     );
     s.clear_log();
     let resumed = Download::resume(state.clone(), Default::default(), fast_opts()).unwrap();
-    assert!(matches!(dl.wait().await, Err(tufan_engine::Error::Cancelled)));
+    assert!(matches!(
+        dl.wait().await,
+        Err(tufan_engine::Error::Cancelled)
+    ));
     assert!(!tufan_engine::naming::is_settling(&file));
     eprintln!(
         "#1328: stopped {stopped:?} after Pause, connections closed {closed:?}, saved {:?}",
@@ -3981,7 +3990,10 @@ async fn a_resume_goes_on_over_the_family_that_worked() {
         assert!(std::time::Instant::now() < deadline, "never started");
     };
     dl.cancel();
-    assert!(matches!(dl.wait().await, Err(tufan_engine::Error::Cancelled)));
+    assert!(matches!(
+        dl.wait().await,
+        Err(tufan_engine::Error::Cancelled)
+    ));
     s.set_faults(Faults::parse("rate=20M&refuse_family=6").unwrap());
     tokio::time::timeout(SETTLE, s.settled())
         .await

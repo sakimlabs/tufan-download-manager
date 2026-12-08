@@ -71,15 +71,9 @@ use tufan_ipc::browsers::HOST_NAME;
 use tufan_ipc::browsers::{
     Family, Holder, HostEntries, RegView, Repair, WINDOWS_HOST_KEYS, test_registry,
 };
-use tufan_ipc::extension::{FIREFOX_ID, STORE_ID, chromium_ids, store_id};
-
-/// Chrome's external extensions: an entry naming the store's extension makes Chrome offer it at
-/// its next start ("New extension added"), the user turning it on there. HKLM's is read from the
-/// 32-bit view on 64-bit Windows, hence /reg:32 (HKCU has one view). Helium reads it too, but
-/// asks Google's address without the browser's version, and Google answers "no update": nothing
-/// is offered there (#685), the app's window opens the store's page in Helium instead.
-#[cfg(windows)]
-const CHROME_EXTERNAL_KEY: &str = r"Software\Google\Chrome\Extensions";
+use tufan_ipc::extension::{FIREFOX_ID, chromium_ids};
+#[cfg(not(windows))]
+use tufan_ipc::extension::{STORE_ID, store_id};
 
 /// A message from the extension.
 #[derive(Debug, Default, Deserialize, PartialEq)]
@@ -125,8 +119,8 @@ struct Message {
     proxy_pac: Option<String>,
     proxy_login: bool,
     /// The user asked for this download (right-click → Download with Tufan Download Manager):
-        /// Options' automatic-capture rules don't apply, as IDM's "Download with IDM" takes any link.
-        explicit: bool,
+    /// Options' automatic-capture rules don't apply, as IDM's "Download with IDM" takes any link.
+    explicit: bool,
     /// May the download button show over videos on page `url`? With `referrer`: the tab's
     /// address, when `url` is a frame embedded from another page (its site counts too, #532).
     panel: bool,
@@ -169,22 +163,22 @@ struct Message {
     /// The popup's Undo (#404): take this host name off the excluded sites again.
     include_site: Option<String>,
     /// The toolbar button: bring Tufan Download Manager's window up.
-        open: bool,
+    open: bool,
     /// The extension left a download to the browser by Options' rules (it has them from
-        /// `rules`) without asking about it: for Tufan's log. Under its own key, with no `url`: an
-        /// older host takes it for an address it can't download, and hands nothing over.
-        declined: Option<Notice>,
+    /// `rules`) without asking about it: for Tufan's log. Under its own key, with no `url`: an
+    /// older host takes it for an address it can't download, and hands nothing over.
+    declined: Option<Notice>,
     /// The video button's quality menu: look this video up (with the message's `cookies`,
-        /// `cookieJar`, `userAgent` and `private`), ask how it goes, download the choice made. Under
-        /// their own keys, with no `url`: an older host refuses them without effect.
-        video_lookup: Option<LookupAsk>,
-        video_poll: Option<PollAsk>,
-        video_pick: Option<PickAsk>,
-        /// The save-as request: which quality choice to save, with token and store_id.
-            save_as_request: Option<SaveAsk>,
-            /// Poll for the Save As dialog result.
-            save_as_poll: Option<PollAsk>,
-            /// With `video` and `videoLookup`: what the browser sent with `src` as its page's player
+    /// `cookieJar`, `userAgent` and `private`), ask how it goes, download the choice made. Under
+    /// their own keys, with no `url`: an older host refuses them without effect.
+    video_lookup: Option<LookupAsk>,
+    video_poll: Option<PollAsk>,
+    video_pick: Option<PickAsk>,
+    /// The save-as request: which quality choice to save, with token and store_id.
+    save_as_request: Option<SaveAsk>,
+    /// Poll for the Save As dialog result.
+    save_as_poll: Option<PollAsk>,
+    /// With `video` and `videoLookup`: what the browser sent with `src` as its page's player
     /// asked for it (#900), sent again with it and each of its pieces. An older extension sends
     /// none: the page is the stream's Referer then, as before.
     fetched_with: FetchedWith,
@@ -283,8 +277,8 @@ struct Reply {
     #[serde(skip_serializing_if = "Option::is_none")]
     why: Option<&'static str>,
     /// Tufan Download Manager's version (this host comes with it).
-        #[serde(skip_serializing_if = "Option::is_none")]
-        version: Option<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    version: Option<&'static str>,
     /// For `rules`: Options → File types.
     #[serde(skip_serializing_if = "Option::is_none")]
     types: Option<String>,
@@ -307,10 +301,10 @@ struct Reply {
     #[serde(skip_serializing_if = "Option::is_none")]
     capture_off: Option<&'static str>,
     /// For `rules`: whether a .torrent is taken (Torrent settings → "Open magnet links and
-        /// .torrent files with Tufan Download Manager", #1058); false, the extension leaves one to
-        /// the browser (`torrents`). A host before it doesn't say: the extension takes them as listed.
-        #[serde(skip_serializing_if = "Option::is_none")]
-        torrents: Option<bool>,
+    /// .torrent files with Tufan Download Manager", #1058); false, the extension leaves one to
+    /// the browser (`torrents`). A host before it doesn't say: the extension takes them as listed.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    torrents: Option<bool>,
     /// A download left to the browser by Options: which rule (a `Declined` code), for the
     /// extension to say (its popup).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -726,7 +720,9 @@ struct SaveAsk {
 fn diag_log(msg: &str) {
     use std::fs::OpenOptions;
     use std::io::Write;
-    let log_path = std::path::PathBuf::from(r"D:\Tufan Download Manager\WORK\Tufan-Improvements-v1.1.1\diagnostics\nmhost.log");
+    let log_path = std::path::PathBuf::from(
+        r"D:\Tufan Download Manager\WORK\Tufan-Improvements-v1.1.1\diagnostics\nmhost.log",
+    );
     if let Ok(mut f) = OpenOptions::new().create(true).append(true).open(&log_path) {
         let timestamp = chrono::Local::now().format("%Y-%m-%d %H:%M:%S%.3f");
         let _ = writeln!(f, "[{}] {}", timestamp, msg);
@@ -742,14 +738,18 @@ fn menu_ask(m: &Message) -> Option<MenuAsk> {
     } else if m.video_pick.is_some() {
         Some(MenuAsk::Pick)
     } else if m.save_as_request.is_some() {
-        diag_log(&format!("menu_ask: save_as_request received - token={}, choice={}, store_id={:?}", 
-            m.save_as_request.as_ref().unwrap().token, 
-            m.save_as_request.as_ref().unwrap().choice, 
-            m.save_as_request.as_ref().unwrap().store_id));
+        diag_log(&format!(
+            "menu_ask: save_as_request received - token={}, choice={}, store_id={:?}",
+            m.save_as_request.as_ref().unwrap().token,
+            m.save_as_request.as_ref().unwrap().choice,
+            m.save_as_request.as_ref().unwrap().store_id
+        ));
         Some(MenuAsk::SaveAs)
-    } else if m.save_as_poll.is_some() {
-        diag_log(&format!("menu_ask: save_as_poll received - token={}", 
-            m.save_as_poll.as_ref().unwrap().token));
+    } else if let Some(poll) = &m.save_as_poll {
+        diag_log(&format!(
+            "menu_ask: save_as_poll received - token={}",
+            poll.token
+        ));
         Some(MenuAsk::SaveAsPoll)
     } else {
         None
@@ -827,37 +827,37 @@ fn menu_command(
             }
         }
         MenuAsk::Pick => {
-                    let p = m.video_pick.as_ref().ok_or(lookup::USE_WINDOW)?;
-                    tufan_ipc::Command {
-                        video_pick: Some(tufan_ipc::VideoPick {
-                            token: token(&p.token).ok_or(lookup::USE_WINDOW)?,
-                            choice: p.choice,
-                            store_id: store(&p.store_id),
-                        }),
-                        private: m.private,
-                        ..Default::default()
-                    }
-                }
-                MenuAsk::SaveAs => {
-                                    let p = m.save_as_request.as_ref().ok_or(lookup::USE_WINDOW)?;
-                                    tufan_ipc::Command {
-                                        save_as: Some(tufan_ipc::SaveAs {
-                                            token: token(&p.token).ok_or(lookup::USE_WINDOW)?,
-                                            choice: p.choice,
-                                            store_id: store(&p.store_id),
-                                        }),
-                                        private: m.private,
-                                        ..Default::default()
-                                    }
-                                }
-                                MenuAsk::SaveAsPoll => {
-                                    let p = m.save_as_poll.as_ref().ok_or(lookup::GONE)?;
-                                    tufan_ipc::Command {
-                                        save_as_poll: Some(token(&p.token).ok_or(lookup::GONE)?),
-                                        ..Default::default()
-                                    }
-                                }
-                            };
+            let p = m.video_pick.as_ref().ok_or(lookup::USE_WINDOW)?;
+            tufan_ipc::Command {
+                video_pick: Some(tufan_ipc::VideoPick {
+                    token: token(&p.token).ok_or(lookup::USE_WINDOW)?,
+                    choice: p.choice,
+                    store_id: store(&p.store_id),
+                }),
+                private: m.private,
+                ..Default::default()
+            }
+        }
+        MenuAsk::SaveAs => {
+            let p = m.save_as_request.as_ref().ok_or(lookup::USE_WINDOW)?;
+            tufan_ipc::Command {
+                save_as: Some(tufan_ipc::SaveAs {
+                    token: token(&p.token).ok_or(lookup::USE_WINDOW)?,
+                    choice: p.choice,
+                    store_id: store(&p.store_id),
+                }),
+                private: m.private,
+                ..Default::default()
+            }
+        }
+        MenuAsk::SaveAsPoll => {
+            let p = m.save_as_poll.as_ref().ok_or(lookup::GONE)?;
+            tufan_ipc::Command {
+                save_as_poll: Some(token(&p.token).ok_or(lookup::GONE)?),
+                ..Default::default()
+            }
+        }
+    };
     Ok(tufan_ipc::Command {
         startup: true,
         ..cmd
@@ -877,25 +877,25 @@ fn quality_menu(
         Err(state) => return Reply::lookup(tufan_ipc::api::VideoLookupAnswer::of(state)),
     };
     // The choice brings its download's progress window up: the app may bring it to the front
-        // (Windows only, as in `deliver`: Linux and macOS have no foreground lock for a host to
-        // lift). A look-up and the questions about it open nothing.
-        #[cfg(windows)]
-        if matches!(ask, MenuAsk::Pick | MenuAsk::SaveAs)
-            && let Some(pid) = tufan_ipc::app_pid()
-        {
-            win32::allow_foreground(pid);
-        }
-        let token = cmd.video_poll.clone().unwrap_or_default();
-        let ask_app = || menu_answer(ask, tufan_ipc::request_checked(&cmd), &token);
-        let answer = match ask {
-            MenuAsk::Poll => until_settled(ask_app, POLL_WAIT, POLL_EVERY),
-            MenuAsk::SaveAsPoll => until_settled(ask_app, POLL_WAIT, POLL_EVERY),
-            MenuAsk::Lookup | MenuAsk::Pick | MenuAsk::SaveAs => ask_app(),
-        };
-        if let Some(l) = &cmd.video_lookup {
-            log_line(&lookup_line(browser, &l.address, m.private, &answer.state));
-        }
-        Reply::lookup(answer)
+    // (Windows only, as in `deliver`: Linux and macOS have no foreground lock for a host to
+    // lift). A look-up and the questions about it open nothing.
+    #[cfg(windows)]
+    if matches!(ask, MenuAsk::Pick | MenuAsk::SaveAs)
+        && let Some(pid) = tufan_ipc::app_pid()
+    {
+        win32::allow_foreground(pid);
+    }
+    let token = cmd.video_poll.clone().unwrap_or_default();
+    let ask_app = || menu_answer(ask, tufan_ipc::request_checked(&cmd), &token);
+    let answer = match ask {
+        MenuAsk::Poll => until_settled(ask_app, POLL_WAIT, POLL_EVERY),
+        MenuAsk::SaveAsPoll => until_settled(ask_app, POLL_WAIT, POLL_EVERY),
+        MenuAsk::Lookup | MenuAsk::Pick | MenuAsk::SaveAs => ask_app(),
+    };
+    if let Some(l) = &cmd.video_lookup {
+        log_line(&lookup_line(browser, &l.address, m.private, &answer.state));
+    }
+    Reply::lookup(answer)
 }
 
 /// How long a question about a look-up waits here while it runs, asking the app again every
@@ -963,7 +963,9 @@ fn menu_answer(
         MenuAsk::SaveAsPoll => VideoLookupAnswer::of(lookup::GONE),
         MenuAsk::Pick if timeout => VideoLookupAnswer::of(lookup::SENT),
         MenuAsk::Lookup if timeout => VideoLookupAnswer::of(lookup::BUSY),
-        MenuAsk::Lookup | MenuAsk::Pick | MenuAsk::SaveAs => VideoLookupAnswer::of(lookup::USE_WINDOW),
+        MenuAsk::Lookup | MenuAsk::Pick | MenuAsk::SaveAs => {
+            VideoLookupAnswer::of(lookup::USE_WINDOW)
+        }
     }
 }
 
@@ -1711,14 +1713,6 @@ fn unregister(all_users: bool) -> Result<(), String> {
             let _ = reg_at(&["delete", "/f"], &reg_path(RegView::Machine32, &entry));
         }
     }
-    let external = if all_users {
-        RegView::Machine32
-    } else {
-        RegView::User
-    };
-    // Tufan uses local manual installation; no Chrome Web Store external extension to unregister.
-    // let (path, _) = reg_path(external, &format!(r"{CHROME_EXTERNAL_KEY}\{STORE_ID}"));
-    // let _ = reg(&["delete", &path, "/f", "/reg:32"]);
     let _ = std::fs::remove_file(dir.join(format!("{HOST_NAME}.json")));
     let _ = std::fs::remove_file(dir.join(format!("{HOST_NAME}.firefox.json")));
     println!("unregistered {HOST_NAME}");
@@ -2082,25 +2076,25 @@ mod tests {
     }
 
     /// The app folder's (unpacked) extension connects and is served: the manifest's
-            /// allowed_origins and the host's own caller check agree.
-            #[test]
-            fn store_and_unpacked_extensions_both_allowed() {
-                let manifest = chromium_manifest(&this_program().unwrap());
-                // Only the unpacked Tufan extension is served (no Chrome Web Store distribution).
-                let id = tufan_ipc::extension::UNPACKED_ID;
-                let o = format!("chrome-extension://{id}/");
-                assert!(
-                    manifest["allowed_origins"]
-                        .as_array()
-                        .unwrap()
-                        .contains(&serde_json::json!(o)),
-                    "{manifest}"
-                );
-                assert!(our_caller(&[o]));
-                assert!(!our_caller(&[
-                    "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/".into()
-                ]));
-            }
+    /// allowed_origins and the host's own caller check agree.
+    #[test]
+    fn store_and_unpacked_extensions_both_allowed() {
+        let manifest = chromium_manifest(&this_program().unwrap());
+        // Only the unpacked Tufan extension is served (no Chrome Web Store distribution).
+        let id = tufan_ipc::extension::UNPACKED_ID;
+        let o = format!("chrome-extension://{id}/");
+        assert!(
+            manifest["allowed_origins"]
+                .as_array()
+                .unwrap()
+                .contains(&serde_json::json!(o)),
+            "{manifest}"
+        );
+        assert!(our_caller(&[o]));
+        assert!(!our_caller(&[
+            "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/".into()
+        ]));
+    }
 
     #[test]
     fn web_and_ftp_links_are_downloadable() {

@@ -8,12 +8,12 @@
 
 use std::time::{Duration, Instant};
 
+use reqwest::header::{COOKIE, HeaderMap, REFERER, USER_AGENT};
 use tufan_engine::agent::OWN_USER_AGENT;
 use tufan_engine::browserlike::AVAILABLE;
 use tufan_engine::download::State;
 use tufan_engine::{Destination, Download, Error, Options, Request};
 use tufan_labserver::{Config, Faults, LabServer, LogEntry, content};
-use reqwest::header::{COOKIE, HeaderMap, REFERER, USER_AGENT};
 
 const SETTLE: Duration = Duration::from_secs(20);
 const FIREFOX: &str =

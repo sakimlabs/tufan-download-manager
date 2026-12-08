@@ -862,8 +862,11 @@ impl Progress {
         // longer of its two labels so it keeps its size when they change; Cancel stays at the
         // window's edge.
         let live = item.live_state();
-        self.live_stream |=
-            live.is_some() || matches!(item.video_helper(), Some(tufan_tools::streams::Helper::Live));
+        self.live_stream |= live.is_some()
+            || matches!(
+                item.video_helper(),
+                Some(tufan_tools::streams::Helper::Live)
+            );
         let endless = item.endless();
         self.endless |= endless;
         let mut row = vec![
@@ -2449,7 +2452,11 @@ fn segment_bar(p: &egui::Painter, o: Pos2, item: &Item, segments: &[(u64, f64)])
 /// What the Pause button does (`pause_button` says it): resume a stopped download, keep an
 /// endless stream (#1780, its only way to be kept), else pause (a live recording is saved by
 /// the app's `halt`).
-fn pause_action(running: bool, live: Option<tufan_tools::video::LiveState>, endless: bool) -> Action {
+fn pause_action(
+    running: bool,
+    live: Option<tufan_tools::video::LiveState>,
+    endless: bool,
+) -> Action {
     if !running {
         Action::Resume
     } else if endless && live.is_none() {

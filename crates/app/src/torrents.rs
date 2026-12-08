@@ -10,10 +10,10 @@ use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Condvar, Mutex, OnceLock, mpsc};
 
+use serde::{Deserialize, Serialize};
 use tufan_engine::Snapshot;
 use tufan_engine::download::State;
 use tufan_torrent::{Config, Phase, Torrents};
-use serde::{Deserialize, Serialize};
 
 /// What a torrent download keeps in the list (downloads.json). `Eq` is not derived: its live
 /// `up_speed` is an `f64`, and nothing compares a whole spec for equality.
@@ -520,15 +520,17 @@ pub fn with_public_list(torrent: &[u8], list: &[String]) -> Option<(Vec<u8>, usi
     if tufan_torrent::trackers::private(torrent) {
         return None;
     }
-    Some(match tufan_torrent::public_trackers::add_to(torrent, list) {
-        Some(with) => {
-            let added = tufan_torrent::trackers::listed(&with)
-                .len()
-                .saturating_sub(tufan_torrent::trackers::listed(torrent).len());
-            (with, added)
-        }
-        None => (torrent.to_vec(), 0),
-    })
+    Some(
+        match tufan_torrent::public_trackers::add_to(torrent, list) {
+            Some(with) => {
+                let added = tufan_torrent::trackers::listed(&with)
+                    .len()
+                    .saturating_sub(tufan_torrent::trackers::listed(torrent).len());
+                (with, added)
+            }
+            None => (torrent.to_vec(), 0),
+        },
+    )
 }
 
 impl PublicTrackers {
@@ -564,7 +566,10 @@ impl PublicTrackers {
             return;
         };
         if !matches!(parsed.scheme(), "http" | "https")
-            || matches!(crate::settings::own_route(), tufan_engine::Route::Down { .. })
+            || matches!(
+                crate::settings::own_route(),
+                tufan_engine::Route::Down { .. }
+            )
             || self.busy.swap(true, Ordering::SeqCst)
         {
             return;

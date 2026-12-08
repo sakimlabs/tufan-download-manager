@@ -7,9 +7,9 @@
 
 use std::time::{Duration, Instant};
 
+use reqwest::header::{COOKIE, HeaderMap, HeaderValue, REFERER};
 use tufan_engine::{Destination, Download, Error, Options, Request};
 use tufan_labserver::{Config, Faults, LabServer, LogEntry, content, rapidgator};
-use reqwest::header::{COOKIE, HeaderMap, HeaderValue, REFERER};
 use url::Url;
 
 #[path = "support/resume.rs"]

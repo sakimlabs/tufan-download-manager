@@ -553,10 +553,10 @@ fn app() -> eframe::Result {
     if let Some(data) = tufan_ipc::data_dir() {
         tufan_crash::logs::init(&data, tufan_crash::logs::APP);
         tracing::info!(
-                    "Tufan Download Manager {} ({}) starting",
-                    help::VERSION,
-                    help::COMMIT
-                );
+            "Tufan Download Manager {} ({}) starting",
+            help::VERSION,
+            help::COMMIT
+        );
     }
     // View → Font (#1489): the interface's own font and text size, apart from that zoom.
     theme::init_smooth_text(loaded.settings.smooth_text);

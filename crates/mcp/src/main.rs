@@ -13,11 +13,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 println!("tufandownloadmanager-mcp {}", env!("CARGO_PKG_VERSION"))
             }
             _ => println!(
-                            "tufandownloadmanager-mcp: Tufan Download Manager's MCP server, for AI \
+                "tufandownloadmanager-mcp: Tufan Download Manager's MCP server, for AI \
                              assistants. The assistant starts it (no arguments) and talks to it on stdin and \
                              stdout. Setup: \
                              https://sakim.xyz/help/ai-assistants.html"
-                        ),
+            ),
         }
         return Ok(());
     }

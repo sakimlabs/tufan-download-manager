@@ -27,12 +27,12 @@ use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use tufan_engine::browserlike::{self, Connection};
-use tufan_engine::download::{ConnStatus, ConnView, SegmentView};
-use tufan_engine::limiter::Limiter;
 use reqwest::header::{HeaderMap, HeaderValue, RANGE};
 use serde_json::Value;
 use tokio_util::sync::CancellationToken;
+use tufan_engine::browserlike::{self, Connection};
+use tufan_engine::download::{ConnStatus, ConnView, SegmentView};
+use tufan_engine::limiter::Limiter;
 use url::Url;
 
 /// One piece: its address, a part of it (`start`, length) when the playlist names one, and the
@@ -1344,7 +1344,11 @@ mod tests {
 
     /// An HLS playlist's pieces from the lab server, each 96 KiB with the seed 100 + its index
     /// and `faults` of its own, and what they join into.
-    fn lab_playlist(lab: &tufan_labserver::LabServer, n: u64, faults: &str) -> (Vec<Piece>, Vec<u8>) {
+    fn lab_playlist(
+        lab: &tufan_labserver::LabServer,
+        n: u64,
+        faults: &str,
+    ) -> (Vec<Piece>, Vec<u8>) {
         let mut text = "#EXTM3U\n#EXT-X-TARGETDURATION:4\n".to_owned();
         let mut whole = Vec::new();
         for i in 0..n {

@@ -147,17 +147,17 @@ pub struct Command {
     /// choices, `failed`, `list`, `gone`)?
     pub video_poll: Option<String>,
     /// The quality menu: download the choice made there, with the look-up's own selector and
-        /// context (`private` must be the look-up's); answered `started` or `queued`, or
-        /// `use-window` when it can't be (the Download video window then does it).
-        pub video_pick: Option<VideoPick>,
-        /// From the browser's quality menu with "Ask where to save each video" enabled:
-        /// starts a Save As dialog to let the user choose destination folder and filename,
-        /// then downloads the selected quality through Tufan's engine.
-        pub save_as: Option<SaveAs>,
-        /// Poll for the result of a Save As dialog started with `save_as`.
-        pub save_as_poll: Option<String>,
-        /// From that button's menu: never show it on this site (a host name) again.
-        pub panel_hide_site: Option<String>,
+    /// context (`private` must be the look-up's); answered `started` or `queued`, or
+    /// `use-window` when it can't be (the Download video window then does it).
+    pub video_pick: Option<VideoPick>,
+    /// From the browser's quality menu with "Ask where to save each video" enabled:
+    /// starts a Save As dialog to let the user choose destination folder and filename,
+    /// then downloads the selected quality through Tufan's engine.
+    pub save_as: Option<SaveAs>,
+    /// Poll for the result of a Save As dialog started with `save_as`.
+    pub save_as_poll: Option<String>,
+    /// From that button's menu: never show it on this site (a host name) again.
+    pub panel_hide_site: Option<String>,
     /// From that button's "Turn on" (after "Never on <site>"): show it on this site again.
     pub panel_show_site: Option<String>,
     /// With `video_page`, from that button over a video that plays a plain file (no stream, no

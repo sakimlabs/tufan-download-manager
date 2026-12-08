@@ -174,7 +174,6 @@ pub struct Picked {
 pub struct SaveAsSearchData {
     pub address: String,
     pub context: tufan_ipc::Command,
-    pub store_id: Option<String>,
     pub video: Video,
     pub choice: Choice,
     pub info: InfoSlot,
@@ -377,51 +376,50 @@ impl Lookups {
         };
         let s = self.searches.remove(&pick.token)?;
         Some(Picked {
-                    address: s.address,
-                    context: s.context,
-                    video,
-                    choice,
-                    info: s.info,
-                    merge: s.merge,
-                })
-            }
+            address: s.address,
+            context: s.context,
+            video,
+            choice,
+            info: s.info,
+            merge: s.merge,
+        })
+    }
 
-            /// Takes a search for a Save As dialog: validates the token, private and store_id,
-            /// gets the video and choice, removes the search, and returns the data needed
-            /// to start the download after the user selects a destination.
-            pub fn take_for_save_as(
-                &mut self,
-                token: &str,
-                choice_idx: usize,
-                private: bool,
-                store_id: &Option<String>,
-                now: Instant,
-            ) -> Option<SaveAsSearchData> {
-                self.prune(now);
-                let s = self.searches.get(token)?;
-                if s.context.private != private || s.store_id != store(store_id) {
-                    return None;
-                }
-                if choice_idx >= CHOICES {
-                    return None;
-                }
-                let (video, choice) = match &*lock(&s.found) {
-                    Found::Video(v, choices) => (v.clone(), choices.get(choice_idx)?.clone()),
-                    _ => return None,
-                };
-                let s = self.searches.remove(token)?;
-                Some(SaveAsSearchData {
-                    address: s.address,
-                    context: s.context,
-                    store_id: s.store_id,
-                    video,
-                    choice,
-                    info: s.info,
-                    merge: s.merge,
-                })
-            }
+    /// Takes a search for a Save As dialog: validates the token, private and store_id,
+    /// gets the video and choice, removes the search, and returns the data needed
+    /// to start the download after the user selects a destination.
+    pub fn take_for_save_as(
+        &mut self,
+        token: &str,
+        choice_idx: usize,
+        private: bool,
+        store_id: &Option<String>,
+        now: Instant,
+    ) -> Option<SaveAsSearchData> {
+        self.prune(now);
+        let s = self.searches.get(token)?;
+        if s.context.private != private || s.store_id != store(store_id) {
+            return None;
+        }
+        if choice_idx >= CHOICES {
+            return None;
+        }
+        let (video, choice) = match &*lock(&s.found) {
+            Found::Video(v, choices) => (v.clone(), choices.get(choice_idx)?.clone()),
+            _ => return None,
+        };
+        let s = self.searches.remove(token)?;
+        Some(SaveAsSearchData {
+            address: s.address,
+            context: s.context,
+            video,
+            choice,
+            info: s.info,
+            merge: s.merge,
+        })
+    }
 
-            /// Forgets the look-ups past [`TTL`], which keep a page's cookies: on the app's clock too, so
+    /// Forgets the look-ups past [`TTL`], which keep a page's cookies: on the app's clock too, so
     /// with no other look-up coming along.
     pub fn prune(&mut self, now: Instant) {
         self.searches

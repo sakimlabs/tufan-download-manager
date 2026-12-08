@@ -1075,7 +1075,10 @@ impl Programs {
         }
         if state.failed.is_some() {
             // i18n: Helpers: the last update check failed (no network...); MDM checks again later by itself
-            return Some(t("Couldn't check for updates: Tufan Download Manager tries again later").to_owned());
+            return Some(
+                t("Couldn't check for updates: Tufan Download Manager tries again later")
+                    .to_owned(),
+            );
         }
         match &state.latest {
             Some(latest) if tufan_tools::autoupdate::is_newer(latest, &current.version) => {
@@ -1597,11 +1600,11 @@ impl Programs {
                     &[("runtime", &named(r)), ("path", &path_of(r))],
                 ),
                 (Origin::Own, Kind::Node) => {
-                                    let own = crate::i18n::fmt(
-                                        // i18n: Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
-                                        crate::i18n::t("{runtime}, Tufan Download Manager's own copy"),
-                                        &[("runtime", &named(r))],
-                                    );
+                    let own = crate::i18n::fmt(
+                        // i18n: Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
+                        crate::i18n::t("{runtime}, Tufan Download Manager's own copy"),
+                        &[("runtime", &named(r))],
+                    );
                     match &updates {
                         Some(u) => format!("{own} · {u}"),
                         None => own,

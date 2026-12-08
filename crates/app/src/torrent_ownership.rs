@@ -576,8 +576,8 @@ impl Ownership {
         let mut parted = Vec::new();
         let lock = self.lock();
         let _held = lock.lock().unwrap_or_else(|e| e.into_inner());
-        use tufan_torrent::authorized_storage::PreparedFile;
         use std::collections::{HashMap, HashSet};
+        use tufan_torrent::authorized_storage::PreparedFile;
         let mut ledger = self.load(data)?;
         let mut opened = Vec::new();
         let mut later = Vec::new();

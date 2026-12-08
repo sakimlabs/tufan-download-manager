@@ -32,36 +32,47 @@ fn extension_dir() -> Option<PathBuf> {
 /// Extract the extension ZIP if not already extracted.
 fn ensure_extension_extracted() -> Result<PathBuf, String> {
     let dir = extension_dir().ok_or("Could not determine local app data directory")?;
-    std::fs::create_dir_all(&dir).map_err(|e| format!("Failed to create extension directory: {e}"))?;
-    
+    std::fs::create_dir_all(&dir)
+        .map_err(|e| format!("Failed to create extension directory: {e}"))?;
+
     let manifest = dir.join("manifest.json");
     if manifest.exists() {
         return Ok(dir);
     }
-    
+
     // Try to find the ZIP next to the executable
     let exe = std::env::current_exe().map_err(|e| format!("Failed to get executable path: {e}"))?;
     let zip_path = exe.with_file_name(EXTENSION_ZIP);
-    
+
     if !zip_path.exists() {
         // Also check in the source directory for development
-        let dev_zip = PathBuf::from(r"D:\Tufan Download Manager\source	arget\dist").join(EXTENSION_ZIP);
+        let dev_zip =
+            PathBuf::from(r"D:\Tufan Download Manager\source	arget\dist").join(EXTENSION_ZIP);
         if dev_zip.exists() {
-            std::fs::copy(&dev_zip, &zip_path).map_err(|e| format!("Failed to copy extension ZIP: {e}"))?;
+            std::fs::copy(&dev_zip, &zip_path)
+                .map_err(|e| format!("Failed to copy extension ZIP: {e}"))?;
         } else {
-            return Err(format!("Extension ZIP not found at {} or {}", zip_path.display(), dev_zip.display()));
+            return Err(format!(
+                "Extension ZIP not found at {} or {}",
+                zip_path.display(),
+                dev_zip.display()
+            ));
         }
     }
-    
+
     // Extract the ZIP
-    let file = std::fs::File::open(&zip_path).map_err(|e| format!("Failed to open extension ZIP: {e}"))?;
-    let mut archive = zip::ZipArchive::new(file).map_err(|e| format!("Failed to read extension ZIP: {e}"))?;
-    archive.extract(&dir).map_err(|e| format!("Failed to extract extension ZIP: {e}"))?;
-    
+    let file =
+        std::fs::File::open(&zip_path).map_err(|e| format!("Failed to open extension ZIP: {e}"))?;
+    let mut archive =
+        zip::ZipArchive::new(file).map_err(|e| format!("Failed to read extension ZIP: {e}"))?;
+    archive
+        .extract(&dir)
+        .map_err(|e| format!("Failed to extract extension ZIP: {e}"))?;
+
     if !manifest.exists() {
         return Err("Extracted extension missing manifest.json".into());
     }
-    
+
     Ok(dir)
 }
 /// Open the browser's extension management page.
@@ -247,10 +258,10 @@ impl Extension {
         let mut open_steps = false;
         let outcome = window(
             ctx,
-                        "extension",
-                        // i18n: title of the window that offers the browser extension
-                        "Add Tufan Download Manager to your browser",
-                        [W, h + extra],
+            "extension",
+            // i18n: title of the window that offers the browser extension
+            "Add Tufan Download Manager to your browser",
+            [W, h + extra],
             false,
             winui::BG(),
             |ui, o| {
@@ -299,39 +310,35 @@ impl Extension {
         // The fallback, when a store can't be used (a managed browser, a store turned off): the
         // tutorial, which adds it by hand.
         by_hand(ui, &p, o.x + 18.0, o.y + y + 17.0);
-        
+
         // "Open Tufan Extension Folder" button (only for Chromium browsers, when not connected)
-        let mut folder_btn_x = 18.0;
-        if !connected {
-            if let Some(dir) = extension_dir() {
-                if dir.exists() && dir.join("manifest.json").exists() {
-                    let folder_btn = winui::button(
-                        ui,
-                        r(o, folder_btn_x, y, 180.0, 25.0),
-                        "Open Extension Folder",
-                        ButtonKind::Normal,
-                        false,
-                        None,
-                    );
-                    if folder_btn.clicked() {
-                        #[cfg(windows)]
-                        {
-                            let _ = std::process::Command::new("explorer")
-                                .arg(&dir)
-                                .spawn();
-                        }
-                        #[cfg(unix)]
-                        {
-                            let _ = std::process::Command::new("xdg-open")
-                                .arg(&dir)
-                                .spawn();
-                        }
-                    }
-                    // folder_btn_x += 186.0; // button width + gap (not used)
+        let folder_btn_x = 18.0;
+        if !connected
+            && let Some(dir) = extension_dir()
+            && dir.exists()
+            && dir.join("manifest.json").exists()
+        {
+            let folder_btn = winui::button(
+                ui,
+                r(o, folder_btn_x, y, 180.0, 25.0),
+                "Open Extension Folder",
+                ButtonKind::Normal,
+                false,
+                None,
+            );
+            if folder_btn.clicked() {
+                #[cfg(windows)]
+                {
+                    let _ = std::process::Command::new("explorer").arg(&dir).spawn();
+                }
+                #[cfg(unix)]
+                {
+                    let _ = std::process::Command::new("xdg-open").arg(&dir).spawn();
                 }
             }
+            // folder_btn_x += 186.0; // button width + gap (not used)
         }
-        
+
         // As wide as their labels in this language (#192), Don't ask again only while no
         // extension has reached MDM.
         let row: Vec<(&str, f32)> = if connected {
@@ -535,7 +542,8 @@ impl Extension {
                 // Local manual installation workflow for Chromium browsers
                 if is_gecko(name) {
                     // Firefox: open the tutorial page for manual installation
-                    let url = crate::help::page_url(tufan_ipc::extension::GUIDE_DOC, crate::i18n::code());
+                    let url =
+                        crate::help::page_url(tufan_ipc::extension::GUIDE_DOC, crate::i18n::code());
                     match program {
                         #[cfg(windows)]
                         Some(program) => crate::win32::open_in(program, &url),
@@ -577,8 +585,11 @@ impl Extension {
                                 "extension-install-error",
                                 // i18n: error when extension ZIP cannot be found or extracted
                                 "Extension Installation Failed",
-                                &format!("Could not prepare the Tufan browser extension:
-{}", e),
+                                &format!(
+                                    "Could not prepare the Tufan browser extension:
+{}",
+                                    e
+                                ),
                             );
                         }
                     }
@@ -841,7 +852,7 @@ const STEPS: [&str; 8] = [
     // i18n: step 7 of turning on the Safari extension; the quoted tab name is what Safari's settings show in this language: use Apple's own word for it, or keep the English name when unsure
     "Switch to the \"Extensions\" tab (the puzzle piece).",
     // i18n: step 8 of turning on the Safari extension
-        "Turn on \"Tufan Download Manager\" and allow it on all websites.",
+    "Turn on \"Tufan Download Manager\" and allow it on all websites.",
 ];
 
 /// The browsers whose extension reached the app, by Options' names.
@@ -1604,13 +1615,13 @@ mod tests {
         let unknown = refused_line(&Refused::default());
         println!("{line}\n{unknown}\n{}", refused_how());
         assert_eq!(
-                    line,
-                    "macOS keeps Tufan Download Manager out of Google Chrome's folder."
-                );
-                assert_eq!(
-                    unknown,
-                    "macOS keeps Tufan Download Manager out of a browser's folder."
-                );
+            line,
+            "macOS keeps Tufan Download Manager out of Google Chrome's folder."
+        );
+        assert_eq!(
+            unknown,
+            "macOS keeps Tufan Download Manager out of a browser's folder."
+        );
         assert!(refused_how().contains("Privacy & Security → Full Disk Access"));
         let check = refused_check(&chrome);
         assert!(!check.ok && check.why == Some("not-installed") && check.how.is_some());

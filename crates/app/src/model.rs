@@ -3,9 +3,9 @@
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
+use serde::{Deserialize, Serialize};
 use tufan_engine::Download;
 use tufan_engine::download::State;
-use serde::{Deserialize, Serialize};
 use url::Url;
 
 /// IDM's default file categories (notes/research/idm-ui-and-integration.md, notes/UI.md), our
@@ -1367,10 +1367,10 @@ impl PrivateMark {
         match self {
             // i18n: tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and MDM's list keeps it after a restart (Options → General → Keep private-window downloads in the list)
             PrivateMark::Kept => crate::i18n::t("From a private window: kept in the list"),
-                        // i18n: tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and it is in memory only, gone from the list when Tufan Download Manager closes
-                        PrivateMark::MemoryOnly => crate::i18n::t(
-                            "From a private window: in memory only, gone from the list when Tufan Download Manager closes",
-                        ),
+            // i18n: tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and it is in memory only, gone from the list when Tufan Download Manager closes
+            PrivateMark::MemoryOnly => crate::i18n::t(
+                "From a private window: in memory only, gone from the list when Tufan Download Manager closes",
+            ),
         }
     }
 }
@@ -1868,7 +1868,8 @@ impl Item {
         self.status == Status::Error
             && self.live.is_none()
             && self.snap.as_ref().is_some_and(|s| {
-                s.state == State::Failed && matches!(s.failure, Some(tufan_engine::Error::GotWebPage))
+                s.state == State::Failed
+                    && matches!(s.failure, Some(tufan_engine::Error::GotWebPage))
             })
     }
 

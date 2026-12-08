@@ -5,12 +5,12 @@
 
 use std::sync::Arc;
 
-use tufan_ipc::Command;
-use tufan_ipc::api::{API_OFF as API_OFF_CODE, ErrorAnswer, ListAnswer};
 use rmcp::handler::server::{router::tool::ToolRouter, wrapper::Parameters};
 use rmcp::{ServerHandler, tool, tool_handler, tool_router};
 use schemars::JsonSchema;
 use serde::Deserialize;
+use tufan_ipc::Command;
+use tufan_ipc::api::{API_OFF as API_OFF_CODE, ErrorAnswer, ListAnswer};
 
 /// How a tool reaches the app: [`tufan_ipc::request`] in the program, a stand-in in tests.
 pub type Ask = Arc<dyn Fn(&Command) -> Result<String, String> + Send + Sync>;
@@ -18,7 +18,8 @@ pub type Ask = Arc<dyn Fn(&Command) -> Result<String, String> + Send + Sync>;
 /// Downloads listed when the assistant doesn't say how many.
 const DEFAULT_LIMIT: usize = 100;
 
-const NOT_RUNNING: &str = "Tufan Download Manager isn't running. Ask the user to start it, then try again.";
+const NOT_RUNNING: &str =
+    "Tufan Download Manager isn't running. Ask the user to start it, then try again.";
 const API_OFF: &str = "Tufan Download Manager's automation API is off. Ask the user to turn it on once with `tufandownloadmanager-cli api on` (it stays on), then try again.";
 
 const INSTRUCTIONS: &str = "Controls Tufan Download Manager, the download manager running on this computer. list_downloads shows its downloads with their ids (and optional id, status, category, queue, or search filtering); pause_downloads, resume_downloads and remove_downloads act on those ids; add_download adds an address (http, https, ftp, ftps or a magnet link); start_queue starts a download queue (the main queue by default, or by name); stop_queue stops a download queue (the main queue by default, or by name). Listing and acting on downloads, stopping a queue, and starting a named queue need the app's automation API, which the user turns on with `tufandownloadmanager-cli api on`. Sizes, free space and speeds are in bytes and bytes per second.";
@@ -134,7 +135,7 @@ impl Server {
 #[tool_router]
 impl Server {
     #[tool(
-description = "Lists Tufan Download Manager's downloads, newest first: id, file, url, path, status (Queued, Downloading, Stopped, Complete or Error), category, size and downloaded (bytes; size null while unknown), speed (bytes per second), when it was added and, for a failed one, why (error); with the total speed, free disk space (bytes, null when unknown), available queues and categories, and how many match.",
+        description = "Lists Tufan Download Manager's downloads, newest first: id, file, url, path, status (Queued, Downloading, Stopped, Complete or Error), category, size and downloaded (bytes; size null while unknown), speed (bytes per second), when it was added and, for a failed one, why (error); with the total speed, free disk space (bytes, null when unknown), available queues and categories, and how many match.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn list_downloads(
@@ -151,7 +152,7 @@ description = "Lists Tufan Download Manager's downloads, newest first: id, file,
     }
 
     #[tool(
-description = "Adds a download to Tufan Download Manager and starts it (or only queues it, with later). If the list already has the address, the app asks the user what to do.",
+        description = "Adds a download to Tufan Download Manager and starts it (or only queues it, with later). If the list already has the address, the app asks the user what to do.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -198,7 +199,7 @@ description = "Adds a download to Tufan Download Manager and starts it (or only 
     }
 
     #[tool(
-description = "Pauses running downloads by id. Answers {\"done\": [ids], \"skipped\": [{\"id\", \"why\"}]}.",
+        description = "Pauses running downloads by id. Answers {\"done\": [ids], \"skipped\": [{\"id\", \"why\"}]}.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -213,7 +214,7 @@ description = "Pauses running downloads by id. Answers {\"done\": [ids], \"skipp
     }
 
     #[tool(
-description = "Starts or resumes stopped, queued or failed downloads by id. Answers {\"done\": [ids], \"skipped\": [{\"id\", \"why\"}]}.",
+        description = "Starts or resumes stopped, queued or failed downloads by id. Answers {\"done\": [ids], \"skipped\": [{\"id\", \"why\"}]}.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -228,7 +229,7 @@ description = "Starts or resumes stopped, queued or failed downloads by id. Answ
     }
 
     #[tool(
-description = "Removes downloads from Tufan Download Manager's list by id, keeping their files, or deleting them from the disk too with delete_files. A running download must be paused first. Answers {\"done\": [ids], \"skipped\": [{\"id\", \"why\"}]}.",
+        description = "Removes downloads from Tufan Download Manager's list by id, keeping their files, or deleting them from the disk too with delete_files. A running download must be paused first. Answers {\"done\": [ids], \"skipped\": [{\"id\", \"why\"}]}.",
         annotations(
             read_only_hint = false,
             destructive_hint = true,
@@ -248,7 +249,7 @@ description = "Removes downloads from Tufan Download Manager's list by id, keepi
     }
 
     #[tool(
-description = "Starts Tufan Download Manager's download queue (starts the main queue if omitted, or a queue by name).",
+        description = "Starts Tufan Download Manager's download queue (starts the main queue if omitted, or a queue by name).",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -279,7 +280,7 @@ description = "Starts Tufan Download Manager's download queue (starts the main q
     }
 
     #[tool(
-description = "Stops Tufan Download Manager's download queue (stops the main queue if omitted, or a queue by name).",
+        description = "Stops Tufan Download Manager's download queue (stops the main queue if omitted, or a queue by name).",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -335,9 +336,7 @@ fn explain(answer: Result<String, String>) -> Result<String, String> {
             );
         }
         "gone" => {
-            return Err(
-                "Tufan Download Manager is closing; try again once it has started.".into(),
-            );
+            return Err("Tufan Download Manager is closing; try again once it has started.".into());
         }
         // The channel itself, not an answer: more connections than it takes at once, or a
         // request over its line limit. Neither is a success.

@@ -4014,7 +4014,9 @@ impl OptionsDialog {
                 if let Some(name) = &paired {
                     let line = crate::i18n::fmt(
                         // i18n: Options → Remote → Pair a device: done; {device} = the name it was given
-                        crate::i18n::t("{device} is paired. It can control Tufan Download Manager now."),
+                        crate::i18n::t(
+                            "{device} is paired. It can control Tufan Download Manager now.",
+                        ),
                         &[("device", &crate::i18n::isolate(name))],
                     );
                     winui::paragraph(
@@ -4878,7 +4880,9 @@ impl OptionsDialog {
                             // i18n: Allowed certificates table: short reason label
                             tufan_engine::CertProblem::Expired => crate::i18n::t("Expired"),
                             // i18n: Allowed certificates table: short reason label
-                            tufan_engine::CertProblem::NotYetValid => crate::i18n::t("Not yet valid"),
+                            tufan_engine::CertProblem::NotYetValid => {
+                                crate::i18n::t("Not yet valid")
+                            }
                             // i18n: Allowed certificates table: short reason label
                             tufan_engine::CertProblem::Untrusted => crate::i18n::t("Not trusted"),
                             // i18n: Allowed certificates table: short reason label
@@ -6663,7 +6667,8 @@ fn snooze_line(ui: &mut Ui, p: &egui::Painter, o: Pos2, until: crate::finish::Un
         }
         crate::finish::Until::Restart => {
             // i18n: Options, Downloads, under "Show download complete dialog": snoozed with "Until Tufan Download Manager restarts"
-            crate::i18n::t("Download complete is snoozed until Tufan Download Manager restarts").to_owned()
+            crate::i18n::t("Download complete is snoozed until Tufan Download Manager restarts")
+                .to_owned()
         }
     };
     // i18n: link after "Download complete is snoozed until 14:30": ends the snooze now

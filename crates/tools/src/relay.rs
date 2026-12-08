@@ -22,10 +22,10 @@ use std::net::{Ipv4Addr, SocketAddr};
 use std::sync::Arc;
 use std::time::Duration;
 
-use tufan_engine::{DnsChoice, Route};
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::watch;
+use tufan_engine::{DnsChoice, Route};
 
 /// A request's or a response's head may be at most this long.
 const HEAD_MAX: usize = 64 * 1024;
@@ -197,7 +197,8 @@ async fn open(route: &Route, dns: &DnsChoice, host: &str, port: u16) -> Result<T
     let mut why = format!("{host} has no address");
     for ip in ips {
         let addr = SocketAddr::new(ip, port);
-        match tokio::time::timeout(CONNECT_TIME, tufan_engine::net::tcp_connect(route, addr)).await {
+        match tokio::time::timeout(CONNECT_TIME, tufan_engine::net::tcp_connect(route, addr)).await
+        {
             Ok(Ok(s)) => return Ok(s),
             Ok(Err(e)) => why = e.to_string(),
             Err(_) => why = format!("{addr} didn't answer"),

@@ -8,9 +8,9 @@ use std::time::{Duration, Instant};
 
 use base64::Engine as _;
 use egui::{Pos2, Ui, pos2};
+use reqwest::header::{AUTHORIZATION, HeaderMap, HeaderValue};
 use tufan_engine::state::state_path;
 use tufan_engine::{Destination, Download, Options, Request};
-use reqwest::header::{AUTHORIZATION, HeaderMap, HeaderValue};
 
 use crate::chrome::{
     self, IconKey, MenuBarEvent, MenuEntry, MenuKind, PopupResult, ShellIcons, ToolbarEvent,
@@ -27,8 +27,7 @@ use crate::store;
 use crate::videolookup::{Picked, SaveAsSearchData};
 use crate::winui;
 use tufan_ipc as ipc;
-use tufan_tools::resolve::{Choice, Video, is_audio};
-use tufan_tools::video::InfoSlot;
+use tufan_tools::resolve::is_audio;
 
 /// A node of the Categories tree, what the list shows (saved: the last one comes back).
 #[derive(Clone, Copy, PartialEq, Eq, Debug, serde::Serialize, serde::Deserialize)]
@@ -54,16 +53,6 @@ enum Pending {
 
 /// A pending Save As dialog request from the browser's quality menu.
 struct SaveAsRequest {
-    /// The look-up's token.
-    token: String,
-    /// The choice's place in the look-up's `choices`.
-    choice: usize,
-    /// The cookie store the choice was made in.
-    store_id: Option<String>,
-    /// The video title for the default filename.
-    title: String,
-    /// The selected quality's file extension.
-    ext: String,
     /// Whether it's audio-only.
     audio_only: bool,
     /// The SaveAsPlace dialog state.
@@ -502,18 +491,18 @@ enum Cmd {
     ReportProblem,
     CheckUpdates,
     About,
-        TellFriend,
-        /// Help → Support Tufan Download Manager: the creator's GitHub Sponsors page in the browser.
-        Support,
-        Exit,
+    TellFriend,
+    /// Help → Support Tufan Download Manager: the creator's GitHub Sponsors page in the browser.
+    Support,
+    Exit,
     Stop,
     Remove,
     /// Shift+Delete: Remove with "Also delete the files from disk" ticked.
     RemoveWithFiles,
     Resume,
-        StopAll,
-        ResumeAll,
-        DeleteCompleted,
+    StopAll,
+    ResumeAll,
+    DeleteCompleted,
     /// Start / stop a queue (index into `App::queues`).
     StartQueue(usize),
     StopQueue(usize),
@@ -1584,10 +1573,10 @@ pub struct App {
     batch: Option<crate::batch::Batch>,
     video_dlg: Option<crate::videodlg::VideoDialog>,
     /// The browser's quality menu's look-ups (videolookup.rs).
-        lookups: crate::videolookup::Lookups,
-        /// Pending Save As dialogs from the browser's quality menu with "Ask where to save each video" enabled.
-        save_as_requests: std::collections::HashMap<String, SaveAsRequest>,
-        /// Download a gallery (#58).
+    lookups: crate::videolookup::Lookups,
+    /// Pending Save As dialogs from the browser's quality menu with "Ask where to save each video" enabled.
+    save_as_requests: std::collections::HashMap<String, SaveAsRequest>,
+    /// Download a gallery (#58).
     gallery_dlg: Option<crate::gallerydlg::GalleryDialog>,
     torrent_dlg: Option<crate::torrentdlg::TorrentDialog>,
     /// Magnet links and .torrents handed over while Add torrent was open (#507), oldest first:
@@ -2447,8 +2436,8 @@ impl App {
             batch: None,
             video_dlg: None,
             lookups: Default::default(),
-                        save_as_requests: Default::default(),
-                        gallery_dlg: None,
+            save_as_requests: Default::default(),
+            gallery_dlg: None,
             torrent_dlg: None,
             torrent_waiting: Default::default(),
             torrent_closed: false,
@@ -3372,7 +3361,8 @@ impl App {
             let before = std::mem::replace(&mut self.route, route.clone());
             self.route_changed(&before);
         }
-        if matches!(self.route, tufan_engine::Route::Down { .. }) || self.adapter_paused.is_empty() {
+        if matches!(self.route, tufan_engine::Route::Down { .. }) || self.adapter_paused.is_empty()
+        {
             return;
         }
         // Started again once their jobs have ended.
@@ -5096,31 +5086,36 @@ impl App {
     }
 
     /// Stop All: everything stops, the queues too (#1164), and nothing starts again by itself.
-        /// A running queue's downloads stop with it (not by hand), so starting it again, or its
-        /// schedule, goes on with them.
-        fn stop_all(&mut self) {
-            let live = self.items.iter().filter(|i| i.live.is_some()).map(|i| i.id);
-            let (queues, ids) = stop_all_plan(&self.queues, live, self.restarts_pending());
-            for q in queues {
-                self.stop_queue(q);
-            }
-            for id in ids {
-                self.stop_by_hand(id);
-            }
+    /// A running queue's downloads stop with it (not by hand), so starting it again, or its
+    /// schedule, goes on with them.
+    fn stop_all(&mut self) {
+        let live = self.items.iter().filter(|i| i.live.is_some()).map(|i| i.id);
+        let (queues, ids) = stop_all_plan(&self.queues, live, self.restarts_pending());
+        for q in queues {
+            self.stop_queue(q);
         }
+        for id in ids {
+            self.stop_by_hand(id);
+        }
+    }
 
-        /// Resume All: all paused downloads resume (queues and individual).
-        fn resume_all(&mut self) {
-            let ids: Vec<u64> = self.items.iter().filter(|i| i.can_start()).map(|i| i.id).collect();
-            for id in ids {
-                self.start(id, true);
-            }
+    /// Resume All: all paused downloads resume (queues and individual).
+    fn resume_all(&mut self) {
+        let ids: Vec<u64> = self
+            .items
+            .iter()
+            .filter(|i| i.can_start())
+            .map(|i| i.id)
+            .collect();
+        for id in ids {
+            self.start(id, true);
         }
+    }
 
-        /// Take a download off the list; its files stay.
-        fn delete(&mut self, id: u64) {
-            self.remove_downloads(&[id], false);
-        }
+    /// Take a download off the list; its files stay.
+    fn delete(&mut self, id: u64) {
+        self.remove_downloads(&[id], false);
+    }
 
     /// Take downloads off the list (not while they run; see [`Self::take_off_list`]). When
     /// the selection goes with them, the row that comes after them is selected, as in Explorer,
@@ -5735,10 +5730,10 @@ impl App {
                 TrayCmd::Batch => Cmd::Batch,
                 TrayCmd::BatchClipboard => Cmd::BatchClipboard,
                 TrayCmd::LimiterOn => Cmd::LimiterOn,
-                                TrayCmd::LimiterOff => Cmd::LimiterOff,
-                                TrayCmd::PauseAll => Cmd::StopAll,
-                                TrayCmd::ResumeAll => Cmd::ResumeAll,
-                                TrayCmd::Scheduler => Cmd::Scheduler,
+                TrayCmd::LimiterOff => Cmd::LimiterOff,
+                TrayCmd::PauseAll => Cmd::StopAll,
+                TrayCmd::ResumeAll => Cmd::ResumeAll,
+                TrayCmd::Scheduler => Cmd::Scheduler,
                 TrayCmd::StartQueue => Cmd::StartQueue(0),
                 TrayCmd::StopQueue => Cmd::StopQueue(0),
                 TrayCmd::Options => Cmd::Options,
@@ -6725,7 +6720,10 @@ impl App {
     /// Download video from a page, opened for a page (looked up at once) or from the menu: Save
     /// to is the Video category's folder, the Music category's while a sound-only choice is
     /// chosen (#611; not when the user deleted Music).
-    fn video_dialog(&self, page: Option<(&str, tufan_ipc::Command)>) -> crate::videodlg::VideoDialog {
+    fn video_dialog(
+        &self,
+        page: Option<(&str, tufan_ipc::Command)>,
+    ) -> crate::videodlg::VideoDialog {
         let dir = self.settings.save_dir(Category::Video, &self.downloads);
         let music = (!Category::Music.deleted())
             .then(|| self.settings.save_dir(Category::Music, &self.downloads));
@@ -6824,34 +6822,34 @@ impl App {
     /// where it is, the download's progress window opens (Options' "only add to the queue":
     /// into the main queue instead, with no queue panel either).
     fn quality_menu(&mut self, cmd: &ipc::Command) -> ipc::api::VideoLookupAnswer {
-            use ipc::api::{VideoLookupAnswer, lookup};
-            if menu_needs_window(cmd, self.headless) {
-                return VideoLookupAnswer::of(lookup::USE_WINDOW);
-            }
-            let now = Instant::now();
-            if let Some(ask) = &cmd.video_lookup {
-                let Some(tool) = tufan_tools::tools_dir()
-                    .as_deref()
-                    .and_then(tufan_tools::installed)
-                else {
-                    return VideoLookupAnswer::failed(lookup::NO_YTDLP, None);
-                };
-                return self.lookups.start(ask, cmd, tool.exe, self.rt.clone(), now);
-            }
-            if let Some(token) = &cmd.video_poll {
-                return self.lookups.poll(token, now);
-            }
-            // Handle Save As dialog start.
-            if let Some(save_as) = &cmd.save_as {
-                return self.handle_save_as(save_as, cmd, now);
-            }
-            // Handle Save As dialog poll.
-            if let Some(token) = &cmd.save_as_poll {
-                return self.handle_save_as_poll(token, now);
-            }
-            let Some(pick) = &cmd.video_pick else {
-                return VideoLookupAnswer::of(lookup::USE_WINDOW);
+        use ipc::api::{VideoLookupAnswer, lookup};
+        if menu_needs_window(cmd, self.headless) {
+            return VideoLookupAnswer::of(lookup::USE_WINDOW);
+        }
+        let now = Instant::now();
+        if let Some(ask) = &cmd.video_lookup {
+            let Some(tool) = tufan_tools::tools_dir()
+                .as_deref()
+                .and_then(tufan_tools::installed)
+            else {
+                return VideoLookupAnswer::failed(lookup::NO_YTDLP, None);
             };
+            return self.lookups.start(ask, cmd, tool.exe, self.rt.clone(), now);
+        }
+        if let Some(token) = &cmd.video_poll {
+            return self.lookups.poll(token, now);
+        }
+        // Handle Save As dialog start.
+        if let Some(save_as) = &cmd.save_as {
+            return self.handle_save_as(save_as, cmd, now);
+        }
+        // Handle Save As dialog poll.
+        if let Some(token) = &cmd.save_as_poll {
+            return self.handle_save_as_poll(token, now);
+        }
+        let Some(pick) = &cmd.video_pick else {
+            return VideoLookupAnswer::of(lookup::USE_WINDOW);
+        };
         let folder = self.settings.save_dir(Category::Video, &self.downloads);
         // A sound-only choice saves in Music, as in the Download video window (#611).
         let music = (!Category::Music.deleted())
@@ -6876,146 +6874,147 @@ impl App {
                 let _ = std::fs::create_dir_all(dir);
             });
         }
-                // Already in the list in this quality: Options' "If a duplicate download link is added".
+        // Already in the list in this quality: Options' "If a duplicate download link is added".
+        let step = self.add_video_checked(add, true);
+        VideoLookupAnswer::of(menu_answer(step, start_now))
+    }
+
+    /// Handle a Save As request from the browser's quality menu.
+    /// Starts the SaveAsPlace dialog and returns a PENDING answer.
+    fn handle_save_as(
+        &mut self,
+        save_as: &ipc::SaveAs,
+        cmd: &ipc::Command,
+        now: Instant,
+    ) -> ipc::api::VideoLookupAnswer {
+        use ipc::api::{VideoLookupAnswer, lookup};
+
+        // Take the search data for Save As from lookups.
+        let Some(search_data) = self.lookups.take_for_save_as(
+            &save_as.token,
+            save_as.choice,
+            cmd.private,
+            &save_as.store_id,
+            now,
+        ) else {
+            return VideoLookupAnswer::of(lookup::GONE);
+        };
+
+        // Determine if audio-only and get the file extension.
+        let audio_only = is_audio(&search_data.choice);
+        let ext = search_data.choice.ext.clone();
+
+        // Sanitize the video title for use as a filename.
+        let sanitized_title = tufan_engine::naming::sanitize(
+            search_data
+                .context
+                .video_title
+                .as_deref()
+                .unwrap_or(&search_data.video.title),
+        );
+        let default_name = format!("{}.{}", sanitized_title, ext);
+
+        // Get the initial folder (Video or Music category).
+        let folder = if audio_only && !Category::Music.deleted() {
+            self.settings.save_dir(Category::Music, &self.downloads)
+        } else {
+            self.settings.save_dir(Category::Video, &self.downloads)
+        };
+
+        // Create the SaveAsPlace dialog.
+        let mut save_as_dialog = crate::dialogs::SaveAsPlace::new(Some(&self.ui_ctx));
+        let save_as_path = save_as_dialog.name_in(&folder, &default_name);
+
+        // Store the pending SaveAs request.
+        let request = SaveAsRequest {
+            audio_only,
+            save_as: save_as_dialog,
+            save_as_path,
+            lookup: search_data,
+        };
+        self.save_as_requests.insert(save_as.token.clone(), request);
+
+        // Return PENDING - the extension will poll with save_as_poll.
+        VideoLookupAnswer::pending(&save_as.token)
+    }
+
+    /// Poll for the result of a Save As dialog.
+    fn handle_save_as_poll(&mut self, token: &str, _now: Instant) -> ipc::api::VideoLookupAnswer {
+        use ipc::api::{VideoLookupAnswer, lookup};
+
+        let Some(request) = self.save_as_requests.get_mut(token) else {
+            return VideoLookupAnswer::of(lookup::GONE);
+        };
+
+        // Follow the SaveAsPlace dialog to see if the user has selected a path.
+        match request.save_as.follow(&mut request.save_as_path) {
+            Some(true) => {
+                // User selected a path - start the download with the chosen destination.
+                let dest = PathBuf::from(&request.save_as_path);
+                let lookup = &request.lookup;
+
+                // Create the video add with the selected destination.
+                let folder = dest
+                    .parent()
+                    .map(std::path::Path::to_path_buf)
+                    .unwrap_or_default();
+                let music = if request.audio_only && !Category::Music.deleted() {
+                    Some(self.settings.save_dir(Category::Music, &self.downloads))
+                } else {
+                    None
+                };
+                let start_now = !self.settings.only_add_to_queue;
+
+                let add = crate::videolookup::video_add(
+                    Picked {
+                        address: lookup.address.clone(),
+                        context: lookup.context.clone(),
+                        video: lookup.video.clone(),
+                        choice: lookup.choice.clone(),
+                        info: lookup.info.clone(),
+                        merge: lookup.merge,
+                    },
+                    &folder,
+                    music.as_deref(),
+                    start_now,
+                    &self.settings.video_subs,
+                )
+                .map(|mut add| {
+                    // Override the destination with the user-selected path.
+                    add.dest = dest;
+                    add
+                });
+
+                let Some(add) = add else {
+                    self.save_as_requests.remove(token);
+                    return VideoLookupAnswer::of(lookup::USE_WINDOW);
+                };
+
+                // Create the destination folder if it doesn't exist.
+                if let Some(dir) = add.dest.parent().map(std::path::Path::to_path_buf) {
+                    crate::launch::spawn("video folder", move || {
+                        let _ = std::fs::create_dir_all(dir);
+                    });
+                }
+
+                // Add the download to the queue.
                 let step = self.add_video_checked(add, true);
+                self.save_as_requests.remove(token);
                 VideoLookupAnswer::of(menu_answer(step, start_now))
             }
-
-            /// Handle a Save As request from the browser's quality menu.
-            /// Starts the SaveAsPlace dialog and returns a PENDING answer.
-            fn handle_save_as(
-                &mut self,
-                save_as: &ipc::SaveAs,
-                cmd: &ipc::Command,
-                now: Instant,
-            ) -> ipc::api::VideoLookupAnswer {
-                            use ipc::api::{VideoLookupAnswer, lookup};
-
-                            // Take the search data for Save As from lookups.
-                            let Some(search_data) = self.lookups.take_for_save_as(
-                                &save_as.token,
-                                save_as.choice,
-                                cmd.private,
-                                &save_as.store_id,
-                                now,
-                            ) else {
-                                return VideoLookupAnswer::of(lookup::GONE);
-                            };
-
-                            // Determine if audio-only and get the file extension.
-                            let audio_only = is_audio(&search_data.choice);
-                            let ext = search_data.choice.ext.clone();
-
-                // Sanitize the video title for use as a filename.
-                let sanitized_title = tufan_engine::naming::sanitize(&search_data.context.video_title.as_deref().unwrap_or(&search_data.video.title));
-                let default_name = format!("{}.{}", sanitized_title, ext);
-
-                // Get the initial folder (Video or Music category).
-                let folder = if audio_only && !Category::Music.deleted() {
-                    self.settings.save_dir(Category::Music, &self.downloads)
-                } else {
-                    self.settings.save_dir(Category::Video, &self.downloads)
-                };
-
-                // Create the SaveAsPlace dialog.
-                let mut save_as_dialog = crate::dialogs::SaveAsPlace::new(Some(&self.ui_ctx));
-                let save_as_path = save_as_dialog.name_in(&folder, &default_name);
-
-                // Store the pending SaveAs request.
-                let request = SaveAsRequest {
-                    token: save_as.token.clone(),
-                    choice: save_as.choice,
-                    store_id: save_as.store_id.clone(),
-                    title: search_data.context.video_title.as_deref().unwrap_or("video").to_string(),
-                    ext,
-                    audio_only,
-                    save_as: save_as_dialog,
-                    save_as_path,
-                    lookup: search_data,
-                };
-                self.save_as_requests.insert(save_as.token.clone(), request);
-
-                // Return PENDING - the extension will poll with save_as_poll.
-                VideoLookupAnswer::pending(&save_as.token)
+            Some(false) => {
+                // User cancelled the dialog.
+                self.save_as_requests.remove(token);
+                VideoLookupAnswer::of(lookup::CANCELLED)
             }
-
-            /// Poll for the result of a Save As dialog.
-            fn handle_save_as_poll(
-                &mut self,
-                token: &str,
-                now: Instant,
-            ) -> ipc::api::VideoLookupAnswer {
-                use ipc::api::{VideoLookupAnswer, lookup};
-
-                let Some(request) = self.save_as_requests.get_mut(token) else {
-                    return VideoLookupAnswer::of(lookup::GONE);
-                };
-
-                // Follow the SaveAsPlace dialog to see if the user has selected a path.
-                match request.save_as.follow(&mut request.save_as_path) {
-                    Some(true) => {
-                        // User selected a path - start the download with the chosen destination.
-                        let dest = PathBuf::from(&request.save_as_path);
-                        let lookup = &request.lookup;
-
-                        // Create the video add with the selected destination.
-                        let folder = dest.parent().map(std::path::Path::to_path_buf).unwrap_or_default();
-                        let music = if request.audio_only && !Category::Music.deleted() {
-                            Some(self.settings.save_dir(Category::Music, &self.downloads))
-                        } else {
-                            None
-                        };
-                        let start_now = !self.settings.only_add_to_queue;
-
-                        let add = crate::videolookup::video_add(
-                            Picked {
-                                address: lookup.address.clone(),
-                                context: lookup.context.clone(),
-                                video: lookup.video.clone(),
-                                choice: lookup.choice.clone(),
-                                info: lookup.info.clone(),
-                                merge: lookup.merge,
-                            },
-                            &folder,
-                            music.as_deref(),
-                            start_now,
-                            &self.settings.video_subs,
-                        ).and_then(|mut add| {
-                            // Override the destination with the user-selected path.
-                            add.dest = dest;
-                            Some(add)
-                        });
-
-                        let Some(add) = add else {
-                            self.save_as_requests.remove(token);
-                            return VideoLookupAnswer::of(lookup::USE_WINDOW);
-                        };
-
-                        // Create the destination folder if it doesn't exist.
-                        if let Some(dir) = add.dest.parent().map(std::path::Path::to_path_buf) {
-                            crate::launch::spawn("video folder", move || {
-                                let _ = std::fs::create_dir_all(dir);
-                            });
-                        }
-
-                        // Add the download to the queue.
-                        let step = self.add_video_checked(add, true);
-                        self.save_as_requests.remove(token);
-                        VideoLookupAnswer::of(menu_answer(step, start_now))
-                    }
-                    Some(false) => {
-                        // User cancelled the dialog.
-                        self.save_as_requests.remove(token);
-                        VideoLookupAnswer::of(lookup::CANCELLED)
-                    }
-                    None => {
-                        // Dialog still open - return PENDING.
-                        VideoLookupAnswer::pending(token)
-                    }
-                }
+            None => {
+                // Dialog still open - return PENDING.
+                VideoLookupAnswer::pending(token)
             }
+        }
+    }
 
-            /// A playlist's videos (#69), one download each, into its folder: names picked apart from
+    /// A playlist's videos (#69), one download each, into its folder: names picked apart from
     /// one another and from the other downloads there (naming::Stems), added at once and saved
     /// once, then queued (Download Now starts the main queue, so its "N at the same time"
     /// applies). The folder isn't read here, on the window's thread (a sleeping drive or a
@@ -7198,9 +7197,9 @@ impl App {
                 item.error = Some(match e {
                     // Its files would pass the path limits (#1102): said in the interface's
                     // language, with the video's path.
-                    tufan_tools::proc::ProcError::PathTooLong(_) => {
-                        crate::errors::describe(&tufan_engine::Error::PathTooLong(item.dest.clone()))
-                    }
+                    tufan_tools::proc::ProcError::PathTooLong(_) => crate::errors::describe(
+                        &tufan_engine::Error::PathTooLong(item.dest.clone()),
+                    ),
                     e => e.to_string(),
                 });
             }
@@ -7250,7 +7249,9 @@ impl App {
         let retry = self.heal_retry.contains(&id);
         let tool = tufan_tools::tools_dir().as_deref().and_then(|d| {
             retry
-                .then(|| tufan_tools::autoupdate::ready(d, tufan_tools::autoupdate::Tool::GalleryDl))
+                .then(|| {
+                    tufan_tools::autoupdate::ready(d, tufan_tools::autoupdate::Tool::GalleryDl)
+                })
                 .flatten()
                 .or_else(|| tufan_tools::gallery::installed(d))
         });
@@ -7361,15 +7362,15 @@ impl App {
             others.join(", ")
         );
         self.notice = Some((
-                    crate::i18n::mark("Torrent settings"),
-                    crate::i18n::fmt(
-                        // i18n: after ticking "Open magnet links and .torrent files with Tufan Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
-                        crate::i18n::t(
-                            "Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Tufan Download Manager for MAGNET and .torrent.",
-                        ),
-                        &[("apps", &crate::i18n::isolate(&others.join(", ")))]
-                    ),
-                ));
+            crate::i18n::mark("Torrent settings"),
+            crate::i18n::fmt(
+                // i18n: after ticking "Open magnet links and .torrent files with Tufan Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
+                crate::i18n::t(
+                    "Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Tufan Download Manager for MAGNET and .torrent.",
+                ),
+                &[("apps", &crate::i18n::isolate(&others.join(", ")))],
+            ),
+        ));
         crate::launch::open_page(&crate::win32::default_apps_page());
     }
 
@@ -9445,8 +9446,8 @@ impl App {
                 }
             }
             Cmd::StopAll => self.stop_all(),
-                        Cmd::ResumeAll => self.resume_all(),
-                        Cmd::DeleteCompleted => self.delete_completed(),
+            Cmd::ResumeAll => self.resume_all(),
+            Cmd::DeleteCompleted => self.delete_completed(),
             Cmd::StartQueue(q) => self.start_queue(q),
             Cmd::StopQueue(q) => self.stop_queue(q),
             Cmd::Browse(c) => {
@@ -10520,7 +10521,7 @@ impl App {
                 Err(e) => {
                     if self.save_failed.as_ref() != Some(&e) {
                         self.notice = Some((
-                                                    crate::i18n::mark("Tufan Download Manager"),
+                            crate::i18n::mark("Tufan Download Manager"),
                             crate::i18n::fmt(
                                 crate::i18n::t(
                                     "The download list could not be saved: {error}. Changes are kept while Tufan Download Manager runs.",
@@ -10748,20 +10749,20 @@ impl App {
                 I("&Keyboard shortcuts", Cmd::Shortcuts, true, false),
                 Sep,
                 I(
-                                    "Tufan Download Manager &Home Page",
-                                    Cmd::HelpPage(""),
-                                    true,
-                                    false,
-                                ),
-                                I("&Report a problem", Cmd::ReportProblem, true, false),
-                                Sep,
-                                I("Check for &updates...", Cmd::CheckUpdates, true, false),
-                                Sep,
-                                I("&About Tufan Download Manager", Cmd::About, true, false),
-                                                I("Tell a &friend", Cmd::TellFriend, true, false),
-                                                // Tufan's, not IDM's: the creator's GitHub Sponsors page, asked for only.
-                                                I("Support Tufan Download Manager", Cmd::Support, true, false),
-                                            ],
+                    "Tufan Download Manager &Home Page",
+                    Cmd::HelpPage(""),
+                    true,
+                    false,
+                ),
+                I("&Report a problem", Cmd::ReportProblem, true, false),
+                Sep,
+                I("Check for &updates...", Cmd::CheckUpdates, true, false),
+                Sep,
+                I("&About Tufan Download Manager", Cmd::About, true, false),
+                I("Tell a &friend", Cmd::TellFriend, true, false),
+                // Tufan's, not IDM's: the creator's GitHub Sponsors page, asked for only.
+                I("Support Tufan Download Manager", Cmd::Support, true, false),
+            ],
         };
         // View → Theme (MDM's, #45), after Always dark; then Draw with (#89, #206), where wgpu is
         // built (Windows, Linux, macOS: renderer.rs).
@@ -11026,7 +11027,9 @@ impl App {
                 (None, None) if software => items.push(software_note),
                 (None, None) if unfit.is_some() => {}
                 // i18n: View → Draw with: a greyed note under the choices; the choice takes effect when MDM is started again
-                (None, None) => notes.push(off("Applies the next time Tufan Download Manager starts")),
+                (None, None) => {
+                    notes.push(off("Applies the next time Tufan Download Manager starts"))
+                }
             }
             if let Some(why) = unfit {
                 notes.push(match why {
@@ -11102,15 +11105,23 @@ impl App {
         };
         let template = match (a.next_start, a.at, a.on_update) {
             // i18n: View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries that graphics system again when it next starts
-            (true, ..) => t("Since {date}: Tufan Download Manager tries it again at its next start"),
+            (true, ..) => {
+                t("Since {date}: Tufan Download Manager tries it again at its next start")
+            }
             (false, Some(_), true) => {
                 // i18n: View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again, unless the graphics driver is updated before
-                t("Since {date}: Tufan Download Manager tries it again on {retry}, or after a driver update")
+                t(
+                    "Since {date}: Tufan Download Manager tries it again on {retry}, or after a driver update",
+                )
             }
             // i18n: View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again
-            (false, Some(_), false) => t("Since {date}: Tufan Download Manager tries it again on {retry}"),
+            (false, Some(_), false) => {
+                t("Since {date}: Tufan Download Manager tries it again on {retry}")
+            }
             // i18n: View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries it again once the graphics driver is updated
-            (false, None, true) => t("Since {date}: Tufan Download Manager tries it again after a driver update"),
+            (false, None, true) => {
+                t("Since {date}: Tufan Download Manager tries it again after a driver update")
+            }
             // i18n: View → Draw with: a greyed note under why a graphics system doesn't draw MDM; {date}: the day that was found
             (false, None, false) => t("Since {date}"),
         };
@@ -13217,7 +13228,7 @@ impl App {
             } else {
                 // A file MDM can't download or import (a picture, a program).
                 self.notice = Some((
-                                            crate::i18n::mark("Tufan Download Manager"),
+                    crate::i18n::mark("Tufan Download Manager"),
                     crate::i18n::fmt(
                         crate::i18n::t(
                             "Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).",
@@ -13777,7 +13788,7 @@ impl App {
         }
         if !texts.is_empty() {
             self.notice = Some((
-                                        crate::i18n::mark("Tufan Download Manager"),
+                crate::i18n::mark("Tufan Download Manager"),
                 texts.join("\n\n"),
             ));
         }
@@ -18338,9 +18349,9 @@ mod pane_tests {
 mod start_disk_tests {
     use super::*;
     use crate::resumeread::Loader;
-    use tufan_engine::state::ResumeState;
     use std::path::Path;
     use std::sync::{Arc, Mutex};
+    use tufan_engine::state::ResumeState;
 
     /// Far less than a share's 21 s. The fake disk stays held throughout each call timed with
     /// it, so a call that waited for it would never return; the bound only leaves room for a
@@ -20218,9 +20229,9 @@ mod delete_tests {
 mod move_unfinished_tests {
     use super::start_disk_tests::app_with;
     use super::*;
+    use std::path::Path;
     use tufan_engine::naming::part_path;
     use tufan_engine::state::{ResumeState, state_path};
-    use std::path::Path;
 
     /// The tests' own data folder (the list a move saves goes there, never a real one's).
     fn data_dir() -> PathBuf {

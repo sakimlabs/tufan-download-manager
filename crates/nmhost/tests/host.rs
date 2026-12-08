@@ -289,30 +289,30 @@ fn zen_and_helium_alone_are_registered() {
     std::fs::create_dir_all(&zen).unwrap();
     std::fs::create_dir_all(&helium).unwrap();
     let host = |arg: &str| {
-            let out = Command::new(HOST)
-                .arg(arg)
-                .env("HOME", &home)
-                .env_remove("XDG_CONFIG_HOME")
-                .env("MDM_DATA_DIR", &home)
-                .output()
-                .unwrap();
-            assert!(out.status.success(), "{arg}: {out:?}");
-        };
-        host("--register");
-        let manifest = |dir: &std::path::Path| -> serde_json::Value {
-            let file = dir.join("com.tufandownloadmanager.host.json");
-            serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap()
-        };
-        assert!(manifest(&mozilla_hosts)["allowed_extensions"].is_array());
-        // Only the unpacked Tufan extension connects (no Chrome Web Store distribution).
-        let origins = manifest(&helium_hosts)["allowed_origins"].clone();
-        let id = tufan_ipc::extension::UNPACKED_ID;
-        let origin = serde_json::json!(format!("chrome-extension://{id}/"));
-        assert!(origins.as_array().unwrap().contains(&origin), "{origins}");
-        // No Chrome Web Store external extension for Tufan (local manual installation only).
-        let offer = helium.join("External Extensions/ejoleppdfgjdndddcjoehopknmlglojp.json");
-        assert!(!offer.exists(), "no store extension offered for Tufan");
-        host("--unregister");
+        let out = Command::new(HOST)
+            .arg(arg)
+            .env("HOME", &home)
+            .env_remove("XDG_CONFIG_HOME")
+            .env("MDM_DATA_DIR", &home)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{arg}: {out:?}");
+    };
+    host("--register");
+    let manifest = |dir: &std::path::Path| -> serde_json::Value {
+        let file = dir.join("com.tufandownloadmanager.host.json");
+        serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap()
+    };
+    assert!(manifest(&mozilla_hosts)["allowed_extensions"].is_array());
+    // Only the unpacked Tufan extension connects (no Chrome Web Store distribution).
+    let origins = manifest(&helium_hosts)["allowed_origins"].clone();
+    let id = tufan_ipc::extension::UNPACKED_ID;
+    let origin = serde_json::json!(format!("chrome-extension://{id}/"));
+    assert!(origins.as_array().unwrap().contains(&origin), "{origins}");
+    // No Chrome Web Store external extension for Tufan (local manual installation only).
+    let offer = helium.join("External Extensions/ejoleppdfgjdndddcjoehopknmlglojp.json");
+    assert!(!offer.exists(), "no store extension offered for Tufan");
+    host("--unregister");
     for dir in [&mozilla_hosts, &helium_hosts] {
         assert!(!dir.join("com.tufandownloadmanager.host.json").exists());
     }

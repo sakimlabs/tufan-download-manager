@@ -2,9 +2,9 @@
 //! (`Error::network`), and every request of it, the release list's first, goes through the proxy
 //! Options sets (here one that isn't there: nothing leaves this computer).
 
+use std::net::{TcpListener, TcpStream};
 use tufan_engine::Proxy;
 use tufan_engine::fault::Fault;
-use std::net::{TcpListener, TcpStream};
 
 /// What keeps the missing proxy's port refusing until the test ends.
 type Held = (TcpListener, TcpStream, TcpStream);

@@ -5,10 +5,10 @@
 
 use std::time::Duration;
 
-use tufan_engine::fault::{Fault, of_http};
-use tufan_engine::{Dns, DnsChoice, Options, Proxy, http_client};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
+use tufan_engine::fault::{Fault, of_http};
+use tufan_engine::{Dns, DnsChoice, Options, Proxy, http_client};
 
 #[path = "support/fake_dns.rs"]
 mod support;

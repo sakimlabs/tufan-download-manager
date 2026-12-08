@@ -2524,8 +2524,8 @@ mod gpu {
             }
         }));
         setup.device_descriptor = Arc::new(|_adapter| wgpu::DeviceDescriptor {
-                    label: Some("TDM"),
-                    required_limits: wgpu::Limits {
+            label: Some("TDM"),
+            required_limits: wgpu::Limits {
                 // As eframe asks: windows as large as 4K and more.
                 max_texture_dimension_2d: 8192,
                 // Direct3D 12 keeps one descriptor heap this large, in the graphics card's memory
@@ -2988,10 +2988,7 @@ mod tests {
             assert!(failed.ends_with("llvmpipe-failed.txt"));
         }
         // Mesa's own DLLs count as OpenGL's driver in a freeze's or a crash's stack.
-        let stack = [
-            Some("libgallium_wgl.dll"),
-            Some("tufandownloadmanager.exe"),
-        ];
+        let stack = [Some("libgallium_wgl.dll"), Some("tufandownloadmanager.exe")];
         assert_eq!(
             gl_driver_frame(stack, None).as_deref(),
             Some("libgallium_wgl.dll")

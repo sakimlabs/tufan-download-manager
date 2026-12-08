@@ -417,20 +417,20 @@ Connection: close
     #[tokio::test]
     async fn a_release_file_is_taken_only_from_a_list_signed_by_mdm() {
         let zip = "MisterDownloadManager-9.9.9-x64.zip";
-                let setup = "MisterDownloadManager-9.9.9-setup.exe";
-                let assets = |base: &str| -> Vec<(String, String)> {
-                    ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", zip, setup]
-                        .iter()
-                        .map(|n| (n.to_string(), format!("{base}/{n}")))
-                        .collect()
-                };
-                let base = serve(vec![
-                    ("SHA256SUMS.txt", "mdm-SHA256SUMS.txt"),
-                    ("SHA256SUMS.txt.sig", "mdm-SHA256SUMS.txt.sig"),
-                    (zip, zip),
-                    // Not what the signed list says it is.
-                    (setup, "mdm-SHA256SUMS.txt"),
-                ]);
+        let setup = "MisterDownloadManager-9.9.9-setup.exe";
+        let assets = |base: &str| -> Vec<(String, String)> {
+            ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", zip, setup]
+                .iter()
+                .map(|n| (n.to_string(), format!("{base}/{n}")))
+                .collect()
+        };
+        let base = serve(vec![
+            ("SHA256SUMS.txt", "mdm-SHA256SUMS.txt"),
+            ("SHA256SUMS.txt.sig", "mdm-SHA256SUMS.txt.sig"),
+            (zip, zip),
+            // Not what the signed list says it is.
+            (setup, "mdm-SHA256SUMS.txt"),
+        ]);
         let dir = tempfile::tempdir().unwrap();
         // Through MDM's own engine, as the app fetches it.
         let net = crate::net(tufan_engine::Proxy::None);
@@ -701,10 +701,7 @@ Connection: close
             app_bundle(exe).as_deref(),
             Some(Path::new("/Applications/Tufan Download Manager.app"))
         );
-        assert_eq!(
-            app_bundle(Path::new("/usr/bin/tufandownloadmanager")),
-            None
-        );
+        assert_eq!(app_bundle(Path::new("/usr/bin/tufandownloadmanager")), None);
     }
 
     #[test]

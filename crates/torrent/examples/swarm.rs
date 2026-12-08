@@ -20,8 +20,8 @@ use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use tufan_torrent::{Config, Phase, Source, Torrents, librqbit};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tufan_torrent::{Config, Phase, Source, Torrents, librqbit};
 
 const NAME: &str = "Open Movie Night";
 

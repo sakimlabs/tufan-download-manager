@@ -4,9 +4,9 @@
 
 use std::time::Duration;
 
+use reqwest::header::{COOKIE, HeaderMap, HeaderValue};
 use tufan_engine::{Destination, Download, Error, Options, Outcome, Refusal, Request};
 use tufan_labserver::{Config, Faults, LabServer, LogEntry, content, drive};
-use reqwest::header::{COOKIE, HeaderMap, HeaderValue};
 use url::Url;
 
 async fn server(faults: &str) -> LabServer {

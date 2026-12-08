@@ -3,10 +3,10 @@
 
 use std::time::Duration;
 
+use reqwest::header::{AUTHORIZATION, HeaderMap};
 use tufan_engine::{Destination, Download, Error, Options, Request};
 use tufan_labserver::content;
 use tufan_labserver::ftp::{FtpConfig, FtpServer, FtpTls};
-use reqwest::header::{AUTHORIZATION, HeaderMap};
 
 async fn server(config: FtpConfig) -> FtpServer {
     FtpServer::start("127.0.0.1:0".parse().unwrap(), config)

@@ -39,7 +39,8 @@ pub enum ProcError {
 
 /// Options → Proxy / Socks → Network adapter (#35) for the helpers and the media-server checks;
 /// the app shares it as it changes ([`set_route`]).
-static ROUTE: std::sync::RwLock<tufan_engine::Route> = std::sync::RwLock::new(tufan_engine::Route::Any);
+static ROUTE: std::sync::RwLock<tufan_engine::Route> =
+    std::sync::RwLock::new(tufan_engine::Route::Any);
 /// Options → Connection → DNS (#36): what the relay looks the helpers' servers up with.
 static DNS: std::sync::RwLock<Option<tufan_engine::DnsChoice>> = std::sync::RwLock::new(None);
 /// The relay the helpers go through while an adapter is chosen, started when first needed.

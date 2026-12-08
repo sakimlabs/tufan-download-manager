@@ -10,10 +10,10 @@ use std::time::{Duration, Instant};
 
 use anyhow::Context;
 use clap::{Parser, Subcommand};
-use tufan_engine::download::{ConnStatus, MAX_CONNECTIONS_UNLOCKED, State};
-use tufan_engine::{Destination, Download, Options, Proxy, Request};
 use reqwest::header::{COOKIE, HeaderMap, HeaderName, HeaderValue, REFERER, USER_AGENT};
 use serde_json::json;
+use tufan_engine::download::{ConnStatus, MAX_CONNECTIONS_UNLOCKED, State};
+use tufan_engine::{Destination, Download, Options, Proxy, Request};
 
 #[derive(Parser)]
 #[command(
@@ -799,7 +799,9 @@ fn pair(json: bool) -> anyhow::Result<()> {
         ..Default::default()
     })
     .map_err(|e| anyhow::anyhow!("Tufan Download Manager isn't running ({e})"))?;
-    match tufan_ipc::api::parse::<tufan_ipc::api::PairAnswer>(&answer).map_err(anyhow::Error::msg)? {
+    match tufan_ipc::api::parse::<tufan_ipc::api::PairAnswer>(&answer)
+        .map_err(anyhow::Error::msg)?
+    {
         Ok(a) => {
             println!("{}", a.qr);
             println!(
@@ -3768,8 +3770,7 @@ mod tests {
         assert!(matches!(cli.cmd, Cmd::Pair));
         assert!(!cli.json);
 
-        let cli_json =
-            Cli::try_parse_from(["tufandownloadmanager-cli", "--json", "pair"]).unwrap();
+        let cli_json = Cli::try_parse_from(["tufandownloadmanager-cli", "--json", "pair"]).unwrap();
         assert!(matches!(cli_json.cmd, Cmd::Pair));
         assert!(cli_json.json);
     }

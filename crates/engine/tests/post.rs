@@ -5,10 +5,10 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use tufan_engine::{Destination, Download, FileHook, Options, Request};
 use reqwest::header::{CONTENT_TYPE, HeaderMap, HeaderValue};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
+use tufan_engine::{Destination, Download, FileHook, Options, Request};
 
 /// A request as the server saw it.
 #[derive(Clone, Debug)]

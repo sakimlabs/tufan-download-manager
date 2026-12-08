@@ -1067,10 +1067,10 @@ impl Torrents {
             }),
             // Major and minor only: the exact build would help someone aiming at one (#40).
             client_name_and_version: Some(format!(
-                            "TufanDownloadManager/{}.{}",
-                            env!("CARGO_PKG_VERSION_MAJOR"),
-                            env!("CARGO_PKG_VERSION_MINOR")
-                        )),
+                "TufanDownloadManager/{}.{}",
+                env!("CARGO_PKG_VERSION_MAJOR"),
+                env!("CARGO_PKG_VERSION_MINOR")
+            )),
             // Its HTTP clients (trackers, UPnP) with MDM's TLS setup: on a system without CA
             // certificates librqbit's own can't be built and the session wouldn't start; with
             // it, plain HTTP trackers work and HTTPS ones fail saying why (tufan_engine::tls).

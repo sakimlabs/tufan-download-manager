@@ -1,8 +1,7 @@
-/// `tufandownloadmanager-cli`: a launcher. The commands are in the app's program (lib.rs, #25:
-/// one download engine shipped, not two); this runs `tufandownloadmanager --cli <arguments>`
-/// from its own folder, on the same terminal, input and output (a file, a pipe), and ends with
-/// its exit code. It links nothing of lib.rs but [`tufan_cli::FLAG`], so it stays small.
-
+//! `tufandownloadmanager-cli`: a launcher. The commands are in the app's program (lib.rs, #25:
+//! one download engine shipped, not two); this runs `tufandownloadmanager --cli <arguments>`
+//! from its own folder, on the same terminal, input and output (a file, a pipe), and ends with
+//! its exit code. It links nothing of lib.rs but [`tufan_cli::FLAG`], so it stays small.
 use std::ffi::OsString;
 use std::path::PathBuf;
 use std::process::Command;
@@ -12,9 +11,9 @@ fn main() {
     let json = args.iter().any(|a| a == "--json");
     let Some(program) = program() else {
         fail(
-                    json,
-                    "the app's program (tufandownloadmanager) isn't next to tufandownloadmanager-cli",
-                )
+            json,
+            "the app's program (tufandownloadmanager) isn't next to tufandownloadmanager-cli",
+        )
     };
     let e = run(&program, args);
     fail(json, &format!("can't start {} ({e})", program.display()))

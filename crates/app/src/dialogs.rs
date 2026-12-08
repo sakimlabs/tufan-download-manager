@@ -1298,7 +1298,9 @@ fn look(ask: &PlaceAsk) -> Found {
             match &ask.own {
                 // The download that started early is already writing here: its own part and
                 // state files must not number it (#597).
-                Some(own) if tufan_engine::naming::guess(&ask.dir, &ask.name) == *own => own.clone(),
+                Some(own) if tufan_engine::naming::guess(&ask.dir, &ask.name) == *own => {
+                    own.clone()
+                }
                 _ => tufan_engine::naming::destination(&ask.dir, &ask.name),
             }
         } else {

@@ -24,12 +24,12 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use futures::future::BoxFuture;
-use tufan_engine::browserlike::{self, Connection};
-use tufan_engine::download::{ConnView, SegmentView, State as DlState};
-use tufan_engine::{Destination, Download, Request, ServiceFault, Unlocked, Unlocker};
 use reqwest::header::{HeaderMap, HeaderName, HeaderValue};
 use serde_json::Value;
 use tokio_util::sync::CancellationToken;
+use tufan_engine::browserlike::{self, Connection};
+use tufan_engine::download::{ConnView, SegmentView, State as DlState};
+use tufan_engine::{Destination, Download, Request, ServiceFault, Unlocked, Unlocker};
 use url::Url;
 
 /// Why yt-dlp downloads a choice itself rather than the engine.

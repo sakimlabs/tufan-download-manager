@@ -75,7 +75,10 @@ fn check_windows(root: &std::path::Path) {
     )
     .unwrap();
     assert_eq!(tufan_tools::installed(&dir), Some(own.clone()));
-    assert!(tufan_tools::refreshable(&dir), "a managed copy is refreshed");
+    assert!(
+        tufan_tools::refreshable(&dir),
+        "a managed copy is refreshed"
+    );
 
     // Once managed copy is removed, falls back to system copy.
     std::fs::remove_file(&own.exe).unwrap();
@@ -156,7 +159,9 @@ fn check(root: &std::path::Path) {
     assert!(
         matches!(
             rt.block_on(tufan_tools::install_latest(&dir, &net, None)),
-            Err(tufan_tools::Error::Adapter(tufan_engine::NetError::Down { .. }))
+            Err(tufan_tools::Error::Adapter(
+                tufan_engine::NetError::Down { .. }
+            ))
         ),
         "the explicit way to MDM's own copy goes to the network"
     );
@@ -177,11 +182,16 @@ fn check(root: &std::path::Path) {
     )
     .unwrap();
     assert_eq!(tufan_tools::installed(&dir), Some(own.clone()));
-    assert!(tufan_tools::refreshable(&dir), "a managed copy is refreshed");
+    assert!(
+        tufan_tools::refreshable(&dir),
+        "a managed copy is refreshed"
+    );
     assert!(
         matches!(
             rt.block_on(tufan_tools::install_latest(&dir, &net, None)),
-            Err(tufan_tools::Error::Adapter(tufan_engine::NetError::Down { .. }))
+            Err(tufan_tools::Error::Adapter(
+                tufan_engine::NetError::Down { .. }
+            ))
         ),
         "a managed copy still takes its ordinary update path"
     );
@@ -230,7 +240,9 @@ fn gallery_dl(
         assert!(
             matches!(
                 rt.block_on(gallery::install_latest(dir, net, None)),
-                Err(tufan_tools::Error::Adapter(tufan_engine::NetError::Down { .. }))
+                Err(tufan_tools::Error::Adapter(
+                    tufan_engine::NetError::Down { .. }
+                ))
             ),
             "the explicit way to MDM's own copy goes to the network"
         );

@@ -110,8 +110,8 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
     let builder = crate::quiet(
         crate::window_builder()
             .with_title(crate::i18n::os_text(crate::i18n::t(
-                            "Tufan Download Manager crash report",
-                        )))
+                "Tufan Download Manager crash report",
+            )))
             .with_inner_size([CLIENT[0] * zoom, CLIENT[1] * zoom])
             .with_resizable(false)
             .with_maximize_button(false)
@@ -432,11 +432,11 @@ impl eframe::App for ReportWindow {
         // And through DWM, as the main window's, once the window is there.
         #[cfg(windows)]
         if !self.caption_dwm {
-                    self.caption_dwm = crate::win32::caption_dark(
-                        crate::i18n::t("Tufan Download Manager crash report"),
-                        crate::theme::dark_surface(),
-                    );
-                }
+            self.caption_dwm = crate::win32::caption_dark(
+                crate::i18n::t("Tufan Download Manager crash report"),
+                crate::theme::dark_surface(),
+            );
+        }
         while let Ok(e) = self.events.try_recv() {
             if matches!(e, Event::Recovered) {
                 self.recovered = true;
@@ -459,19 +459,19 @@ impl eframe::App for ReportWindow {
 
 impl ReportWindow {
     fn heading(&self, alive: bool) -> &'static str {
-            match self.job.kind {
-                // i18n: crash report window heading: the window of MDM stopped answering, then answered again
-                Kind::Freeze if self.recovered => {
-                    crate::i18n::t("Tufan Download Manager stopped responding for a while")
-                }
-                // i18n: crash report window heading: MDM's window doesn't answer (frozen)
-                Kind::Freeze => crate::i18n::t("Tufan Download Manager stopped responding"),
-                // i18n: crash report window heading: an internal error, MDM still running
-                Kind::Panic if alive => crate::i18n::t("Tufan Download Manager hit an internal error"),
-                // i18n: crash report window heading: MDM crashed and is gone
-                _ => crate::i18n::t("Tufan Download Manager closed unexpectedly"),
+        match self.job.kind {
+            // i18n: crash report window heading: the window of MDM stopped answering, then answered again
+            Kind::Freeze if self.recovered => {
+                crate::i18n::t("Tufan Download Manager stopped responding for a while")
             }
+            // i18n: crash report window heading: MDM's window doesn't answer (frozen)
+            Kind::Freeze => crate::i18n::t("Tufan Download Manager stopped responding"),
+            // i18n: crash report window heading: an internal error, MDM still running
+            Kind::Panic if alive => crate::i18n::t("Tufan Download Manager hit an internal error"),
+            // i18n: crash report window heading: MDM crashed and is gone
+            _ => crate::i18n::t("Tufan Download Manager closed unexpectedly"),
         }
+    }
 
     fn body(&mut self, ui: &mut Ui, o: Pos2) {
         let p = ui.painter().clone();

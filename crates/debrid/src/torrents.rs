@@ -21,10 +21,10 @@ use std::path::{Component, Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use tufan_engine::download::{SegmentView, State};
-use tufan_engine::{Destination, Download, ServiceFault, Snapshot};
 use serde::Deserialize;
 use tokio_util::sync::CancellationToken;
+use tufan_engine::download::{SegmentView, State};
+use tufan_engine::{Destination, Download, ServiceFault, Snapshot};
 use url::Url;
 
 use crate::{Debrid, Fault, ServiceKind, Session, alldebrid, premiumize, realdebrid, torbox};

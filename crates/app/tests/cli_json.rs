@@ -3,8 +3,8 @@
 
 use std::process::Command;
 
-use tufan_labserver::{Config, Faults, LabServer};
 use serde_json::Value;
+use tufan_labserver::{Config, Faults, LabServer};
 
 /// The app's program, which runs tufandownloadmanager-cli's commands when its launcher
 /// (crates/cli) starts it with `--cli`.

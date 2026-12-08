@@ -220,7 +220,11 @@ impl Cache {
 /// Fetch the list at `url` with MDM's engine (`opts`: the proxy, DNS and network adapter the
 /// caller uses for its own downloads), into memory, through a temporary file in `dir` that is
 /// removed after (with its resume state). Stopped, and an error, past [`MAX_LIST_BYTES`].
-pub async fn download(url: &str, dir: &Path, opts: tufan_engine::Options) -> Result<Vec<u8>, String> {
+pub async fn download(
+    url: &str,
+    dir: &Path,
+    opts: tufan_engine::Options,
+) -> Result<Vec<u8>, String> {
     use tufan_engine::download::State;
     let url = url::Url::parse(url.trim()).map_err(|e| e.to_string())?;
     if !matches!(url.scheme(), "http" | "https") {

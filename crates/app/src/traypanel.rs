@@ -274,7 +274,10 @@ fn row(item: &Item) -> Row {
         status: item.status,
         live,
         live_stream: live.is_some()
-            || matches!(item.video_helper(), Some(tufan_tools::streams::Helper::Live)),
+            || matches!(
+                item.video_helper(),
+                Some(tufan_tools::streams::Helper::Live)
+            ),
         status_icon: item.status_icon(),
     }
 }

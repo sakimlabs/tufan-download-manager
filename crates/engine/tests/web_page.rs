@@ -1,9 +1,9 @@
 //! #533: a web page (a firewall's "The requested URL was rejected") where the download expects
 //! another kind of file is an error, never saved as the file; real pages and files still are.
 
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tufan_engine::{Destination, Download, Error, Options, Request};
 use tufan_labserver::{Config, LabServer, content};
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
 async fn server() -> LabServer {
     LabServer::start(Config::default()).await.unwrap()

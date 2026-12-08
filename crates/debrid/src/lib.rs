@@ -25,9 +25,9 @@ use std::sync::{Arc, Mutex, RwLock};
 use std::time::{Duration, Instant};
 
 use futures::future::BoxFuture;
-use tufan_engine::{ServiceFault, Unlocked};
 use serde::{Deserialize, Serialize};
 use tokio_util::sync::CancellationToken;
+use tufan_engine::{ServiceFault, Unlocked};
 use url::Url;
 
 /// The services MDM knows.
@@ -234,7 +234,8 @@ struct Budget {
 impl Http {
     /// `net`: the downloads' options (proxy, DNS, adapter); `services`: where they answer.
     pub fn new(net: &tufan_engine::Options, services: Services) -> Result<Self, String> {
-        let client = tufan_engine::http_client(net, &services.rd.rest).map_err(|e| e.to_string())?;
+        let client =
+            tufan_engine::http_client(net, &services.rd.rest).map_err(|e| e.to_string())?;
         Ok(Http {
             client,
             services,

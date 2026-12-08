@@ -7057,15 +7057,13 @@ fn migrate_startup_entry() -> bool {
         // SAFETY: NUL-terminated key and value name.
         unsafe { RegDeleteKeyValueW(HKEY_CURRENT_USER, k.as_ptr(), n.as_ptr()) };
     };
-    let legacy_present =
-        reg_string_in(HKEY_CURRENT_USER, RUN_KEY, legacy_mdm::RUN_NAME).is_some();
+    let legacy_present = reg_string_in(HKEY_CURRENT_USER, RUN_KEY, legacy_mdm::RUN_NAME).is_some();
     if !legacy_present {
         // MDM's "start with Windows" was off: Tufan's stays as it is.
         return false;
     }
-    let tdm_present = run_value().is_some_and(|name| {
-        reg_string_in(HKEY_CURRENT_USER, RUN_KEY, &name).is_some()
-    });
+    let tdm_present =
+        run_value().is_some_and(|name| reg_string_in(HKEY_CURRENT_USER, RUN_KEY, &name).is_some());
     match startup_migration_plan(legacy_present, tdm_present) {
         StartupMigration::None => false,
         StartupMigration::Retire => {
@@ -7098,7 +7096,8 @@ fn migrate_handlers() -> bool {
         // SAFETY: a NUL-terminated path.
         unsafe { RegDeleteTreeW(HKEY_CURRENT_USER, k.as_ptr()) };
     };
-    let legacy_torrent = reg_key_exists(&format!(r"Software\Classes\{}", legacy_mdm::TORRENT_PROGID));
+    let legacy_torrent =
+        reg_key_exists(&format!(r"Software\Classes\{}", legacy_mdm::TORRENT_PROGID));
     let legacy_magnet = reg_key_exists(&format!(r"Software\Classes\{}", legacy_mdm::MAGNET_PROGID));
     let legacy_capabilities = reg_key_exists(legacy_mdm::CAPABILITIES);
     // A legacy per-user install registered the program under the user's own hive; an all-users
@@ -7138,16 +7137,19 @@ fn migrate_handlers() -> bool {
     }
     if legacy_registered {
         use windows_sys::Win32::System::Registry::RegDeleteKeyValueW;
-        let (k, n) = (w(r"Software\RegisteredApplications"), w(legacy_mdm::REGISTERED_AS));
+        let (k, n) = (
+            w(r"Software\RegisteredApplications"),
+            w(legacy_mdm::REGISTERED_AS),
+        );
         // SAFETY: NUL-terminated key and value name.
         unsafe { RegDeleteKeyValueW(HKEY_CURRENT_USER, k.as_ptr(), n.as_ptr()) };
     }
     // The legacy settings key itself, once its install-time values are gone with them (the
     // settings migration above either moved or removed them; a value it could not verify keeps
     // the key, and a later run retries).
-    let settings_left = ["InstallLanguage", "InstallTorrents"].iter().any(|name| {
-        reg_string_in(HKEY_CURRENT_USER, legacy_mdm::KEY, name).is_some()
-    });
+    let settings_left = ["InstallLanguage", "InstallTorrents"]
+        .iter()
+        .any(|name| reg_string_in(HKEY_CURRENT_USER, legacy_mdm::KEY, name).is_some());
     if !settings_left {
         delete_tree(legacy_mdm::KEY);
     }
@@ -7157,7 +7159,7 @@ fn migrate_handlers() -> bool {
 
 #[cfg(test)]
 mod legacy_mdm_migration_tests {
-    use super::{legacy_mdm, startup_migration_plan, StartupMigration, TDM_KEY};
+    use super::{StartupMigration, TDM_KEY, legacy_mdm, startup_migration_plan};
 
     /// The plan covers every combination: without a legacy entry nothing happens; with one and
     /// no Tufan entry yet, Tufan's is written before the legacy one goes; with both, only the
@@ -7257,7 +7259,6 @@ mod startup_tests {
     }
 }
 
-
 /// Legacy migration, run by hand only, as it redirects this process's HKEY_CURRENT_USER, which
 /// other tests read: `cargo test -p tufan-app --lib legacy_mdm_scratch --
 /// --ignored --test-threads=1`. A scratch key stands for HKEY_CURRENT_USER
@@ -7265,14 +7266,13 @@ mod startup_tests {
 #[cfg(test)]
 mod legacy_mdm_scratch_tests {
     use super::{
-        legacy_mdm, migrate_legacy_mdm, reg_key_exists, reg_string, reg_write_verified,
-        run_value, startup_command, MAGNET_PROGID, REGISTERED_NAME, RUN_KEY, TDM_KEY, TORRENT_PROGID,
+        MAGNET_PROGID, REGISTERED_NAME, RUN_KEY, TDM_KEY, TORRENT_PROGID, legacy_mdm,
+        migrate_legacy_mdm, reg_key_exists, reg_string, run_value, startup_command,
     };
     use std::ffi::c_void;
     use windows_sys::Win32::System::Registry::{
-        HKEY, HKEY_CURRENT_USER, KEY_ALL_ACCESS, KEY_READ, REG_OPTION_NON_VOLATILE, REG_SZ,
-        RegCloseKey, RegCreateKeyExW, RegDeleteKeyW, RegDeleteTreeW, RegOpenKeyExW,
-        RegOverridePredefKey, RegSetKeyValueW,
+        HKEY, HKEY_CURRENT_USER, KEY_ALL_ACCESS, REG_OPTION_NON_VOLATILE, REG_SZ, RegCloseKey,
+        RegCreateKeyExW, RegDeleteKeyW, RegDeleteTreeW, RegOverridePredefKey, RegSetKeyValueW,
     };
 
     /// Open (creating) `key` under `root`, writable.
@@ -7384,7 +7384,10 @@ mod legacy_mdm_scratch_tests {
         let moved = migrate_legacy_mdm();
         assert!(moved, "the first run moves something: {moved}");
         // The Tufan side has what the legacy side had.
-        assert_eq!(reg_string(TDM_KEY, "InstallLanguage").as_deref(), Some("pt-br"));
+        assert_eq!(
+            reg_string(TDM_KEY, "InstallLanguage").as_deref(),
+            Some("pt-br")
+        );
         assert_eq!(reg_string(TDM_KEY, "InstallTorrents").as_deref(), Some("1"));
         let exe = std::env::current_exe().unwrap();
         assert_eq!(
@@ -7392,14 +7395,19 @@ mod legacy_mdm_scratch_tests {
             Some(startup_command(&exe).as_str())
         );
         assert_eq!(reg_string(RUN_KEY, legacy_mdm::RUN_NAME), None);
-        assert!(reg_string(
-            &format!(r"Software\Classes\{TORRENT_PROGID}\shell\open\command"),
-            ""
-        )
-        .is_some());
+        assert!(
+            reg_string(
+                &format!(r"Software\Classes\{TORRENT_PROGID}\shell\open\command"),
+                ""
+            )
+            .is_some()
+        );
         assert_eq!(
-            reg_string(&format!(r"Software\Classes\{MAGNET_PROGID}"), "URL Protocol")
-                .as_deref(),
+            reg_string(
+                &format!(r"Software\Classes\{MAGNET_PROGID}"),
+                "URL Protocol"
+            )
+            .as_deref(),
             Some("")
         );
         assert!(reg_string(r"Software\RegisteredApplications", REGISTERED_NAME).is_some());
@@ -7414,15 +7422,24 @@ mod legacy_mdm_scratch_tests {
             !reg_key_exists(&format!(r"Software\Classes\{}", legacy_mdm::MAGNET_PROGID)),
             "legacy magnet class gone"
         );
-        assert!(!reg_key_exists(legacy_mdm::CAPABILITIES), "legacy capabilities gone");
+        assert!(
+            !reg_key_exists(legacy_mdm::CAPABILITIES),
+            "legacy capabilities gone"
+        );
         assert_eq!(
-            reg_string(r"Software\RegisteredApplications", legacy_mdm::REGISTERED_AS),
+            reg_string(
+                r"Software\RegisteredApplications",
+                legacy_mdm::REGISTERED_AS
+            ),
             None
         );
         // A second run has nothing left to move, and does not undo what moved.
         let again = migrate_legacy_mdm();
         assert!(!again, "the second run moves nothing: {again}");
-        assert_eq!(reg_string(TDM_KEY, "InstallLanguage").as_deref(), Some("pt-br"));
+        assert_eq!(
+            reg_string(TDM_KEY, "InstallLanguage").as_deref(),
+            Some("pt-br")
+        );
         assert_eq!(reg_string(TDM_KEY, "InstallTorrents").as_deref(), Some("1"));
         // SAFETY: back to the real HKEY_CURRENT_USER, then the scratch key is removed.
         unsafe {

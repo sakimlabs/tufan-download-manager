@@ -659,10 +659,10 @@ fn startup_entry(exe: &Path, macos: bool) -> String {
             })
             .collect();
         format!(
-                    "[Desktop Entry]\nType=Application\nName=Tufan Download Manager\n\
+            "[Desktop Entry]\nType=Application\nName=Tufan Download Manager\n\
                      Exec=\"{quoted}\" {arg}\nIcon=tufandownloadmanager\nTerminal=false\n\
                      X-GNOME-Autostart-enabled=true\n"
-                )
+        )
     }
 }
 
@@ -2672,14 +2672,14 @@ pub fn missing_text(libs: &[&WindowLib], opening: bool) -> String {
     let names: Vec<&str> = libs.iter().map(|l| l.names[0]).collect();
     let names = ltr(&names.join(", "));
     let what = if opening {
-            // i18n: Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-            t("Tufan Download Manager can't open its window: this system lacks {libraries}.")
-        } else {
-            // i18n: Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-            t(
-                "Tufan Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.",
-            )
-        };
+        // i18n: Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+        t("Tufan Download Manager can't open its window: this system lacks {libraries}.")
+    } else {
+        // i18n: Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+        t(
+            "Tufan Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.",
+        )
+    };
     let what = fmt(what, &[("libraries", &names)]);
     let release = std::fs::read_to_string("/etc/os-release").unwrap_or_default();
     let how = match install_command(libs, &release) {
@@ -3492,7 +3492,10 @@ pub mod open_events {
             match tufan_ipc::parse_args(std::slice::from_ref(&item)) {
                 Some(cmd) => {
                     tracing::info!("opened from the system: {item}");
-                    let _ = self.ivars().tx.send(tufan_ipc::Incoming { cmd, reply: None });
+                    let _ = self
+                        .ivars()
+                        .tx
+                        .send(tufan_ipc::Incoming { cmd, reply: None });
                     (self.ivars().wake)();
                 }
                 None => tracing::info!("opened from the system, not a torrent: {item}"),
@@ -5550,8 +5553,8 @@ mod session_end_tests {
 mod host_copy_tests {
     use super::{HOST, MANIFEST, install_host_copy, registration_in, registration_with, runs};
     use crate::extension::Registration;
-    use tufan_ipc::browsers::Family;
     use std::path::Path;
+    use tufan_ipc::browsers::Family;
 
     fn program(dir: &Path, name: &str, body: &str) -> std::path::PathBuf {
         use std::os::unix::fs::PermissionsExt;
@@ -5656,8 +5659,7 @@ mod host_copy_tests {
             std::fs::create_dir_all(d).unwrap();
         }
         let write = |dir: &Path, path: &Path| {
-            let json =
-                serde_json::json!({ "name": "com.tufandownloadmanager.host", "path": path });
+            let json = serde_json::json!({ "name": "com.tufandownloadmanager.host", "path": path });
             std::fs::write(dir.join(MANIFEST), json.to_string()).unwrap();
         };
         let dirs = || vec![(a.clone(), Family::Chromium), (b.clone(), Family::Gecko)];
@@ -5908,11 +5910,11 @@ mod startup_tests {
     #[test]
     fn the_startup_entries_start_mdm_in_the_tray() {
         for exe in [
-                    "/home/ana/Apps/Tufan Download Manager.AppImage",
-                    "/opt/mdm/tufandownloadmanager",
-                    "/Applications/Tufan Download Manager.app/Contents/MacOS/tufandownloadmanager",
-                    "/home/a\\\"b$c/m&d<m>",
-                ] {
+            "/home/ana/Apps/Tufan Download Manager.AppImage",
+            "/opt/mdm/tufandownloadmanager",
+            "/Applications/Tufan Download Manager.app/Contents/MacOS/tufandownloadmanager",
+            "/home/a\\\"b$c/m&d<m>",
+        ] {
             for macos in [false, true] {
                 let text = startup_entry(Path::new(exe), macos);
                 assert!(text.contains("/startup"), "{text}");

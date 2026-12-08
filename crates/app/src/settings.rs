@@ -1,8 +1,8 @@
 //! App settings, saved with the download list (store.rs). Defaults are IDM 6.42's
 //! (notes/ui-spec/options-dialog.md, scheduler-and-misc.md).
 
-use tufan_ipc::capture::host_matches;
 use serde::{Deserialize, Serialize};
+use tufan_ipc::capture::host_matches;
 
 /// View → Window system's choice (Linux, #624), as saved in the settings.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -1289,7 +1289,11 @@ impl Settings {
     /// Properties → Connection..., `requestedit::apply_own`): the first site rule that names it
     /// and sets a proxy (#1960), else Options' ([`Self::proxy_for`]: the browser's, or Proxy /
     /// Socks). Options' network adapter holds it all the same (`Options::route`).
-    pub fn download_proxy(&self, url: &url::Url, context: &tufan_ipc::Command) -> tufan_engine::Proxy {
+    pub fn download_proxy(
+        &self,
+        url: &url::Url,
+        context: &tufan_ipc::Command,
+    ) -> tufan_engine::Proxy {
         match self.site_settings(url).proxy {
             Some(rule) => tufan_tools::proc::rule_proxy(&rule),
             None => self.proxy_for(context),
@@ -2618,8 +2622,8 @@ mod tests {
 /// once it holds them (`Settings::for_disk`), else sealed as `sealed` seals them. A rule from
 /// before has none; a password that can't be opened reads as none.
 mod sealed_rules {
-    use tufan_ipc::siterules::SiteRule;
     use serde::{Deserialize, Deserializer, Serialize, Serializer};
+    use tufan_ipc::siterules::SiteRule;
 
     use super::sealed::{open, seal};
 

@@ -16,7 +16,8 @@ pub const REPO: &str = "https://github.com/sakimlabs/tufan-download-manager";
 /// The creator's GitHub Sponsors page: Help → Support Tufan Download Manager, About's last line. The website, the
 /// extension's popup and the repository's Sponsor button (.github/FUNDING.yml) point there too.
 pub const SPONSORS: &str = "https://github.com/sakimlabs/tufan-download-manager/issues";
-const LATEST: &str = "https://api.github.com/repos/sakimlabs/tufan-download-manager/releases/latest";
+const LATEST: &str =
+    "https://api.github.com/repos/sakimlabs/tufan-download-manager/releases/latest";
 /// The repository on GitHub (`owner/name`): its release pages when GitHub's API refuses for its
 /// rate limit (#1337).
 const REPO_PATH: &str = "sakimlabs/tufan-download-manager";
@@ -541,12 +542,12 @@ impl Updates {
                         );
                     }
                     Some(Ok(Found::Latest)) => {
-                                            let line = crate::i18n::fmt(
-                                                crate::i18n::t(
-                                                    "You have the latest version of Tufan Download Manager ({version}).",
-                                                ),
-                                                &[("version", VERSION)],
-                                            );
+                        let line = crate::i18n::fmt(
+                            crate::i18n::t(
+                                "You have the latest version of Tufan Download Manager ({version}).",
+                            ),
+                            &[("version", VERSION)],
+                        );
                         winui::paragraph(&p, o.x + 11.0, o.y + 24.0, &line, ink, right, 13.0);
                         spoken_line(ui, r(o, 11.0, 10.0, 418.0, 22.0), "update-line", &line);
                     }
@@ -563,12 +564,12 @@ impl Updates {
                         spoken_line(ui, r(o, 11.0, 10.0, 418.0, 22.0), "update-line", &line);
                     }
                     Some(Ok(Found::Newer(rel))) => {
-                                            let line = crate::i18n::fmt(
-                                                crate::i18n::t(
-                                                    "Tufan Download Manager {version} is available (released {date}).",
-                                                ),
-                                                &[("version", &rel.version), ("date", &rel.date)],
-                                            );
+                        let line = crate::i18n::fmt(
+                            crate::i18n::t(
+                                "Tufan Download Manager {version} is available (released {date}).",
+                            ),
+                            &[("version", &rel.version), ("date", &rel.date)],
+                        );
                         winui::fit(
                             ui,
                             &p,
@@ -901,33 +902,33 @@ impl About {
         // A long translation pushes the links and OK down; the window grows with them.
         let extra = crate::dialogs::grow_extra(ctx, "about");
         window(
-                    ctx,
-                    "about",
-                    "About Tufan Download Manager",
-                    [420.0, 236.0 + extra],
-                    false,
-                    winui::BG(),
-                    |ui, o| {
-                        let p = ui.painter().clone();
-                        let ink = winui::TEXT();
-                        egui::Image::from_bytes(
-                                                    "bytes://tufan-48.png",
-                                                    include_bytes!("../assets/icons/app/tufan-48.png"),
-                                                )
-                        .paint_at(ui, winui::r(o, 16.0, 16.0, 48.0, 48.0));
-                        winui::text(
-                            &p,
-                            o.x + 80.0,
-                            o.y + 28.0,
-                            crate::i18n::t("Tufan Download Manager"),
-                            ink,
-                        );
-                        spoken_line(
-                            ui,
-                            r(o, 80.0, 14.0, 324.0, 18.0),
-                            "about-name",
-                            crate::i18n::t("Tufan Download Manager"),
-                        );
+            ctx,
+            "about",
+            "About Tufan Download Manager",
+            [420.0, 236.0 + extra],
+            false,
+            winui::BG(),
+            |ui, o| {
+                let p = ui.painter().clone();
+                let ink = winui::TEXT();
+                egui::Image::from_bytes(
+                    "bytes://tufan-48.png",
+                    include_bytes!("../assets/icons/app/tufan-48.png"),
+                )
+                .paint_at(ui, winui::r(o, 16.0, 16.0, 48.0, 48.0));
+                winui::text(
+                    &p,
+                    o.x + 80.0,
+                    o.y + 28.0,
+                    crate::i18n::t("Tufan Download Manager"),
+                    ink,
+                );
+                spoken_line(
+                    ui,
+                    r(o, 80.0, 14.0, 324.0, 18.0),
+                    "about-name",
+                    crate::i18n::t("Tufan Download Manager"),
+                );
                 let version = crate::i18n::fmt(
                     crate::i18n::t("Version {version} ({commit})"),
                     &[("version", VERSION), ("commit", COMMIT)],
@@ -942,8 +943,8 @@ impl About {
                     &version,
                 );
                 let about = crate::i18n::t(
-                                    "Tufan Download Manager is a modern, powerful, and easy-to-use download manager designed to organize and accelerate your downloads. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.",
-                                );
+                    "Tufan Download Manager is a modern, powerful, and easy-to-use download manager designed to organize and accelerate your downloads. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.",
+                );
                 let lines =
                     winui::paragraph(&p, o.x + 80.0, o.y + 72.0, about, ink, o.x + 404.0, 13.0);
                 spoken_line(
@@ -994,17 +995,17 @@ impl About {
                     crate::launch::open(format!("{REPO}/blob/main/ATTRIBUTION.md"));
                 }
                 // Its own row under them: the creator's Sponsors page (Help → Support Tufan Download Manager).
-                                y += 22.0;
-                                if winui::link(
-                                    ui,
-                                    &p,
-                                    o.x + 80.0,
-                                    y,
-                                    "Support Tufan Download Manager",
-                                    "support",
-                                ) {
-                                    support();
-                                }
+                y += 22.0;
+                if winui::link(
+                    ui,
+                    &p,
+                    o.x + 80.0,
+                    y,
+                    "Support Tufan Download Manager",
+                    "support",
+                ) {
+                    support();
+                }
                 // The last row ends above OK (at 204 when it fits as planned).
                 crate::dialogs::grow_px(ui.ctx(), "about", y + 12.0 - (o.y + 194.0));
                 let ok = winui::button(
@@ -1222,13 +1223,13 @@ impl TellFriend {
     }
 
     fn message() -> String {
-            crate::i18n::fmt(
-                crate::i18n::t(
-                    "I download with Tufan Download Manager: fast, free, and it looks like the download manager you already know. {link}",
-                ),
-                &[("link", SITE)],
-            )
-        }
+        crate::i18n::fmt(
+            crate::i18n::t(
+                "I download with Tufan Download Manager: fast, free, and it looks like the download manager you already know. {link}",
+            ),
+            &[("link", SITE)],
+        )
+    }
 
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<()> {
         let message = Self::message();
@@ -1732,46 +1733,40 @@ mod tests {
     }
 
     #[test]
-        fn help_pages_are_the_websites_in_the_interface_language() {
-            let at = |doc, lang| page_url(doc, lang);
+    fn help_pages_are_the_websites_in_the_interface_language() {
+        let at = |doc, lang| page_url(doc, lang);
+        assert_eq!(at("README.md", "en"), "https://sakim.xyz/help/");
+        assert_eq!(
+            at("README.md#tutorials", "en"),
+            "https://sakim.xyz/help/#tutorials"
+        );
+        assert_eq!(at("video.md", "de"), "https://sakim.xyz/de/help/video.html");
+        assert_eq!(
+            at("queues-and-scheduler.md#the-scheduler-window", "ar"),
+            "https://sakim.xyz/ar/help/queues-and-scheduler.html#the-scheduler-window"
+        );
+        assert_eq!(at("", "fr"), "https://sakim.xyz/fr/");
+        assert_eq!(at("", "en"), "https://sakim.xyz/");
+        // The site's folders: its own codes, a region read as its language, else English.
+        for (lang, folder) in [
+            ("pt-br", "/pt-br"),
+            ("pt", "/pt"),
+            ("zh-hans", "/zh-hans"),
+            ("es-mx", "/es"),
+            ("fr-ca", "/fr"),
+            ("zh-hant", ""),
+            ("sv", ""),
+            ("ca-es-valencia", ""),
+            ("he", ""),
+            ("", ""),
+        ] {
             assert_eq!(
-                at("README.md", "en"),
-                "https://sakim.xyz/help/"
+                at("options.md", lang),
+                format!("https://sakim.xyz{folder}/help/options.html"),
+                "{lang}"
             );
-            assert_eq!(
-                at("README.md#tutorials", "en"),
-                "https://sakim.xyz/help/#tutorials"
-            );
-            assert_eq!(
-                at("video.md", "de"),
-                "https://sakim.xyz/de/help/video.html"
-            );
-            assert_eq!(
-                at("queues-and-scheduler.md#the-scheduler-window", "ar"),
-                "https://sakim.xyz/ar/help/queues-and-scheduler.html#the-scheduler-window"
-            );
-            assert_eq!(at("", "fr"), "https://sakim.xyz/fr/");
-            assert_eq!(at("", "en"), "https://sakim.xyz/");
-            // The site's folders: its own codes, a region read as its language, else English.
-            for (lang, folder) in [
-                ("pt-br", "/pt-br"),
-                ("pt", "/pt"),
-                ("zh-hans", "/zh-hans"),
-                ("es-mx", "/es"),
-                ("fr-ca", "/fr"),
-                ("zh-hant", ""),
-                ("sv", ""),
-                ("ca-es-valencia", ""),
-                ("he", ""),
-                ("", ""),
-            ] {
-                assert_eq!(
-                    at("options.md", lang),
-                    format!("https://sakim.xyz{folder}/help/options.html"),
-                    "{lang}"
-                );
-            }
         }
+    }
 
     /// The repository's root.
     fn root() -> std::path::PathBuf {
@@ -1794,28 +1789,28 @@ mod tests {
     }
 
     #[test]
-        fn the_contributors_page_is_the_websites_in_every_language() {
-            // English is at the root (SITE_LANGS leaves it out); the others get their folder, as
-            // page_url's pages do.
-            assert_eq!(
-                contributors_page("en"),
-                "https://sakim.xyz/contributors.html"
-            );
-            assert_eq!(
-                contributors_page("de"),
-                "https://sakim.xyz/de/contributors.html"
-            );
-            // A regional code reads its base language.
-            assert_eq!(
-                contributors_page("es-mx"),
-                "https://sakim.xyz/es/contributors.html"
-            );
-            // The site has Simplified Chinese only.
-            assert_eq!(
-                contributors_page("zh-hant"),
-                "https://sakim.xyz/contributors.html"
-            );
-        }
+    fn the_contributors_page_is_the_websites_in_every_language() {
+        // English is at the root (SITE_LANGS leaves it out); the others get their folder, as
+        // page_url's pages do.
+        assert_eq!(
+            contributors_page("en"),
+            "https://sakim.xyz/contributors.html"
+        );
+        assert_eq!(
+            contributors_page("de"),
+            "https://sakim.xyz/de/contributors.html"
+        );
+        // A regional code reads its base language.
+        assert_eq!(
+            contributors_page("es-mx"),
+            "https://sakim.xyz/es/contributors.html"
+        );
+        // The site has Simplified Chinese only.
+        assert_eq!(
+            contributors_page("zh-hant"),
+            "https://sakim.xyz/contributors.html"
+        );
+    }
 
     /// Every user guide page the program links to (`doc` as page_url takes it): the literal
     /// pages given to open_page and the Help menu (`Cmd::HelpPage`) in the app's source, the
@@ -1828,9 +1823,8 @@ mod tests {
             docs.push(tufan_ipc::extension::help_doc(why));
         }
         let calls = regex::Regex::new(r#"(?:open_page|HelpPage)\(\s*"([^"]+)""#).unwrap();
-        let site =
-            regex::Regex::new(r"https://tufandownloadmanager\.com/help/([\w.-]*)(#[\w-]+)?")
-                .unwrap();
+        let site = regex::Regex::new(r"https://tufandownloadmanager\.com/help/([\w.-]*)(#[\w-]+)?")
+            .unwrap();
         let mut files = vec![];
         let mut dirs = vec![root().join("crates"), root().join("extension")];
         while let Some(dir) = dirs.pop() {

@@ -2071,8 +2071,8 @@ fn list_checks(me: &Path) {
         Looked::Video(_)
     ));
     let (args, _file) = cookies.args(page).unwrap();
-    let out =
-        tufan_tools::proc::look_up(&exe, &["-J".to_owned()], page, Duration::from_secs(30)).unwrap();
+    let out = tufan_tools::proc::look_up(&exe, &["-J".to_owned()], page, Duration::from_secs(30))
+        .unwrap();
     assert!(!out.without_cookies, "no cookies, so nothing to retry");
     let first = ["-J".to_owned()]
         .into_iter()

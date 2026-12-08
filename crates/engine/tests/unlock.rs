@@ -7,12 +7,12 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use futures::future::BoxFuture;
+use reqwest::header::{COOKIE, HeaderMap, HeaderValue};
+use tokio_util::sync::CancellationToken;
 use tufan_engine::{
     Destination, Download, Error, Options, Refusal, Request, ServiceFault, Unlocked, Unlocker,
 };
 use tufan_labserver::{Config, LabServer, content};
-use reqwest::header::{COOKIE, HeaderMap, HeaderValue};
-use tokio_util::sync::CancellationToken;
 use url::Url;
 
 /// What the fake service does with a link.

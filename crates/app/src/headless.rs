@@ -66,9 +66,9 @@ pub fn main(args: Vec<String>) -> ExitCode {
     }
     let Some(_instance) = tufan_ipc::instance_lock() else {
         eprintln!(
-                    "Another Tufan Download Manager uses the data folder {}.",
-                    data.display()
-                );
+            "Another Tufan Download Manager uses the data folder {}.",
+            data.display()
+        );
         return ExitCode::FAILURE;
     };
     tufan_crash::logs::init(&data, tufan_crash::logs::APP);
@@ -76,10 +76,10 @@ pub fn main(args: Vec<String>) -> ExitCode {
     // the one links added by hand go with (#668).
     crate::defaultbrowser::start();
     tracing::info!(
-            "Tufan Download Manager {} ({}) starting without a window",
-            crate::help::VERSION,
-            crate::help::COMMIT
-        );
+        "Tufan Download Manager {} ({}) starting without a window",
+        crate::help::VERSION,
+        crate::help::COMMIT
+    );
 
     // The command channel (the command line, the automation API) and the remote control send
     // their commands down one channel; each wakes the loop.

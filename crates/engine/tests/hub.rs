@@ -8,10 +8,10 @@
 use std::path::PathBuf;
 use std::time::Duration;
 
+use reqwest::header::{AUTHORIZATION, HeaderMap, HeaderValue};
 use tufan_engine::hub::{self, Apis, HubError, Kind, Package, Site, Source};
 use tufan_engine::{Destination, Download, Error, Options, Request};
 use tufan_labserver::{Config, LabServer, hub as lab};
-use reqwest::header::{AUTHORIZATION, HeaderMap, HeaderValue};
 
 fn opts() -> Options {
     Options {

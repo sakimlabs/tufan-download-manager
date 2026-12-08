@@ -6,9 +6,9 @@
 
 use std::sync::Arc;
 
+use tokio_util::sync::CancellationToken;
 use tufan_debrid::{Account, Credential, Debrid, Http, ServiceKind, Services, check, signin};
 use tufan_engine::Options;
-use tokio_util::sync::CancellationToken;
 
 const DEMO: &str = "staticDemoApikeyPrem";
 
