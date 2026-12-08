@@ -1,16 +1,15 @@
-# Builds the downloads: Windows (tools/installer/build.ps1: installer, portable zip, plain zip)
-# for x64, ARM64 and 32-bit (x86), the browser extension (tools/extension/pack.ps1: the Chromium
-# zip; Firefox's add-on goes to addons.mozilla.org only), Linux for x86-64 and ARM64
-# (build-linux.sh: AppImage, tar.gz, .deb, .rpm) and, experimental and not yet tested by us,
-# macOS (build-macos.sh: a .dmg for Apple Silicon, one for Intel; named "-experimental"). Each
-# build's programs are tried on the machine that built them first (tools/installer/smoke.py): the
-# processor they are for, and a download.
-# - A pushed tag vX.Y.Z (matching Cargo.toml's version) publishes a GitHub release with them and
-#   SHA256SUMS.txt, its notes from CHANGELOG.md (Help -> Check for updates sees it at once). The
-#   release waits for x64 Windows and the extensions: a failed build of another processor or
-#   system leaves its files out.
-# - Run by hand (Actions -> Release -> Run workflow) it only builds and keeps them as artifacts:
-#   nothing is published, and nothing is sent to addons.mozilla.org or the Chrome Web Store.
+# Builds Windows (x64, ARM64, x86), Linux (x86-64, ARM64) and the browser extensions.
+# Windows: installer, portable zip and standard zip (tools/installer/build.ps1).
+# Linux: AppImage, tar.gz, .deb and .rpm (tools/installer/build-linux.sh).
+# Browser: Chromium zip for Chrome, Edge, Brave, Opera and Vivaldi; Firefox is signed/published
+# through addons.mozilla.org when its signing secret is configured.
+# Each build's programs are smoke-tested on the machine that built them (tools/installer/smoke.py).
+# - A pushed tag vX.Y.Z matching Cargo.toml publishes a GitHub release with Windows, Linux and
+#   extension assets plus SHA256SUMS.txt and notes from CHANGELOG.md.
+# - Windows x64, Linux x86-64 and the extension are required; additional architectures are included
+#   when their builds succeed.
+# - A manual run (Actions -> Release -> Run workflow) only builds artifacts; it does not publish
+#   a GitHub release or send anything to a browser store.
 name: Release
 
 on:
@@ -360,41 +359,6 @@ jobs:
           name: ${{ matrix.arch == 'x64' && 'linux' || format('linux-{0}', matrix.arch) }}
           path: target/dist/*
 
-  macos:
-    needs: geo
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
-
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: geo-data
-          path: crates/geo/data
-
-      - name: Toolchain
-        run: rustup show active-toolchain || rustup toolchain install
-
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            target
-          key: release-${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
-          restore-keys: release-${{ runner.os }}-cargo-
-
-      - name: Apple Silicon and Intel .dmg
-        env:
-          GH_TOKEN: ${{ github.token }} # downloads the build's helpers signed in (fetch_release.py)
-        run: bash tools/installer/build-macos.sh
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: macos
-          path: target/dist/*
-
   publish:
     permissions:
       contents: write # the release
@@ -403,12 +367,13 @@ jobs:
       pull-requests: read
       id-token: write # build provenance: signs the attestation (Sigstore, keyless)
       attestations: write # build provenance: stores it on the repository
-    # x64 Windows is checked below by its files: the Windows job's result says failure when any
-    # processor's build failed, and only x64's must be there.
+    # The required x64 Windows, x86-64 Linux and extension assets are checked below.
+    # Other processor builds are included when available; their failure does not block the release.
     if: >-
-      always() && startsWith(github.ref, 'refs/tags/') && needs.windows.result != 'cancelled' &&
+      always() && startsWith(github.ref, 'refs/tags/') &&
+      needs.windows.result != 'cancelled' && needs.linux.result != 'cancelled' &&
       needs.extension.result == 'success'
-    needs: [windows, extension, linux, macos]
+    needs: [windows, extension, linux]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -423,7 +388,7 @@ jobs:
       # Build provenance: a signed record that each file was built here, by this workflow, from
       # this tag. Anyone can check a download with
       #   gh attestation verify <file> --repo ${{ github.repository }}
-      # (Windows, Linux, macOS and the extension: everything the release ships but the checksums.)
+      # (Windows, Linux and the browser extension: everything the release ships but the checksums.)
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: dist/TufanDownloadManager-*
@@ -434,10 +399,21 @@ jobs:
           TDM_RELEASE_KEY: ${{ secrets.TDM_RELEASE_KEY }}
         shell: pwsh
         run: |
-          # The release waits for x64 Windows (the names every copy before had): its files or none.
+          # Require the primary Windows x64 and Linux x86-64 packages plus the Chromium extension.
+          # Other architectures are attached when their build jobs produced artifacts.
           $v = "${{ github.ref_name }}".TrimStart("v")
-          foreach ($f in "setup.exe", "portable.zip", "x64.zip") {
-            if (-not (Test-Path "dist/TufanDownloadManager-$v-$f")) { throw "x64 Windows' $f isn't there: no release" }
+          $required = @(
+            "TufanDownloadManager-$v-setup.exe",
+            "TufanDownloadManager-$v-portable.zip",
+            "TufanDownloadManager-$v-x64.zip",
+            "TufanDownloadManager-$v-linux-x86_64.AppImage",
+            "TufanDownloadManager-$v-linux-x86_64.deb",
+            "TufanDownloadManager-$v-linux-x86_64.rpm",
+            "TufanDownloadManager-$v-linux-x86_64.tar.gz",
+            "TufanDownloadManager-$v-extension-chromium.zip"
+          )
+          foreach ($f in $required) {
+            if (-not (Test-Path "dist/$f")) { throw "Required release asset is missing: $f" }
           }
           # One SHA256SUMS.txt for every file (each build wrote its own).
           Remove-Item dist/SHA256SUMS*.txt -ErrorAction SilentlyContinue
@@ -471,10 +447,8 @@ jobs:
             Write-Warning "TDM_RELEASE_KEY isn't set: this release is unsigned, TDM won't update to it by itself, and TDM can't install ffmpeg until a signed ffmpeg-builds.txt is added to it (tools/release/ffmpeg_list.py)."
           }
           # Notes: the version's section of CHANGELOG.md ("## [X.Y.Z]" up to the next "## "),
-          # else GitHub's list of changes since the last tag. First, the browser add-on's stores
-          # (#1613: the release has no file for Firefox, and the stores' copies update themselves),
-          # then the invitation to try the macOS builds when they are there (Linux's files are no
-          # longer "-experimental").
+          # else GitHub's list of changes since the last tag. Include links to the browser add-on
+          # stores; the Chromium zip is attached for browsers that cannot use their store.
           $v = "${{ github.ref_name }}".TrimStart("v")
           $log = Get-Content CHANGELOG.md -Raw -ErrorAction SilentlyContinue
           $m = [regex]::Match("$log", "(?ms)^## \[$([regex]::Escape($v))\][^\n]*\n(.*?)(?=^## |\z)")
@@ -482,13 +456,6 @@ jobs:
           $stores = "**The browser add-on:** [Add to Firefox](https://addons.mozilla.org/firefox/addon/tufan-download-manager/) " +
             "(Zen, LibreWolf too) · [Add to Chrome, Edge, Brave, Opera, Vivaldi](https://chromewebstore.google.com/detail/tufan-download-manager/ejoleppdfgjdndddcjoehopknmlglojp). " +
             "The stores' copy updates itself; ``-extension-chromium.zip`` is only for a Chromium browser that can't use its store.`n`n"
-          $invite = ""
-          if ($files.Name -like "*-experimental*") {
-            $invite = "**On a Mac?** The ``-experimental`` files are fresh builds for Mac " +
-              "(Apple Silicon and Intel) that we haven't tried ourselves yet. Want to be among " +
-              "the first? Give them a go and tell us how it went in an " +
-              "[issue](https://github.com/${{ github.repository }}/issues).`n`n"
-          }
           # Last, "Thanks to": everyone who opened a pull request or an issue, or commented, on
           # GitHub since the previous release (by version) was published, with their avatars and
           # @-mentions (tools/contributors.py thanks; the maintainer, Claude and bots aren't
@@ -505,10 +472,10 @@ jobs:
             # Links into the repository (docs/x.md) would resolve against the release's page:
             # point them at the tagged files.
             $notes = $m.Groups[1].Value.Trim() -replace '\]\((?![a-z]+:|#)([^)\s]+)\)', '](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/$1)'
-            Set-Content -Encoding utf8 notes.md ($stores + $invite + $notes + $thanks)
+            Set-Content -Encoding utf8 notes.md ($stores + $notes + $thanks)
             gh release create "${{ github.ref_name }}" --latest --title $title --notes-file notes.md $all
           } else {
-            Set-Content -Encoding utf8 notes.md ($stores + $invite + $thanks.Trim())
+            Set-Content -Encoding utf8 notes.md ($stores + $thanks.Trim())
             gh release create "${{ github.ref_name }}" --latest --title $title --notes-file notes.md --generate-notes $all
           }
           # The website links to the latest published release: rebuild it now that the files are
