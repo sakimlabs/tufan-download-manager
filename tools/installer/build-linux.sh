@@ -154,6 +154,8 @@ cp -a "$system/." %{buildroot}/
 /usr/bin/tufandownloadmanager
 /usr/bin/tufandownloadmanager-nmhost
 /usr/bin/tufandownloadmanager-cli
+/usr/bin/tufandownloadmanager-mcp
+/usr/bin/TufanDownloadManager-Browser-Extension.zip
 /usr/share/applications/tufandownloadmanager.desktop
 /usr/share/icons/hicolor/256x256/apps/tufandownloadmanager.png
 /usr/share/tufandownloadmanager
