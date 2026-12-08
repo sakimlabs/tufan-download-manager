@@ -1087,7 +1087,6 @@
 #. {host} = a server name such as "example.com" (keep the braces as they are)
 	could not reach {host} ({cause})	could not reach {host} ({cause})
 #. text in helpers.rs
-#. Helpers: the last update check failed (no network...); MDM checks again later by itself
 	Couldn't check for updates: Tufan Download Manager tries again later	Couldn't check for updates: Tufan Download Manager tries again later
 #. text in extracting archives (a download's log, the Archive password window)
 #. in a download's log: {name} is the archive's file name, {why} the reason
@@ -2117,7 +2116,6 @@
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 	it is damaged, or not the archive its name says	it is damaged, or not the archive its name says
 #. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 	it is not an archive Tufan Download Manager extracts	it is not an archive Tufan Download Manager extracts
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
@@ -2917,7 +2915,6 @@
 #. text in the Options window
 	Not used: file parts are written next to the file	Not used: file parts are written next to the file
 #. text in the Options window
-#. Allowed certificates table: short reason label
 	Not yet valid	Not yet valid
 #. text in a dialog box
 #. \\n starts a new line: break lines where they fit the translation
@@ -3739,13 +3736,10 @@
 #. View → Draw with: a greyed note under why a graphics system doesn't draw MDM; {date}: the day that was found
 	Since {date}	Since {date}
 #. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries it again once the graphics driver is updated
 	Since {date}: Tufan Download Manager tries it again after a driver update	Since {date}: Tufan Download Manager tries it again after a driver update
 #. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries that graphics system again when it next starts
 	Since {date}: Tufan Download Manager tries it again at its next start	Since {date}: Tufan Download Manager tries it again at its next start
 #. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again
 	Since {date}: Tufan Download Manager tries it again on {retry}	Since {date}: Tufan Download Manager tries it again on {retry}
 #. message or event log entry in the main window
 #. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again, unless the graphics driver is updated before
@@ -5639,7 +5633,6 @@
 #. Video helpers: the computer's own JavaScript runtime, used as it is (MDM needn't download one); {runtime} = its name and version ("Node.js 24.11.0", "Deno 2.5.6"), {path} = where it is
 	{runtime}, your system's, nothing to download: {path}	{runtime}, your system's, nothing to download: {path}
 #. text in errors.rs
-#. a debrid service's error: too many requests; MDM waits and retries
 	{service} asks to slow down; Tufan Download Manager will try again in a minute	{service} asks to slow down; Tufan Download Manager will try again in a minute
 #. text in errors.rs
 #. a debrid service's error: it wants the user to allow this computer (it sent an email)
@@ -5647,6 +5640,7 @@
 #. text in errors.rs
 	{service} can't get this torrent: nobody shares it, or its link can't be read	{service} can't get this torrent: nobody shares it, or its link can't be read
 #. text in errors.rs
+#. a debrid service's error: it can't reach the file's host now; MDM retries later
 	{service} can't reach this file host right now; Tufan Download Manager will try again later	{service} can't reach this file host right now; Tufan Download Manager will try again later
 #. text in errors.rs
 #. a torrent through a debrid service: a file ticked in Add torrent isn't among the files the service has, so nothing was downloaded (rather than every file); {service} its name, {file} the file's path in the torrent
@@ -5676,6 +5670,7 @@
 #. a debrid service's error: the account has no premium (or it ended)
 	{service}: this needs a premium account	{service}: this needs a premium account
 #. text in errors.rs
+#. a debrid service's error: too many downloads at once through the account
 	{service}: too many downloads at once through your account; Tufan Download Manager will try again	{service}: too many downloads at once through your account; Tufan Download Manager will try again
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up
