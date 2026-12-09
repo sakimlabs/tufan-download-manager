@@ -1,11 +1,4 @@
 # Builds and validates the Tufan Download Manager browser extension on Linux.
-# This workflow is separate from the main release to allow independent validation.
-#
-# Triggers:
-# - Push to ci/linux-tufan-validation branch
-# - Manual workflow dispatch
-#
-# Does NOT publish to browser stores or create GitHub releases.
 name: Linux Extension Validation
 
 on:
@@ -13,19 +6,19 @@ on:
     branches: ["ci/linux-tufan-validation"]
   workflow_dispatch:
 
-# Read-only for job execution; artifacts are uploaded.
 permissions:
   contents: read
 
 jobs:
   extension:
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c # v7.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c
         with:
           node-version: 22
           # No npm cache - repository doesn't use npm dependencies for extension build
@@ -77,7 +70,7 @@ jobs:
           # Verify extension IDs using the verification script
           node tools/extension/verify-extension-id.js
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: tufan-extension-packages
           path: |
@@ -87,7 +80,8 @@ jobs:
             target/extension/chromium/
             target/extension/firefox/
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: compatibility-package
           path: target/extension/TufanDownloadManager-Browser-Extension.zip
+          if-no-files-found: error
