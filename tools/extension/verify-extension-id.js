@@ -46,7 +46,7 @@ function main() {
 
   // Verify Firefox extension ID
   const firefoxManifest = JSON.parse(fs.readFileSync(firefoxManifestPath, 'utf8'));
-  const firefoxId = firefoxManifest.applications.gecko.id;
+  const firefoxId = firefoxManifest.browser_specific_settings?.gecko?.id;
 
   if (firefoxId !== EXPECTED_FIREFOX_ID) {
     console.error(`ERROR: Firefox extension ID mismatch`);
