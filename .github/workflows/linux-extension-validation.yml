@@ -25,23 +25,37 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c # v7.1.0
         with:
           node-version: 22
-          cache: "npm"
+          # No npm cache - repository doesn't use npm dependencies for extension build
 
       # PowerShell required for pack.ps1. Installed with checksum verification.
+      # Using the same implementation as release.yml Linux job.
       - name: PowerShell
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if command -v pwsh >/dev/null; then exit 0; fi
+          if command -v pwsh >/dev/null; then
+            pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+            exit 0
+          fi
           v=7.4.6
           case "$(uname -m)" in aarch64) a=arm64 ;; *) a=x64 ;; esac
           file="powershell-$v-linux-$a.tar.gz"
-          python3 -c "import urllib.request, hashlib, os, sys; url = f'https://github.com/PowerShell/PowerShell/releases/download/v$v/$file'; dest = os.environ.get('RUNNER_TEMP', '/tmp') + '/$file'; urllib.request.urlretrieve(url, dest); expected_sha256 = urllib.request.urlopen(f'https://github.com/PowerShell/PowerShell/releases/download/v$v/hashes.sha256').read().decode().split('$file')[1].split()[0]; actual_sha256 = hashlib.sha256(open(dest, 'rb').read()).hexdigest(); sys.exit(0 if expected_sha256 == actual_sha256 else 1)"
+          python3 tools/installer/fetch_release.py PowerShell/PowerShell "v$v" "$file" "$RUNNER_TEMP/$file"
+          python3 tools/installer/fetch_release.py PowerShell/PowerShell "v$v" hashes.sha256 "$RUNNER_TEMP/hashes.sha256"
+          want=$(tr -d '\r' < "$RUNNER_TEMP/hashes.sha256" | awk -v f="$file" '{n=$2; sub(/^\*/, "", n)} n == f {print tolower($1)}')
+          got=$(sha256sum "$RUNNER_TEMP/$file" | cut -d' ' -f1)
+          if [ -z "$want" ] || [ "$want" != "$got" ]; then
+            echo "$file: checksum $got, expected ${want:-nothing}" >&2
+            exit 1
+          fi
           sudo mkdir -p /opt/microsoft/powershell/7
           sudo tar -xzf "$RUNNER_TEMP/$file" -C /opt/microsoft/powershell/7
           sudo chmod +x /opt/microsoft/powershell/7/pwsh
           sudo ln -sf /opt/microsoft/powershell/7/pwsh /usr/local/bin/pwsh
+          pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
 
       - name: Node.js tests
         run: node tools/extension/test.mjs
@@ -57,10 +71,11 @@ jobs:
 
       - name: Verify extension manifests
         run: |
+          # Verify version 1.1.1 in both manifests
           grep -q '"version": "1.1.1"' target/extension/chromium/manifest.json
           grep -q '"version": "1.1.1"' target/extension/firefox/manifest.json
-          grep -q '"key": "BMKBKMNCDNDLFGNPCIHDHNDPLOEGODIDB"' target/extension/chromium/manifest.json
-          echo "Extension ID and version verified"
+          # Verify extension IDs using the verification script
+          node tools/extension/verify-extension-id.js
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
