@@ -46,10 +46,15 @@ mkdir -p "$stage"
 # One tree in the usual Linux layout; every package is made from it.
 tree="$stage/tree"
 mkdir -p "$tree/usr/bin" "$tree/usr/share/applications" \
-  "$tree/usr/share/icons/hicolor/256x256/apps" "$tree/usr/share/tufandownloadmanager" \
+  "$tree/usr/share/icons/hicolor/16x16/apps" "$tree/usr/share/icons/hicolor/32x32/apps" \
+  "$tree/usr/share/icons/hicolor/48x48/apps" "$tree/usr/share/icons/hicolor/64x64/apps" \
+  "$tree/usr/share/icons/hicolor/128x128/apps" "$tree/usr/share/icons/hicolor/256x256/apps" \
+  "$tree/usr/share/icons/hicolor/512x512/apps" "$tree/usr/share/tufandownloadmanager" \
   "$tree/usr/share/doc/tufandownloadmanager"
 for p in "${programs[@]}"; do install -m 755 "$bin/$p" "$tree/usr/bin/$p"; done
 cp "$root/target/extension/TufanDownloadManager-Browser-Extension.zip" "$tree/usr/bin/"
+cp -r "$root/target/extension/chromium" "$tree/usr/share/tufandownloadmanager/extension-chromium"
+cp "$root/target/extension/tufan-firefox.xpi" "$tree/usr/share/tufandownloadmanager/tufan-firefox.xpi"
 # Crash reports: the release's symbols from the programs' debug info (the -symbols zip), then the
 # programs without it or their symbol table (#25; the build id that matches them to the symbols,
 # and the unwind tables, stay).
@@ -58,20 +63,16 @@ for p in "${programs[@]}"; do strip --strip-all "$tree/usr/bin/$p"; done
 # The oldest glibc the programs run on: the newest GLIBC_x.y symbol version they ask for. The
 # .deb and .rpm require it, so a system too old refuses the package instead of installing
 # programs that can't start ("GLIBC_2.38 not found" on Debian 12 from a build on Ubuntu 24.04).
-glibc=$(for p in "${programs[@]}"; do objdump -T "$tree/usr/bin/$p"; done \
-  | grep -o 'GLIBC_[0-9][0-9.]*' | sed 's/GLIBC_//' | sort -V | tail -1)
-[ -n "$glibc" ] || { echo "no glibc version found in the programs" >&2; exit 1; }
-echo "the programs need glibc $glibc or newer"
-cp -r "$root/target/extension/chromium" "$tree/usr/share/tufandownloadmanager/extension-chromium"
-cp "$root/target/extension/tufan-firefox.xpi" "$tree/usr/share/tufandownloadmanager/"
-cp "$root/LICENSE" "$root/ATTRIBUTION.md" "$tree/usr/share/doc/tufandownloadmanager/"
-python3 - "$root/art/Tufan Download Manager.png" \
-  "$tree/usr/share/icons/hicolor/256x256/apps/tufandownloadmanager.png" <<'EOF'
-import sys
-from PIL import Image
-Image.open(sys.argv[1]).convert("RGBA").resize((256, 256), Image.LANCZOS).save(sys.argv[2])
-EOF
-# StartupWMClass: the class every window of MDM carries (lib.rs APP_ID), so a window pinned to
+# Linux icon: use the supplied 256x256 icon from the official pack
+cp "$root/art/linux-icons/256x256.png" "$tree/usr/share/icons/hicolor/256x256/apps/tufandownloadmanager.png"
+# Also install other hicolor icon sizes
+cp "$root/art/linux-icons/16x16.png" "$tree/usr/share/icons/hicolor/16x16/apps/tufandownloadmanager.png"
+cp "$root/art/linux-icons/32x32.png" "$tree/usr/share/icons/hicolor/32x32/apps/tufandownloadmanager.png"
+cp "$root/art/linux-icons/48x48.png" "$tree/usr/share/icons/hicolor/48x48/apps/tufandownloadmanager.png"
+cp "$root/art/linux-icons/64x64.png" "$tree/usr/share/icons/hicolor/64x64/apps/tufandownloadmanager.png"
+cp "$root/art/linux-icons/128x128.png" "$tree/usr/share/icons/hicolor/128x128/apps/tufandownloadmanager.png"
+cp "$root/art/linux-icons/512x512.png" "$tree/usr/share/icons/hicolor/512x512/apps/tufandownloadmanager.png"
+# StartupWMClass: the class every window of Tufan carries (lib.rs APP_ID), so a window pinned to
 # the taskbar or the dock is this entry's, whatever name an AppImage manager gives the entry (#940).
 cat > "$tree/usr/share/applications/tufandownloadmanager.desktop" <<EOF
 [Desktop Entry]
@@ -84,7 +85,7 @@ Terminal=false
 Categories=Network;FileTransfer;
 StartupWMClass=tufandownloadmanager
 MimeType=x-scheme-handler/magnet;application/x-bittorrent;
-Keywords=mdm;idm;download manager;
+Keywords=tufan;download manager;
 EOF
 
 # tar.gz: the programs, the extension and the licence in one folder.
@@ -98,13 +99,13 @@ cp "$root/LICENSE" "$root/ATTRIBUTION.md" "$plain/"
 tar -C "$stage" -czf "$dist/$name.tar.gz" "$name"
 
 # .deb. Its dependencies, and the .rpm's: the libraries the window loads at run time. Without
-# libxkbcommon-x11 (winit's keyboard under X11, and XWayland, MDM's default in a Wayland session)
+# libxkbcommon-x11 (winit's keyboard under X11, and XWayland, Tufan's default in a Wayland session)
 # the window panics at start; EGL draws Wayland windows; without the CA certificates no download
 # starts, HTTP ones too ("No CA certificates were loaded from the system"). GTK pulls in the rest.
 # The browsers' host manifests for everyone (#266), in the .deb and .rpm only: each folder the
 # browsers read them from (/etc/opt/chrome, /etc/chromium, /etc/opt/edge, /usr/lib/mozilla and
 # /usr/lib64/mozilla), naming /usr/bin/tufandownloadmanager-nmhost. The package owns them, so
-# uninstalling it removes them (not conffiles: `apt remove` takes them too), and MDM writes none
+# uninstalling it removes them (not conffiles: `apt remove` takes them too), and Tufan writes none
 # in the home folder for a browser that reads them. The AppImage and the tar.gz register per user.
 system="$stage/system"
 "$tree/usr/bin/tufandownloadmanager-nmhost" --package-manifests "$system"
@@ -132,7 +133,7 @@ dpkg-deb --root-owner-group --build "$deb" "$dist/$name.deb"
 # .rpm, from the same tree (nothing is compiled by rpmbuild).
 rpm="$stage/rpm"
 mkdir -p "$rpm"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
-cat > "$rpm/SPECS/mdm.spec" <<EOF
+cat > "$rpm/SPECS/tufan.spec" <<EOF
 Name: tufandownloadmanager
 Version: $version
 Release: 1
@@ -157,13 +158,19 @@ cp -a "$system/." %{buildroot}/
 /usr/bin/tufandownloadmanager-mcp
 /usr/bin/TufanDownloadManager-Browser-Extension.zip
 /usr/share/applications/tufandownloadmanager.desktop
+/usr/share/icons/hicolor/16x16/apps/tufandownloadmanager.png
+/usr/share/icons/hicolor/32x32/apps/tufandownloadmanager.png
+/usr/share/icons/hicolor/48x48/apps/tufandownloadmanager.png
+/usr/share/icons/hicolor/64x64/apps/tufandownloadmanager.png
+/usr/share/icons/hicolor/128x128/apps/tufandownloadmanager.png
 /usr/share/icons/hicolor/256x256/apps/tufandownloadmanager.png
+/usr/share/icons/hicolor/512x512/apps/tufandownloadmanager.png
 /usr/share/tufandownloadmanager
 /usr/share/doc/tufandownloadmanager
 $(cd "$system" && find . -mindepth 1 -type d | sed 's|^\.||' | grep -Ev '^/(etc|etc/opt|usr|usr/lib|usr/lib64)$' | sort | sed 's|^|%dir |')
 $(cd "$system" && find . -type f | sed 's|^\.||' | sort)
 EOF
-rpmbuild --define "_topdir $rpm" --define "_build_id_links none" -bb "$rpm/SPECS/mdm.spec"
+rpmbuild --define "_topdir $rpm" --define "_build_id_links none" -bb "$rpm/SPECS/tufan.spec"
 cp "$rpm"/RPMS/$pkg_arch/*.rpm "$dist/$name.rpm"
 
 # AppImage: the same tree as an AppDir.
@@ -173,7 +180,7 @@ ln -s usr/bin/tufandownloadmanager "$appdir/AppRun"
 cp "$tree/usr/share/applications/tufandownloadmanager.desktop" "$appdir/"
 cp "$tree/usr/share/icons/hicolor/256x256/apps/tufandownloadmanager.png" "$appdir/"
 # appimagetool and the runtime it puts at the front of every AppImage, each at a fixed release and
-# checked by its sha256: their `continuous` tags move with every upstream commit, so the same MDM
+# checked by its sha256: their `continuous` tags move with every upstream commit, so the same Tufan
 # tag could otherwise be packaged with a different tool. A new version is a new pair of hashes here
 # (GitHub shows each file's sha256 on its release page).
 appimagetool_tag=1.9.1
@@ -194,7 +201,7 @@ python3 "$root/tools/installer/fetch_release.py" AppImage/type2-runtime "$runtim
   "runtime-$pkg_arch" "$runtime" "$runtime_sha"
 chmod +x "$tool"
 # Update information (#24): AppImageLauncher, Gear Lever and AppImageUpdate read it from the
-# AppImage, find the latest release's .zsync and download only the parts that changed. MDM's own
+# AppImage, find the latest release's .zsync and download only the parts that changed. Tufan's own
 # Update now doesn't need it. The pattern also matches the names up to 0.2.4, with "-experimental".
 update="gh-releases-zsync|sakimlabs|tufan-download-manager|latest|TufanDownloadManager-*-linux-$arch*.AppImage.zsync"
 # No FUSE on CI runners: the tool runs from its own extracted copy.
