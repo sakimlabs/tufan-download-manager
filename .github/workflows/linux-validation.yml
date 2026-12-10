@@ -67,7 +67,9 @@ jobs:
       - name: AppImage, tar.gz, .deb, .rpm
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tools/installer/build-linux.sh
+        run: |
+          cargo clean -p tufan-app
+          bash tools/installer/build-linux.sh
 
       - name: Smoke test
         run: python3 tools/installer/smoke.py target/release ${{ matrix.arch }}
