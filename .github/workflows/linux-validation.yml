@@ -79,3 +79,5 @@ jobs:
           name: ${{ matrix.arch == 'x64' && 'linux' || format('linux-{0}', matrix.arch) }}
           path: target/dist/*
           if-no-files-found: error
+
+# Trigger build validation at 2026-12-10 09:26:59
