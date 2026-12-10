@@ -1,10 +1,10 @@
 # Tufan Download Manager on a server, without a window (#157): docs/server.md.
 #
 #   docker build -t tufandownloadmanager .
-#   docker run -d --name mdm -p 8463:8463 -v mdm-config:/config -v /srv/downloads:/downloads \
+#   docker run -d --name tufan -p 8463:8463 -v tufan-config:/config -v /srv/downloads:/downloads \
 #     tufandownloadmanager
-#   docker logs mdm                                  # the address and a pairing code
-#   docker exec mdm tufandownloadmanager-cli pair   # another code
+#   docker logs tufan                                  # the address and a pairing code
+#   docker exec tufan tufandownloadmanager-cli pair   # another code
 #
 # PROFILE=release (the default) is what ships: slow to build (whole-program optimisation);
 # `--build-arg PROFILE=dev` builds quicker, for a try.
@@ -29,7 +29,7 @@ COPY . .
 # mounts either, so the classic builder (Ubuntu's docker.io, some NAS systems) builds it too.
 ENV CARGO_PROFILE_RELEASE_DEBUG=false
 RUN set -e; \
-    cargo build --locked --profile "$PROFILE" -p mdm-app -p mdm-cli; \
+    cargo build --locked --profile "$PROFILE" -p tufan-app -p tufan-nmhost -p tufan-cli -p tufan-mcp; \
     out="target/$PROFILE"; if [ "$PROFILE" = dev ]; then out=target/debug; fi; \
     mkdir -p /out; cp "$out/tufandownloadmanager" "$out/tufandownloadmanager-cli" /out/; \
     strip /out/*; \
@@ -49,5 +49,5 @@ VOLUME ["/config", "/downloads"]
 EXPOSE 8463
 # Any user works (`--user 99:100` on Unraid): it needs only to write /config and /downloads.
 USER 1000:1000
-# MDM handles docker stop's SIGTERM itself (it saves the list), so it runs as PID 1.
+# Tufan handles docker stop's SIGTERM itself (it saves the list), so it runs as PID 1.
 ENTRYPOINT ["tufandownloadmanager", "--headless"]
