@@ -1,4 +1,4 @@
-//! A downloaded archive extracted in process (`mdm_extract::extract`: zip, tar, tar.gz, tar.xz,
+//! A downloaded archive extracted in process (`tufan_extract::extract`: zip, tar, tar.gz, tar.xz,
 //! a single .gz or .xz), within small limits, into a folder of its own: nothing may land outside
 //! the destination, and no link may come out of it.
 //!
@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 use libfuzzer_sys::fuzz_target;
-use mdm_extract::{Limits, Policy, Subfolder};
+use tufan_extract::{Limits, Policy, Subfolder};
 
 /// One folder for the whole run, emptied after each input.
 fn root() -> &'static Path {
@@ -68,7 +68,7 @@ fuzz_target!(|data: &[u8]| {
         on_file: &mut on_file,
         cancel: None,
     };
-    let result = mdm_extract::extract(&archive, &mut policy);
+    let result = tufan_extract::extract(&archive, &mut policy);
 
     // Only the archive and the destination in the box, and only the box in the root.
     let mut top: Vec<_> = fs::read_dir(root)
