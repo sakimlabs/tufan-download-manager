@@ -8661,7 +8661,7 @@ checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
 
 [[package]]
 name = "tufan-app"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "arboard",
  "base64 0.23.1",
@@ -8731,7 +8731,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-cli"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "anyhow",
  "clap",
@@ -8750,7 +8750,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-cnl"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "aes 0.9.4",
  "axum",
@@ -8763,7 +8763,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-crash"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "async-trait",
  "breakpad-symbols",
@@ -8789,7 +8789,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-debrid"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "bytes",
  "chrono",
@@ -8809,7 +8809,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-engine"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -8862,7 +8862,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-extract"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "crc32fast",
  "flate2",
@@ -8876,14 +8876,14 @@ dependencies = [
 
 [[package]]
 name = "tufan-filedialog"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "rfd",
 ]
 
 [[package]]
 name = "tufan-geo"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "lzma-rust2",
  "png 0.18.1",
@@ -8892,7 +8892,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-ipc"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "craft-atomic",
  "dirs 7.0.0",
@@ -8905,7 +8905,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-labserver"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -8936,7 +8936,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-mcp"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "rmcp",
  "schemars 1.2.3",
@@ -8950,7 +8950,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-nmhost"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "chrono",
  "serde",
@@ -8961,7 +8961,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-remote"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -8982,7 +8982,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-tools"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -9015,7 +9015,7 @@ dependencies = [
 
 [[package]]
 name = "tufan-torrent"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "anyhow",
  "flate2",

@@ -3,6 +3,14 @@
 Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 `.github/workflows/release.yml`).
 
+## [1.1.2]
+
+- Tufan application branding and Linux icon updates.
+- Linux x64 and ARM64 AppImage, DEB, RPM and TAR.GZ support.
+- Linux desktop entry and launcher branding.
+- Docker build compatibility fixes.
+- Browser extension packaging and validation improvements.
+
 ## [Unreleased]
 
 These changes come in version 0.6.0.
