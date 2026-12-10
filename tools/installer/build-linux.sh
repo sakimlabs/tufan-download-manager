@@ -60,10 +60,14 @@ cp "$root/target/extension/tufan-firefox.xpi" "$tree/usr/share/tufandownloadmana
 # and the unwind tables, stay).
 python3 "$root/tools/installer/symbols.py" "linux-$arch" "$version" "$dist" "${programs[@]/#/$bin/}"
 for p in "${programs[@]}"; do strip --strip-all "$tree/usr/bin/$p"; done
+
+glibc=$(for p in "${programs[@]}"; do objdump -T "$tree/usr/bin/$p"; done \
+  | grep -o 'GLIBC_[0-9][0-9.]*' | sed 's/GLIBC_//' | sort -V | tail -1)
+[ -n "$glibc" ] || { echo "no glibc version found in the programs" >&2; exit 1; }
+echo "the programs need glibc $glibc or newer"
 # The oldest glibc the programs run on: the newest GLIBC_x.y symbol version they ask for. The
 # .deb and .rpm require it, so a system too old refuses the package instead of installing
 # programs that can't start ("GLIBC_2.38 not found" on Debian 12 from a build on Ubuntu 24.04).
-# Linux icon: use the supplied 256x256 icon from the official pack
 cp "$root/art/linux-icons/256x256.png" "$tree/usr/share/icons/hicolor/256x256/apps/tufandownloadmanager.png"
 # Also install other hicolor icon sizes
 cp "$root/art/linux-icons/16x16.png" "$tree/usr/share/icons/hicolor/16x16/apps/tufandownloadmanager.png"
