@@ -37,12 +37,7 @@ safari_manifest_path = os.path.join("extension", "manifest.safari.json")
 
 with open(chrome_manifest_path, encoding="utf-8") as f:
     chrome_manifest = json.load(f)
-    # Remove key for Chrome stores
-    chrome_manifest.pop("key", None)
-    # Use scripts instead of service_worker for broader compatibility
-    if "background" in chrome_manifest and "service_worker" in chrome_manifest["background"]:
-        chrome_manifest["background"]["scripts"] = chrome_manifest["background"].pop("service_worker")
-        chrome_manifest["background"]["persistent"] = False
+    # Preserve the manifest as-is for correct Chromium Extension ID and Manifest V3
 
 with open(firefox_manifest_path, encoding="utf-8") as f:
     firefox_manifest = json.load(f)
@@ -94,7 +89,7 @@ for browser in browsers:
     
     manifest_path = os.path.join(browser_dir, "manifest.json")
     with open(manifest_path, 'w', encoding='utf-8') as f:
-        json.dump(manifest, open(manifest_path, 'w'), indent=4)
+        json.dump(manifest, f, indent=4)
     
     print(f"Created {browser} extension")
 
