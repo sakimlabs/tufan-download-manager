@@ -4,12 +4,12 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 `.github/workflows/release.yml`).
 
 ## [1.1.2]
-|## [1.1.3]
-|
-|- Fixed unified browser-extension ZIP generator to preserve Chromium Manifest V3 and extension identity.
-|- Fixed Native Messaging connection failures caused by stripped extension public key.
-|- Resolved Chrome manifest warnings caused by invalid MV3 background configuration.
-|
+## [1.1.3]
+
+- Fixed unified browser-extension ZIP generator to preserve Chromium Manifest V3 and extension identity.
+- Fixed Native Messaging connection failures caused by stripped extension public key.
+- Resolved Chrome manifest warnings caused by invalid MV3 background configuration.
+
 
 - Tufan application branding and Linux icon updates.
 - Linux x64 and ARM64 AppImage, DEB, RPM and TAR.GZ support.
