@@ -225,9 +225,12 @@ jobs:
           New-Item -ItemType Directory -Force target/store | Out-Null
           Copy-Item target/extension/tufan-chrome-store.zip "target/store/TufanDownloadManager-$v-chrome-web-store.zip"
 
+      - name: Unified browser extensions ZIP
+        run: python3 tools/extension/create-unified-zip.py
+
       # The stores' tools, at the exact versions and hashes of tools/release/package-lock.json.
       - name: Store tools
-        if: ${{ startsWith(github.ref, 'refs/tags/') && (steps.keys.outputs.amo == 'true' || steps.keys.outputs.cws == 'true') }}
+        if: ${{ startsWith(github.ref, 'refs/tags/') && vars.PUBLISH_BROWSER_STORES == 'true' && (steps.keys.outputs.amo == 'true' || steps.keys.outputs.cws == 'true') }}
         working-directory: tools/release
         run: npm ci --ignore-scripts --no-audit --no-fund
 
@@ -235,7 +238,7 @@ jobs:
       # for review (not waited for); Firefox installs and updates it from its listing. The release
       # has no .xpi (the unsigned one is gone at Firefox's next restart, #1613).
       - name: Send the Firefox add-on to addons.mozilla.org
-        if: ${{ startsWith(github.ref, 'refs/tags/') && steps.keys.outputs.amo == 'true' }}
+        if: ${{ startsWith(github.ref, 'refs/tags/') && vars.PUBLISH_BROWSER_STORES == 'true' && steps.keys.outputs.amo == 'true' }}
         env:
           AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
           AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
@@ -258,7 +261,7 @@ jobs:
       # Chrome, Edge, Brave, Opera and Vivaldi update from the listing. A store refusal (a version
       # it has already) never fails the release.
       - name: Send the extension to the Chrome Web Store
-        if: ${{ startsWith(github.ref, 'refs/tags/') && steps.keys.outputs.cws == 'true' }}
+        if: ${{ startsWith(github.ref, 'refs/tags/') && vars.PUBLISH_BROWSER_STORES == 'true' && steps.keys.outputs.cws == 'true' }}
         continue-on-error: true
         env:
           CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
@@ -410,7 +413,8 @@ jobs:
             "TufanDownloadManager-$v-linux-x86_64.deb",
             "TufanDownloadManager-$v-linux-x86_64.rpm",
             "TufanDownloadManager-$v-linux-x86_64.tar.gz",
-            "TufanDownloadManager-$v-extension-chromium.zip"
+            "TufanDownloadManager-$v-extension-chromium.zip",
+            "TufanDownloadManager-$v-Browser-Extensions.zip"
           )
           foreach ($f in $required) {
             if (-not (Test-Path "dist/$f")) { throw "Required release asset is missing: $f" }
@@ -486,7 +490,7 @@ jobs:
     # A published Docker image for servers and NAS systems (docs/server.md, Dockerfile).
     name: docker
     needs: publish
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') && vars.PUBLISH_DOCKER == 'true'
     runs-on: ubuntu-latest
     permissions:
       packages: write
