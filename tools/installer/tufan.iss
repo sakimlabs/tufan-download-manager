@@ -60,7 +60,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 WizardStyle=modern
 SetupIconFile={#Root}\crates\app\assets\icons\app\tufan.ico
-UninstallDisplayIcon={app}\tufan-uninstall-v1.1.1.ico
+UninstallDisplayIcon={app}\{#AppExe},0
 UninstallDisplayName={#AppName}
 OutputDir={#Root}\target\dist
 ; x64's keeps the name it had before there were others: Tufan's Update now looks for it by name.
@@ -120,8 +120,6 @@ Source: "{#Bin}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
 Source: "{#Bin}\{#HostExe}"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
 Source: "{#Bin}\tufandownloadmanager-cli.exe"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
 Source: "{#Bin}\tufandownloadmanager-mcp.exe"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
-; Dedicated uninstaller icon for Programs and Features (avoids Windows icon cache)
-Source: "{#Root}\crates\app\assets\icons\app\tufan-uninstall-v1.1.1.ico"; DestDir: "{app}"; DestName: "tufan-uninstall-v1.1.1.ico"; Flags: ignoreversion
 ; The extension, for "Load unpacked" (Chromium) and about:debugging (Firefox) until it is in
 ; the stores.
 Source: "{#Root}\target\extension\chromium\*"; DestDir: "{app}\extension\chromium"; Flags: ignoreversion recursesubdirs
