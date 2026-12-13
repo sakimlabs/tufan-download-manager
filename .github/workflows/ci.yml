@@ -144,9 +144,9 @@ jobs:
       - name: Free runner disk before tests
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get clean
-          rm -rf /var/cache/apt/archives/*.deb
-          rm -rf /tmp/*
+          sudo apt-get clean || true
+          sudo rm -rf /var/cache/apt/archives/*.deb || true
+          rm -rf /tmp/* 2>/dev/null || true
 
       - name: Tests
         run: cargo test --workspace ${{ env.TARGET_ARGS }}
