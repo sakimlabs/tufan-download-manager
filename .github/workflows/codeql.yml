@@ -30,7 +30,8 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
-      security-events: write # upload the results to the Security tab
+      security-events: write # upload the results to the Security tab (includes read access)
+      actions: read
     strategy:
       fail-fast: false
       matrix:
