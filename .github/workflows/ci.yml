@@ -17,6 +17,7 @@ on:
       - "tools/website/**"
       - "i18n/site/**"
       - "docs/**"
+      - "art/**"
       - "**/*.md"
   pull_request:
     paths-ignore:
@@ -24,6 +25,7 @@ on:
       - "tools/website/**"
       - "i18n/site/**"
       - "docs/**"
+      - "art/**"
       - "**/*.md"
   # Actions -> CI -> Run workflow: every processor, on any branch.
   workflow_dispatch:
