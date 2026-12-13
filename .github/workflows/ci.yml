@@ -138,6 +138,16 @@ jobs:
       - name: Clippy
         run: cargo clippy --workspace --all-targets ${{ env.TARGET_ARGS }} -- -D warnings
 
+      # The test a_slow_disk_does_not_stop_the_transfer needs about 1 GB of free disk space;
+      # apt's packages (installed for the build) fill the runner's 14 GB. This is a CI
+      # infrastructure issue, not a code defect: free what the build used, not the system.
+      - name: Free runner disk before tests
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get clean
+          rm -rf /var/cache/apt/archives/*.deb
+          rm -rf /tmp/*
+
       - name: Tests
         run: cargo test --workspace ${{ env.TARGET_ARGS }}
 
