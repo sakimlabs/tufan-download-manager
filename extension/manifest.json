@@ -2,9 +2,9 @@
     "manifest_version": 3,
     "default_locale": "en",
     "name": "__MSG_name__",
-    "version": "1.1.3",
+    "version": "1.1.4",
     "description": "__MSG_description__",
-    "homepage_url": "https://tufan.sakim.xyz/",
+    "homepage_url": "https://sakim.xyz/tufan-download-manager/",
     "minimum_chrome_version": "116",
     "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqDv7WY8s+Hx1U2BtapZ+sD7NjtkkD3wztA/D+Sd1tJdXdNVGx8LBvETA/9CPqst+dmuOwrbvdFR/d0sCJqnPFRwCiDEr3ckblFuGR7xSRrFcJcAgwP2mFBxi8QpB8v5Jd9L6AYN+93DAwuP6zzwn0KoBqUpkRsOlj5pdenp1X3xeSTnqfEGBoOYN3Qv3/7f6T5mpximzkBZfZ9+DHMAEiIBQBmtX8DVoJiq7LY9rgM6aDyrZv4mA/X77ikkKSmr2xdHpA+d2kUnlqrPDd4WYyqZjbLaZDxfn4LeQHjL8IYz0xxGhR4sMoHgJhvX62o+KgCJVWdiS83Rf1JK/4cTdDwIDAQAB",
     "permissions": [
@@ -61,5 +61,6 @@
         "32": "icons/icon32.png",
         "48": "icons/icon48.png",
         "128": "icons/icon128.png"
-    }
+    },
+    "author": "Md. Sakim"
 }

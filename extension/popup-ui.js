@@ -519,10 +519,12 @@ async function copyText(text) {
 
 // ---- a copy loaded by hand ----------------------------------------------------------------------
 
-// The add-on's pages in the browsers' stores (the README's and the website's): the copy there is
-// signed, stays after a restart and the browser keeps it up to date.
-const STORE_FIREFOX = "https://github.com/sakimlabs/tufan-download-manager";
-const STORE_CHROME = "https://github.com/sakimlabs/tufan-download-manager";
+// Where an up-to-date copy comes from: Firefox's addons.mozilla.org listing
+// (the only store the extension is published in, by Md. Sakim), and for
+// Chromium browsers the GitHub release's single Browser-Extensions zip
+// (manual install; there is no Chrome Web Store listing).
+const STORE_FIREFOX = "https://addons.mozilla.org/firefox/addon/tufan-download-manager/";
+const STORE_CHROME = "https://github.com/sakimlabs/tufan-download-manager/releases/latest";
 
 // What the popup says about how this copy was installed (#1613), from management.getSelf()'s
 // `installType` (it needs no "management" permission, in Chromium or Firefox). Only a copy loaded

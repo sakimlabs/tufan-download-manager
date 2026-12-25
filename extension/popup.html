@@ -21,6 +21,17 @@
     </div>
     <!-- A copy loaded by hand: it won't update itself; the store's will (#1613). -->
     <p id="by-hand" class="note-bar by-hand" hidden><span data-icon="alert"></span><span><span id="by-hand-text"></span> <a id="by-hand-store" class="link" target="_blank" rel="noopener"></a></span></p>
+    <!-- A new release on GitHub (background.js checkForUpdate): its version, what changed, and
+         Update, which asks the app to download and install it itself. -->
+    <div id="update-banner" class="update-banner" role="status" hidden>
+      <p id="update-title" class="update-title"></p>
+      <p id="update-notes" class="update-notes" hidden></p>
+      <div class="update-actions">
+        <button id="update-now" type="button" class="btn accent small" data-i18n="popup_update_now"></button>
+        <a id="update-page" class="link" data-i18n="popup_update_page" target="_blank" rel="noopener"></a>
+      </div>
+      <p id="update-said" class="update-said" role="status" hidden></p>
+    </div>
 
     <nav class="tabs" role="tablist" data-i18n-label="popup_tabs">
       <button id="tab-downloads" class="tab" role="tab" type="button" aria-controls="panel-downloads" aria-selected="true">

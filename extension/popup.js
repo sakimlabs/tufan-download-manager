@@ -5,10 +5,10 @@
 // proxy, the video button in full screen, where downloads go, #157; Tufan's Options). background.js
 // does the work; popup-ui.js has the shared pieces.
 const ext = globalThis.browser ?? globalThis.chrome;
-const HELP = "https://sakim.xyz";
+const HELP = "https://sakim.xyz/tufan-download-manager/";
 const PROJECT_UPDATES = "https://github.com/sakimlabs/tufan-download-manager";
 // The creator's GitHub Sponsors page (the app's Help → Support Tufan): a plain link, in a new tab.
-const SPONSORS = "https://sakim.xyz";
+const SPONSORS = "https://sakim.xyz/tufan-download-manager/";
 const t = (key, ...subs) => ext.i18n.getMessage(key, subs) || key;
 const $ = (id) => document.getElementById(id);
 const ask = (m) => ext.runtime.sendMessage(m).catch(() => ({ ok: false }));
@@ -94,6 +94,50 @@ async function currentTab() {
   const [tab] = await ext.tabs.query({ active: true, currentWindow: true }).catch(() => []);
   return tab || null;
 }
+
+// ---- a new release ---------------------------------------------------------------------------
+
+// The banner above the tabs when GitHub has a newer release than this computer's Tufan
+// (background.js checkForUpdate, answered from its kept check while that is fresh). The notes
+// are the release's own words, put in as text only. Update asks the app, through the host, to
+// download and install it itself; when the app can't be reached the banner says so and the
+// release's page is the way.
+let updatePage = "https://github.com/sakimlabs/tufan-download-manager/releases";
+async function showUpdate() {
+  const u = await ask({ type: "update-check" });
+  const banner = $("update-banner");
+  banner.hidden = !(u && u.available && u.version);
+  if (banner.hidden) return;
+  $("update-title").textContent = t("popup_update_available", u.version);
+  const notes = $("update-notes");
+  notes.textContent = u.notes || "";
+  notes.hidden = !u.notes;
+  if (typeof u.page === "string" && u.page.startsWith("https://github.com/sakimlabs/tufan-download-manager/releases/")) {
+    updatePage = u.page;
+  }
+  $("update-page").href = updatePage;
+}
+$("update-now").addEventListener("click", async () => {
+  const button = $("update-now");
+  const said = $("update-said");
+  button.disabled = true;
+  said.textContent = t("popup_update_starting");
+  said.hidden = false;
+  const r = await ask({ type: "update-start" });
+  if (r.ok) {
+    // The app's window has it from here: downloading, installing, restarting itself.
+    said.textContent = t("popup_update_started");
+    return;
+  }
+  said.textContent = t(
+    ["not-installed", "not-running", "host-failed", "forbidden"].includes(r.why)
+      ? "popup_update_no_app"
+      : "popup_update_failed",
+  );
+  $("update-page").href = updatePage;
+  button.disabled = false;
+});
+showUpdate();
 
 // ---- the header: connected, to which Tufan -----------------------------------------------------
 

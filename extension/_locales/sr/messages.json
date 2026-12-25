@@ -126,10 +126,10 @@
     "message": "This copy was loaded manually: it won't update automatically, and the browser removes it when it restarts."
   },
   "popup_store_chrome": {
-    "message": "View Project on GitHub"
+    "message": "Get the latest extension zip"
   },
   "popup_store_firefox": {
-    "message": "View Project on GitHub"
+    "message": "Get it on addons.mozilla.org"
   },
   "popup_declined": {
     "message": "Остављено прегледачу: $name$",
@@ -932,5 +932,41 @@
   },
   "status_unreachable": {
     "message": "Сервер није доступан"
+  },
+  "popup_update_available": {
+    "message": "Tufan Download Manager $version$ is available",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.1.5"
+      }
+    }
+  },
+  "popup_update_now": {
+    "message": "Update"
+  },
+  "popup_update_page": {
+    "message": "Release notes"
+  },
+  "popup_update_starting": {
+    "message": "Starting the update in Tufan Download Manager…"
+  },
+  "popup_update_started": {
+    "message": "The update is downloading in Tufan Download Manager. It will install and restart automatically."
+  },
+  "popup_update_no_app": {
+    "message": "Tufan Download Manager couldn't be reached, so the update can't start automatically. Download it from the release notes page instead."
+  },
+  "popup_update_failed": {
+    "message": "The update couldn't be started automatically. Download it from the release notes page instead."
+  },
+  "status_update_available": {
+    "message": "Update available: Tufan Download Manager $version$",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.1.5"
+      }
+    }
   }
 }

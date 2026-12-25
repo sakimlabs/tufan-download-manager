@@ -431,7 +431,7 @@ const Downloads = (() => {
   }
 
   function openHelp(why) {
-    popupExt.tabs.create({ url: `https://tufandownloadmanager.com/help/browser-help.html#${why || "not-installed"}` });
+    popupExt.tabs.create({ url: `https://sakim.xyz/tufan-download-manager/#${why || "not-installed"}` });
   }
 
   function showAll() {
