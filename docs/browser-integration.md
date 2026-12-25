@@ -13,34 +13,32 @@ Browsers built on them work too: Chromium and Helium take the extension as Chrom
 Browser integration has two parts: a small helper program that the browser talks to, and the extension itself.
 
 1. Install MDM with the setup and keep **Set up browser integration (Chrome, Edge, Brave, Firefox)** ticked. This registers the helper. (The portable copy can't do this; see [Portable mode](portable.md).) On Linux and macOS MDM registers it itself, each time it starts, for the browsers installed then.
-2. Add the extension to each browser you use, as below: Firefox from its add-ons store, the others from the Chrome Web Store. On the first start this is a step of the setup window. Until a browser's extension has reached MDM, MDM's **Add Tufan Download Manager to your browser** window opens at each later start: it lists the browsers it found, and **Add the extension** opens the store's page in that browser. **Install it by hand** opens the steps for loading it without the store; **Don't ask again** stops the window.
+2. Add the extension to each browser you use, as below: Firefox from addons.mozilla.org (the only store the extension is published in, by the publisher Md. Sakim), every other browser manually from the single `Tufan Download Manager <version> Browser Extensions.zip` of the release (it is not in the Chrome Web Store, Edge Add-ons or Opera Add-ons). On the first start this is a step of the setup window. Until a browser's extension has reached MDM, MDM's **Add Tufan Download Manager to your browser** window opens at each later start: it lists the browsers it found, and **Add the extension** opens the add-ons page in Firefox, or prepares the manual install in a Chromium browser. **Don't ask again** stops the window.
 
 ![Add Tufan Download Manager to your browser: each browser found, with a button to its store page](images/help/browser-offer.webp)
-*MDM's own window opens each browser's store page for you.*
+*MDM's own window sets the extension up in each browser for you.*
 
 ### Firefox
 
-Firefox 140 or later is needed. Install the add-on from its page on addons.mozilla.org, [Tufan Download Manager](https://addons.mozilla.org/firefox/addon/mister-download-manager/): click **Add to Firefox**. Firefox keeps it updated. Zen and LibreWolf install it from the same page. (MDM's **Add Tufan Download Manager to your browser** window opens that page for you.)
+Firefox 140 or later is needed. Install the add-on from its page on addons.mozilla.org, [Tufan Download Manager](https://addons.mozilla.org/firefox/addon/tufan-download-manager/): click **Add to Firefox**. Firefox keeps it updated. Zen and LibreWolf install it from the same page. (MDM's **Add Tufan Download Manager to your browser** window opens that page for you.)
 
 For developers, Firefox can also load the add-on by hand: in `about:debugging`, **This Firefox → Load Temporary Add-on...**, choose `mdm-firefox.xpi`, which comes with MDM: in the `extension` folder where it is installed on Windows (as below), in `/usr/share/tufandownloadmanager` from the Linux packages. Firefox keeps that copy only until it restarts, and it doesn't update itself; its toolbar button's popup says so. The add-on from addons.mozilla.org is the one to use.
 
 ### Chrome, Edge, Brave, Opera and Vivaldi
 
-Install the extension from its page in the Chrome Web Store, [Tufan Download Manager](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp): click **Add to Chrome**. In Edge the button is **Get**: Edge first asks to **Allow extensions from other stores** (click **Allow**), then **Add extension**. The browser keeps it updated. MDM's **Add Tufan Download Manager to your browser** window opens that page in each browser for you, and Chrome may offer it by itself at its next start once MDM is installed.
+The extension is not published in the Chrome Web Store, Edge Add-ons, Opera Add-ons or any other store: install it manually. Download `Tufan Download Manager <version> Browser Extensions.zip` from the release and extract it somewhere permanent (the browser loads the extension from that folder, so don't delete it). It holds one folder per browser (`Chrome`, `Edge`, `Brave`, `Opera`, `Vivaldi`, `Chromium`), the Firefox files, and a `README.txt` with these steps. MDM's **Add Tufan Download Manager to your browser** window can also prepare the folder for you and open the right browser's extensions page.
 
-To load it by hand instead (a browser that can't use the store, or a build of your own): its files are in the `extension` folder where MDM is installed: `%LOCALAPPDATA%\Programs\Tufan Download Manager\extension` if you installed it for yourself, or `Program Files\Tufan Download Manager\extension` if you installed it for everyone. Every release also has them as their own download, `...-extension-chromium.zip` (unzip it first).
-
-1. Open the extensions page: `chrome://extensions`, `edge://extensions` or `brave://extensions`.
+1. Open the extensions page: `chrome://extensions`, `edge://extensions`, `brave://extensions`, `opera://extensions` or `vivaldi://extensions`.
 2. Turn on **Developer mode**.
-3. Click **Load unpacked** and choose the `extension\chromium` folder.
+3. Click **Load unpacked** and choose the folder named after your browser from the extracted zip. Its ID must be `mhbhjepaackhhlbaeibdgccgdkgicdmj`; a different ID means the wrong folder was loaded and MDM will refuse the connection.
 
 **Tufan Download Manager** appears in the list. Leave it turned on. Pin its button to the toolbar to see at a glance whether the browser reaches MDM.
 
 ### Helium
 
-[Helium](https://helium.computer/) installs the extension from the same page in the Chrome Web Store: click **Add to Chrome**. Helium fetches extensions through its own services, so this works only while they're allowed. If Helium says **Extension downloads are disabled**, open `helium://settings/privacy/services` (**Settings → Privacy and security → Helium services**), turn on **Allow connecting to Helium services** and **Proxy extension downloads and updates**, and click **Add to Chrome** again. With those off, load the extension by hand instead, as above (`chrome://extensions` works in Helium too).
+[Helium](https://helium.computer/) takes the extension manually, as Chrome does: load the `Chromium` folder from the Browser-Extensions zip unpacked (`chrome://extensions` works in Helium too).
 
-MDM's setup registers the helper where Helium looks for it, on Windows, Linux and macOS. On Linux and macOS MDM also offers the extension to Helium, through Helium's own services, so with them allowed it arrives by itself at Helium's next start (on macOS Helium asks first: **New extension added** in its menu, where you turn it on). The Linux packages (.deb, .rpm) leave that to the window below, writing nothing in your home folder. On Windows Helium can't be offered the extension this way: MDM's **Add Tufan Download Manager to your browser** window opens the store's page in Helium when Helium was installed with its setup; Helium from its zip isn't found there, so open the store's page in it yourself. Helium presents itself as Google Chrome, on purpose, so in **Options → General → Capture downloads from the following browsers** it is **Google Chrome**.
+MDM's setup registers the helper where Helium looks for it, on Windows, Linux and macOS. On Linux and macOS MDM also offers the extension to Helium, through Helium's own services, so with them allowed it arrives by itself at Helium's next start (on macOS Helium asks first: **New extension added** in its menu, where you turn it on). The Linux packages (.deb, .rpm) leave that to the window below, writing nothing in your home folder. On Windows Helium can't be offered the extension this way: load it manually as above. Helium presents itself as Google Chrome, on purpose, so in **Options → General → Capture downloads from the following browsers** it is **Google Chrome**.
 
 ### Safari (macOS)
 

@@ -1,12 +1,12 @@
 // Mister Download Manager updating itself: how this copy was installed, the release file that
 //! replaces it, and that file fetched and checked against the release's SHA256SUMS.txt, whose
-//! signature by Tufan's release key ([`crate::signed_by_mdm`]) is checked first. Putting the file
+//! signature by Tufan's release key ([`crate::signed_by_tufan`]) is checked first. Putting the file
 //! in place is the app's (`crates/app/src/update.rs`): it has to close itself to do it.
 
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use crate::{Error, signed_by_mdm, sum_for};
+use crate::{Error, signed_by_tufan, sum_for};
 
 /// How this copy of MDM was installed: what an update replaces, and how.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -127,9 +127,16 @@ impl Install {
         let Some(arch) = arch else {
             return Vec::new();
         };
+        // Release files carry the spaced display name ("Tufan Download Manager 1.1.4
+        // Setup.exe"). GitHub renames uploaded release assets, turning spaces into dots
+        // ("Tufan.Download.Manager.1.1.4.Setup.exe"), and releases before the rename used
+        // the joined hyphenated name ("TufanDownloadManager-1.1.4-setup.exe"): all three
+        // are candidates, in that order, so an update is found under whichever name the
+        // release actually holds. The checksum list is written with the dotted names
+        // (release.yml), matching the assets GitHub stores.
         let windows = |kind: &str| match arch {
             Arch::X64 => kind.to_owned(),
-            other => format!("{kind}-{}", other.name()),
+            other => format!("{kind} {}", other.name()),
         };
         let linux = matches!(
             self,
@@ -137,24 +144,30 @@ impl Install {
         );
         let (tail, ext) = match (self, arch) {
             (Install::System | Install::Source, _) => return Vec::new(),
-            (Install::Installer, _) => (windows("setup"), ".exe"),
-            (Install::PortableZip, _) => (windows("portable"), ".zip"),
+            (Install::Installer, _) => (windows("Setup"), ".exe"),
+            (Install::PortableZip, _) => (windows("Portable"), ".zip"),
             (Install::PlainZip, _) => (arch.name().to_owned(), ".zip"),
-            // One app per processor (tools/installer/build-macos.sh, #25). 0.2.4 and older look
-            // for the universal one, find it missing and offer the release's page instead.
-            (Install::Dmg, Arch::Arm64) => ("macos-arm64".to_owned(), ".dmg"),
-            (Install::Dmg, Arch::X64) => ("macos-x86_64".to_owned(), ".dmg"),
-            (_, Arch::X64) if linux => ("linux-x86_64".to_owned(), self.linux_ext()),
-            (_, Arch::Arm64) if linux => ("linux-arm64".to_owned(), self.linux_ext()),
+            (Install::Dmg, Arch::Arm64) => ("macOS arm64".to_owned(), ".dmg"),
+            (Install::Dmg, Arch::X64) => ("macOS x86_64".to_owned(), ".dmg"),
+            (_, Arch::X64) if linux => ("Linux x86_64".to_owned(), self.linux_ext()),
+            (_, Arch::Arm64) if linux => ("Linux arm64".to_owned(), self.linux_ext()),
             _ => return Vec::new(),
         };
-        let name = |tail: &str| format!("TufanDownloadManager-{version}-{tail}{ext}");
-        match (self, arch) {
-            (Install::Installer | Install::PortableZip | Install::PlainZip, _) => vec![name(&tail)],
-            // Linux on ARM came after "-experimental" went: it has no older name.
-            (_, Arch::Arm64) if linux => vec![name(&tail)],
-            _ => vec![name(&tail), name(&format!("{tail}-experimental"))],
+        let spaced = format!("Tufan Download Manager {version} {tail}{ext}");
+        let dotted = spaced.replace(' ', ".");
+        // The pre-rename name: joined, hyphenated, lower-case tail.
+        let old_tail = tail.replace(' ', "-").to_lowercase();
+        let old = format!("TufanDownloadManager-{version}-{old_tail}{ext}");
+        let mut names = vec![spaced, dotted, old];
+        // Linux/macOS files of older releases carried "-experimental" too.
+        if linux || matches!(self, Install::Dmg) {
+            if !(linux && arch == Arch::Arm64) {
+                names.push(format!(
+                    "TufanDownloadManager-{version}-{old_tail}-experimental{ext}"
+                ));
+            }
         }
+        names
     }
 
     /// A Linux file's extension.
@@ -248,7 +261,7 @@ impl Progress {
 }
 
 /// Fetch release file `name` from `assets` (name, download address) into `dir` with MDM's own
-/// engine (`net`), after checking the release's SHA256SUMS.txt is signed by MDM's key, and check
+/// engine (`net`), after checking the release's SHA256SUMS.txt is signed by Tufan's own release key (Md. Sakim), and check
 /// the file against it. Returns the file.
 pub async fn fetch(
     assets: &[(String, String)],
@@ -269,7 +282,7 @@ pub async fn fetch(
         &client,
         &url("SHA256SUMS.txt")?,
         &url("SHA256SUMS.txt.sig")?,
-        signed_by_mdm,
+        signed_by_tufan,
     )
     .await?;
     let expected =
@@ -415,9 +428,9 @@ Connection: close
     }
 
     #[tokio::test]
-    async fn a_release_file_is_taken_only_from_a_list_signed_by_mdm() {
-        let zip = "MisterDownloadManager-9.9.9-x64.zip";
-        let setup = "MisterDownloadManager-9.9.9-setup.exe";
+    async fn a_release_file_is_taken_only_from_a_list_signed_by_tufan() {
+        let zip = "TufanDownloadManager-9.9.9-x64.zip";
+        let setup = "TufanDownloadManager-9.9.9-setup.exe";
         let assets = |base: &str| -> Vec<(String, String)> {
             ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", zip, setup]
                 .iter()
@@ -425,11 +438,11 @@ Connection: close
                 .collect()
         };
         let base = serve(vec![
-            ("SHA256SUMS.txt", "mdm-SHA256SUMS.txt"),
-            ("SHA256SUMS.txt.sig", "mdm-SHA256SUMS.txt.sig"),
+            ("SHA256SUMS.txt", "tufan-SHA256SUMS.txt"),
+            ("SHA256SUMS.txt.sig", "tufan-SHA256SUMS.txt.sig"),
             (zip, zip),
             // Not what the signed list says it is.
-            (setup, "mdm-SHA256SUMS.txt"),
+            (setup, "tufan-SHA256SUMS.txt"),
         ]);
         let dir = tempfile::tempdir().unwrap();
         // Through MDM's own engine, as the app fetches it.
@@ -481,15 +494,15 @@ Connection: close
         let x64 = Some(Arch::X64);
         assert_eq!(
             Install::Installer.assets_on(x64, "0.2.2"),
-            ["TufanDownloadManager-0.2.2-setup.exe"]
+            ["Tufan Download Manager 0.2.2 Setup.exe", "Tufan.Download.Manager.0.2.2.Setup.exe", "TufanDownloadManager-0.2.2-setup.exe"]
         );
         assert_eq!(
             Install::PortableZip.assets_on(x64, "0.2.2"),
-            ["TufanDownloadManager-0.2.2-portable.zip"]
+            ["Tufan Download Manager 0.2.2 Portable.zip", "Tufan.Download.Manager.0.2.2.Portable.zip", "TufanDownloadManager-0.2.2-portable.zip"]
         );
         assert_eq!(
             Install::PlainZip.assets_on(x64, "0.2.2"),
-            ["TufanDownloadManager-0.2.2-x64.zip"]
+            ["Tufan Download Manager 0.2.2 x64.zip", "Tufan.Download.Manager.0.2.2.x64.zip", "TufanDownloadManager-0.2.2-x64.zip"]
         );
         // Linux and macOS: the plain name first, then the one up to 0.2.x.
         for (install, ext) in [
@@ -501,6 +514,8 @@ Connection: close
             assert_eq!(
                 install.assets_on(x64, "1.0.0"),
                 [
+                    format!("Tufan Download Manager 1.0.0 Linux x86_64{ext}"),
+                    format!("Tufan.Download.Manager.1.0.0.Linux.x86_64{ext}"),
                     format!("TufanDownloadManager-1.0.0-linux-x86_64{ext}"),
                     format!("TufanDownloadManager-1.0.0-linux-x86_64-experimental{ext}"),
                 ]
@@ -511,6 +526,8 @@ Connection: close
             assert_eq!(
                 Install::Dmg.assets_on(Some(arch), "1.0.0"),
                 [
+                    format!("Tufan Download Manager 1.0.0 macOS {name}.dmg"),
+                    format!("Tufan.Download.Manager.1.0.0.macOS.{name}.dmg"),
                     format!("TufanDownloadManager-1.0.0-macos-{name}.dmg"),
                     format!("TufanDownloadManager-1.0.0-macos-{name}-experimental.dmg"),
                 ]
@@ -533,27 +550,27 @@ Connection: close
         let (arm, x86) = (Some(Arch::Arm64), Some(Arch::X86));
         assert_eq!(
             Install::Installer.assets_on(arm, "1.0.0"),
-            ["TufanDownloadManager-1.0.0-setup-arm64.exe"]
+            ["Tufan Download Manager 1.0.0 Setup arm64.exe", "Tufan.Download.Manager.1.0.0.Setup.arm64.exe", "TufanDownloadManager-1.0.0-setup-arm64.exe"]
         );
         assert_eq!(
             Install::PortableZip.assets_on(arm, "1.0.0"),
-            ["TufanDownloadManager-1.0.0-portable-arm64.zip"]
+            ["Tufan Download Manager 1.0.0 Portable arm64.zip", "Tufan.Download.Manager.1.0.0.Portable.arm64.zip", "TufanDownloadManager-1.0.0-portable-arm64.zip"]
         );
         assert_eq!(
             Install::PlainZip.assets_on(arm, "1.0.0"),
-            ["TufanDownloadManager-1.0.0-arm64.zip"]
+            ["Tufan Download Manager 1.0.0 arm64.zip", "Tufan.Download.Manager.1.0.0.arm64.zip", "TufanDownloadManager-1.0.0-arm64.zip"]
         );
         assert_eq!(
             Install::Installer.assets_on(x86, "1.0.0"),
-            ["TufanDownloadManager-1.0.0-setup-x86.exe"]
+            ["Tufan Download Manager 1.0.0 Setup x86.exe", "Tufan.Download.Manager.1.0.0.Setup.x86.exe", "TufanDownloadManager-1.0.0-setup-x86.exe"]
         );
         assert_eq!(
             Install::PortableZip.assets_on(x86, "1.0.0"),
-            ["TufanDownloadManager-1.0.0-portable-x86.zip"]
+            ["Tufan Download Manager 1.0.0 Portable x86.zip", "Tufan.Download.Manager.1.0.0.Portable.x86.zip", "TufanDownloadManager-1.0.0-portable-x86.zip"]
         );
         assert_eq!(
             Install::PlainZip.assets_on(x86, "1.0.0"),
-            ["TufanDownloadManager-1.0.0-x86.zip"]
+            ["Tufan Download Manager 1.0.0 x86.zip", "Tufan.Download.Manager.1.0.0.x86.zip", "TufanDownloadManager-1.0.0-x86.zip"]
         );
         for (install, ext) in [
             (Install::TarGz, ".tar.gz"),
@@ -564,7 +581,7 @@ Connection: close
             // Linux on ARM came after "-experimental" went.
             assert_eq!(
                 install.assets_on(arm, "1.0.0"),
-                [format!("TufanDownloadManager-1.0.0-linux-arm64{ext}")]
+                [format!("Tufan Download Manager 1.0.0 Linux arm64{ext}"), format!("Tufan.Download.Manager.1.0.0.Linux.arm64{ext}"), format!("TufanDownloadManager-1.0.0-linux-arm64{ext}")]
             );
             assert!(install.assets_on(x86, "1.0.0").is_empty());
         }
@@ -592,30 +609,30 @@ Connection: close
     fn the_windows_names_are_build_ps1_s() {
         let script = include_str!("../../../tools/installer/build.ps1").replace("\r\n", "\n");
         assert!(script.contains(
-            "\nNew-Zip \"TufanDownloadManager-$version-portable$suffix\" $true\nNew-Zip \"TufanDownloadManager-$version-$Arch\" $false\n"
+            "\nNew-Zip \"Tufan Download Manager $version Portable$suffix\" $true\nNew-Zip \"Tufan Download Manager $version $Arch\" $false\n"
         ));
-        assert!(script.contains("$suffix = if ($Arch -eq \"x64\") { \"\" } else { \"-$Arch\" }"));
+        assert!(script.contains("$suffix = if ($Arch -eq \"x64\") { \"\" } else { \" $Arch\" }"));
         assert!(script.contains("[ValidateSet(\"x64\", \"arm64\", \"x86\")]"));
         let iss = include_str!("../../../tools/installer/tufan.iss").replace("\r\n", "\n");
         assert!(iss.contains(
-            "#if Arch == \"x64\"\nOutputBaseFilename=TufanDownloadManager-{#AppVersion}-setup\n#else\nOutputBaseFilename=TufanDownloadManager-{#AppVersion}-setup-{#Arch}\n#endif"
+            "#if Arch == \"x64\"\nOutputBaseFilename=Tufan Download Manager {#AppVersion} Setup\n#else\nOutputBaseFilename=Tufan Download Manager {#AppVersion} Setup {#Arch}\n#endif"
         ));
         for arch in [Arch::X64, Arch::Arm64, Arch::X86] {
             let (a, suffix) = match arch {
                 Arch::X64 => ("x64", String::new()),
-                other => (other.name(), format!("-{}", other.name())),
+                other => (other.name(), format!(" {}", other.name())),
             };
             assert_eq!(
                 Install::Installer.assets_on(Some(arch), "1.0.0"),
-                [format!("TufanDownloadManager-1.0.0-setup{suffix}.exe")]
+                [format!("Tufan Download Manager 1.0.0 Setup{suffix}.exe"), format!("Tufan.Download.Manager.1.0.0.Setup{}.exe", suffix.replace(' ', ".")), format!("TufanDownloadManager-1.0.0-setup{}.exe", suffix.replace(' ', "-"))]
             );
             assert_eq!(
                 Install::PortableZip.assets_on(Some(arch), "1.0.0"),
-                [format!("TufanDownloadManager-1.0.0-portable{suffix}.zip")]
+                [format!("Tufan Download Manager 1.0.0 Portable{suffix}.zip"), format!("Tufan.Download.Manager.1.0.0.Portable{}.zip", suffix.replace(' ', ".")), format!("TufanDownloadManager-1.0.0-portable{}.zip", suffix.replace(' ', "-"))]
             );
             assert_eq!(
                 Install::PlainZip.assets_on(Some(arch), "1.0.0"),
-                [format!("TufanDownloadManager-1.0.0-{a}.zip")]
+                [format!("Tufan Download Manager 1.0.0 {a}.zip"), format!("Tufan.Download.Manager.1.0.0.{a}.zip"), format!("TufanDownloadManager-1.0.0-{a}.zip")]
             );
         }
     }
@@ -626,7 +643,7 @@ Connection: close
     fn the_linux_names_are_build_linux_sh_s() {
         let script = include_str!("../../../tools/installer/build-linux.sh").replace("\r\n", "\n");
         assert!(
-            script.contains("\nname=\"TufanDownloadManager-$version-linux-$arch\"\n"),
+            script.contains("\nname=\"Tufan Download Manager $version Linux $arch\"\n"),
             "build-linux.sh names its files differently"
         );
         // Its processors, as the names say them.
@@ -648,11 +665,11 @@ Connection: close
             );
             assert_eq!(
                 install.assets_on(Some(Arch::X64), "1.0.0")[0],
-                format!("TufanDownloadManager-1.0.0-linux-x86_64{ext}")
+                format!("Tufan Download Manager 1.0.0 Linux x86_64{ext}")
             );
             assert_eq!(
                 install.assets_on(Some(Arch::Arm64), "1.0.0")[0],
-                format!("TufanDownloadManager-1.0.0-linux-arm64{ext}")
+                format!("Tufan Download Manager 1.0.0 Linux arm64{ext}")
             );
         }
     }

@@ -12,9 +12,9 @@ Every version is on the [Releases](https://github.com/anefzaoui/tufandownloadman
 
 | File | What it is |
 |---|---|
-| `TufanDownloadManager-<version>-setup.exe` | The installer. Pick this one unless you have a reason not to. It can set up browser integration and open `.torrent` files and magnet links with MDM. |
-| `TufanDownloadManager-<version>-portable.zip` | A portable copy. The download list and settings stay in a `data` folder next to the program, and nothing is written to the registry. Browser integration needs the installer. See [Portable mode](portable.md). |
-| `TufanDownloadManager-<version>-x64.zip` | The same programs without an installer. It keeps its data in `%APPDATA%\tufandownloadmanager`, like an installed copy. |
+| `Tufan Download Manager <version> Setup.exe` | The installer. Pick this one unless you have a reason not to. It can set up browser integration and open `.torrent` files and magnet links with MDM. |
+| `Tufan Download Manager <version> Portable.zip` | A portable copy. The download list and settings stay in a `data` folder next to the program, and nothing is written to the registry. Browser integration needs the installer. See [Portable mode](portable.md). |
+| `Tufan Download Manager <version> x64.zip` | The same programs without an installer. It keeps its data in `%APPDATA%\tufandownloadmanager`, like an installed copy. |
 
 These three are for 64-bit Windows on an Intel or AMD processor (x64), the usual PC. From
 version 0.6.0, each comes for two more kinds of PC too, with the processor in its name:
@@ -137,7 +137,7 @@ Browser integration is set up by MDM itself at each start (the browsers installe
 
 ## Install with the setup
 
-1. Run `TufanDownloadManager-<version>-setup.exe`.
+1. Run `Tufan Download Manager <version> Setup.exe`.
 2. Choose the language. Windows' display language is already selected. The setup offers every language MDM has, and MDM starts in the one you pick.
 3. Choose whether to install for you only or for everyone on the computer. For you only needs no administrator rights and goes to `%LOCALAPPDATA%\Programs\Tufan Download Manager`. For everyone goes to `Program Files`.
 4. Pick what the setup should do:
@@ -149,7 +149,7 @@ Browser integration is set up by MDM itself at each start (the browsers installe
 
 If MDM is already running, the setup asks it to save and close first. To update, use **Help → Check for updates → Update now**, or run the setup of the new version (or update with [WinGet](#with-winget)); your list and settings stay.
 
-Browser integration needs one more step in each browser: adding the extension. In Firefox, click **Add to Firefox** on [its page on addons.mozilla.org](https://addons.mozilla.org/firefox/addon/mister-download-manager/); in Chrome, Edge, Brave, Opera and Vivaldi, **Add to Chrome** on [its page in the Chrome Web Store](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp). [Browser integration](browser-integration.md) shows how.
+Browser integration needs one more step in each browser: adding the extension. In Firefox, click **Add to Firefox** on [its page on addons.mozilla.org](https://addons.mozilla.org/firefox/addon/tufan-download-manager/); in Chrome, Edge, Brave, Opera and Vivaldi, install it manually from the release's `Tufan Download Manager <version> Browser Extensions.zip` (extract it, turn on Developer mode, **Load unpacked**, pick your browser's folder). [Browser integration](browser-integration.md) shows how.
 
 ### Uninstall
 

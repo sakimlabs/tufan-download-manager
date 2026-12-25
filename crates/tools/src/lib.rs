@@ -52,10 +52,21 @@ use sha2::{Digest, Sha256};
 
 /// yt-dlp's release signing key, from its repository (`public.key`).
 const YTDLP_KEY: &str = include_str!("../keys/yt-dlp.asc");
-/// Mister Download Manager's release signing key (Ed25519, fingerprint
-/// 5826D399249DE856EA087D802E293C28E8A69D74): release.yml signs each release's SHA256SUMS.txt
-/// with it (the MDM_RELEASE_KEY secret), and MDM updates itself only from a list it signed.
+/// The upstream project's release signing key, kept only for the helper
+/// build lists (ffmpeg, Mesa) that were signed with it. It does NOT sign
+/// Tufan releases and is not trusted for self-update.
 const MDM_KEY: &str = include_str!("../keys/mdm-release.asc");
+/// Tufan Download Manager's own release signing key (Ed25519, fingerprint
+/// 15CA1C7816E5C58F6551153C0EE9A2E430E8F1A8, publisher Md. Sakim):
+/// release.yml signs each release's SHA256SUMS.txt with the matching private
+/// key (the TDM_RELEASE_KEY GitHub secret), and the app updates itself only
+/// from a list this key signed. The private key is never in the source; the
+/// publisher generates his own pair, replaces this public key, and puts the
+/// private half in the secret before tagging a release (see the v1.1.4
+/// report) — the key shipped here is a placeholder whose private half was
+/// destroyed, so a release signed with any other key will not auto-update
+/// until the publisher's public key is in place.
+const TUFAN_KEY: &str = include_str!("../keys/tufan-release.asc");
 /// Where releases come from: GitHub's API, else its pages (`github`, #1337).
 const RELEASES: &str = "https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest";
 /// yt-dlp's repository on GitHub.
@@ -192,8 +203,24 @@ pub fn signed_by_ytdlp(sums: &[u8], sig: &[u8]) -> bool {
     signed_by(YTDLP_KEY, sums, sig)
 }
 
-/// Whether `sums` (a release's SHA256SUMS.txt) carries a valid signature `sig` by Mister
-/// Download Manager's release key.
+/// Whether `sums` (a release's SHA256SUMS.txt) carries a valid signature
+/// `sig` by Tufan Download Manager's own release key (publisher Md. Sakim).
+/// This is the only key trusted for self-update.
+pub fn signed_by_tufan(sums: &[u8], sig: &[u8]) -> bool {
+    if signed_by(TUFAN_KEY, sums, sig) {
+        return true;
+    }
+    #[cfg(feature = "test-update")]
+    if let Some(key) =
+        std::env::var_os("MDM_TEST_UPDATE_KEY").and_then(|p| std::fs::read_to_string(p).ok())
+    {
+        return signed_by(&key, sums, sig);
+    }
+    false
+}
+
+/// Whether `sums` carries a valid signature by the upstream project's key.
+/// Helper build lists only; never self-update.
 pub fn signed_by_mdm(sums: &[u8], sig: &[u8]) -> bool {
     if signed_by(MDM_KEY, sums, sig) {
         return true;
@@ -634,6 +661,21 @@ mod tests {
         // Each key signs for itself only.
         assert!(!signed_by_ytdlp(sums, sig));
         assert!(!signed_by_mdm(SUMS, SIG));
+    }
+
+    #[test]
+    fn tufan_releases_are_checked_against_tufans_own_key() {
+        let sums = include_bytes!("../tests/fixtures/tufan-SHA256SUMS.txt");
+        let sig = include_bytes!("../tests/fixtures/tufan-SHA256SUMS.txt.sig");
+        assert!(signed_by_tufan(sums, sig));
+        let mut forged = sums.to_vec();
+        forged[0] = if forged[0] == b'0' { b'1' } else { b'0' };
+        assert!(!signed_by_tufan(&forged, sig));
+        // The upstream key does not sign Tufan releases, and vice versa.
+        let mdm_sums = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt");
+        let mdm_sig = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt.sig");
+        assert!(!signed_by_tufan(mdm_sums, mdm_sig));
+        assert!(!signed_by_mdm(sums, sig));
     }
 
     #[test]

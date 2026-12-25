@@ -368,8 +368,8 @@ mod tests {
     }
 
     const TUFAN: &str = "sakimlabs/tufan-download-manager";
-    const ZIP: &str = "MisterDownloadManager-9.9.9-x64.zip";
-    const SETUP: &str = "MisterDownloadManager-9.9.9-setup.exe";
+    const ZIP: &str = "TufanDownloadManager-9.9.9-x64.zip";
+    const SETUP: &str = "TufanDownloadManager-9.9.9-setup.exe";
 
     /// A release on the fake GitHub: its repository, its tag, its files as (name, fixture).
     type FakeRelease<'a> = (&'a str, &'a str, &'a [(&'a str, &'a str)]);
@@ -406,11 +406,11 @@ mod tests {
     #[tokio::test]
     async fn a_rate_limited_api_gives_way_to_the_release_pages() {
         let tufan_files: &[(&str, &str)] = &[
-            ("SHA256SUMS.txt", "mdm-SHA256SUMS.txt"),
-            ("SHA256SUMS.txt.sig", "mdm-SHA256SUMS.txt.sig"),
+            ("SHA256SUMS.txt", "tufan-SHA256SUMS.txt"),
+            ("SHA256SUMS.txt.sig", "tufan-SHA256SUMS.txt.sig"),
             (ZIP, ZIP),
             // Not what the signed list says it is.
-            (SETUP, "mdm-SHA256SUMS.txt"),
+            (SETUP, "tufan-SHA256SUMS.txt"),
         ];
         let ytdlp_files: &[(&str, &str)] = &[
             ("SHA2-256SUMS", "SHA2-256SUMS"),
