@@ -1693,7 +1693,10 @@ mod tests {
                 .map(|n| {
                     (
                         (*n).to_owned(),
-                        format!("{web}/{REPO_PATH}/releases/download/v9.9.9/{n}"),
+                        format!(
+                            "{web}/{REPO_PATH}/releases/download/v9.9.9/{}",
+                            n.replace(' ', "%20")
+                        ),
                     )
                 })
                 .collect();

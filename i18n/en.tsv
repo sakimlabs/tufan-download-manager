@@ -1563,6 +1563,8 @@
 #. button in the Options window
 #. the trailing ... means it opens a window: keep it
 	Export...	Export...
+#. message or event log entry in the main window
+	Exported. The .ef2 file contains session cookies in plain text: keep it private.	Exported. The .ef2 file contains session cookies in plain text: keep it private.
 #. text in the Options window
 	Extend the availability of Manifest 2 Chrome extensions	Extend the availability of Manifest 2 Chrome extensions
 #. window title in extension.rs
@@ -6209,6 +6211,9 @@ extension	Protected video	Protected video
 #. menu command of the download button over a video, shown after the user dragged the button elsewhere on this site: moves it back to its usual corner of the video
 extension	Put the button back in its corner	Put the button back in its corner
 #. text in the browser extension
+#. link in the update banner in the toolbar button's popup, to the new release's page on GitHub
+extension	Release notes	Release notes
+#. text in the browser extension
 #. command in the Downloads tab of the toolbar button's popup (the list of Tufan Download Manager's newest downloads): takes the download off the list, its file stays
 extension	Remove from list	Remove from list
 #. text in the browser extension
@@ -6295,6 +6300,9 @@ extension	Start it to see your downloads here.	Start it to see your downloads he
 #. button in the Downloads tab of the toolbar button's popup (the list of Tufan Download Manager's newest downloads) when the app isn't running; keep the name Tufan Download Manager as it is
 extension	Start Tufan Download Manager	Start Tufan Download Manager
 #. text in the browser extension
+#. under the update banner's Update button while the app is asked to update; keep the name Tufan Download Manager as it is
+extension	Starting the update in Tufan Download Manager…	Starting the update in Tufan Download Manager…
+#. text in the browser extension
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Tufan Download Manager's newest downloads) when it has just started and nothing has come yet
 #. the trailing ... means it is still going on: keep it
 extension	Starting...	Starting...
@@ -6331,6 +6339,12 @@ extension	The last download was left to the browser.	The last download was left 
 #. text in the browser extension
 #. under the list in the Downloads tab of the toolbar button's popup (the list of Tufan Download Manager's newest downloads) when there are more downloads than it shows; keep the name Tufan Download Manager as it is
 extension	The newest {shown} of {total}. Tufan Download Manager lists them all.	The newest {shown} of {total}. Tufan Download Manager lists them all.
+#. text in the browser extension
+#. under the update banner's Update button when the app refused or is too old to update itself
+extension	The update couldn't be started automatically. Download it from the release notes page instead.	The update couldn't be started automatically. Download it from the release notes page instead.
+#. text in the browser extension
+#. under the update banner's Update button once the app has taken the update over; keep the name Tufan Download Manager as it is
+extension	The update is downloading in Tufan Download Manager. It will install and restart automatically.	The update is downloading in Tufan Download Manager. It will install and restart automatically.
 #. text in the browser extension
 #. question in the Downloads tab of the toolbar button's popup (the list of Tufan Download Manager's newest downloads) before the finished downloads are taken off the list
 #. {count} = a number (keep the braces as they are)
@@ -6375,6 +6389,9 @@ extension	Tufan didn't answer	Tufan didn't answer
 #. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Tufan Download Manager as it is
 extension	Tufan Download Manager	Tufan Download Manager
 #. text in the browser extension
+#. under the update banner's Update button when the app isn't installed or running; keep the name Tufan Download Manager as it is
+extension	Tufan Download Manager couldn't be reached, so the update can't start automatically. Download it from the release notes page instead.	Tufan Download Manager couldn't be reached, so the update can't start automatically. Download it from the release notes page instead.
+#. text in the browser extension
 #. said briefly in the Downloads tab of the toolbar button's popup (the list of Tufan Download Manager's newest downloads) when the app didn't answer in time; keep the name Tufan Download Manager as it is
 extension	Tufan Download Manager didn't answer in time. Try again.	Tufan Download Manager didn't answer in time. Try again.
 #. text in the browser extension
@@ -6412,8 +6429,19 @@ extension	Tufan Download Manager then downloads through the same proxy as this b
 #. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Tufan Download Manager as it is
 extension	Tufan Download Manager then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Tufan Download Manager then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.
 #. text in the browser extension
+#. the update banner in the toolbar button's popup: a newer release is on GitHub; keep the name Tufan Download Manager as it is
+#. {version} = a version number (keep the braces as they are)
+extension	Tufan Download Manager {version} is available	Tufan Download Manager {version} is available
+#. text in the browser extension
 #. button on the download button over a video when it is off on this web site: turns it on again here; verb; very short
 extension	Turn on	Turn on
+#. text in the browser extension
+#. button in the update banner in the toolbar button's popup: the app downloads and installs the new version
+extension	Update	Update
+#. text in the browser extension
+#. the toolbar button's title when a newer release is on GitHub; keep the name Tufan Download Manager as it is
+#. {version} = a version number (keep the braces as they are)
+extension	Update available: Tufan Download Manager {version}	Update available: Tufan Download Manager {version}
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: the app is older than the extension; keep the name Tufan Download Manager as it is; short
 #. in the Downloads tab of the toolbar button's popup (the list of Tufan Download Manager's newest downloads) when the app is too old to list its downloads here; keep the name Tufan Download Manager as it is
