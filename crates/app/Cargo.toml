@@ -167,9 +167,9 @@ libc = "0.2.191"
 [build-dependencies]
 # Packs the translation catalogs (build.rs).
 brotli = "9.1.1"
-
-[target.'cfg(windows)'.build-dependencies]
-# Embeds the exe icon and version info (build.rs).
+# Embeds the exe icon and version info (build.rs). Unconditional: build-dependency
+# target cfgs describe the build host, so gating this on cfg(windows) left a Windows
+# program cross-built from Linux with no icon and no version info.
 winresource = "0.1"
 
 [dev-dependencies]
