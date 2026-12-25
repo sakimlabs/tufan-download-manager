@@ -37,7 +37,7 @@ No. MDM has no accounts, no analytics and no telemetry. It connects to the serve
 
 ### Who makes Tufan Download Manager? {#who-makes-it}
 
-MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on [GitHub]({{REPO}}). Bug reports, translations and code are all welcome.
+Tufan Download Manager is published by Md. Sakim. Bug reports are welcome on [GitHub]({{REPO}}); the official site is https://sakim.xyz/tufan-download-manager/.
 
 ## Installing
 
@@ -65,11 +65,11 @@ Open Windows **Settings → Apps**, find Tufan Download Manager and choose Unins
 
 ### Which browsers does it work with? {#browsers}
 
-Firefox (from [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/mister-download-manager/)), Google Chrome, Microsoft Edge, Brave, Opera and Vivaldi (from [the Chrome Web Store](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp)), through the MDM browser extension, and browsers built on them: Zen and LibreWolf, Helium. The extension hands downloads to MDM with their cookies and referrer, so files behind a sign-in still work, and it adds **Download with Tufan Download Manager** to the right-click menu and a **Download video** button over videos. See [Browser integration](/help/browser-integration.html).
+Firefox (from [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/tufan-download-manager/)), Google Chrome, Microsoft Edge, Brave, Opera and Vivaldi (manual install from the release's Browser-Extensions zip), through the MDM browser extension, and browsers built on them: Zen and LibreWolf, Helium. The extension hands downloads to MDM with their cookies and referrer, so files behind a sign-in still work, and it adds **Download with Tufan Download Manager** to the right-click menu and a **Download video** button over videos. See [Browser integration](/help/browser-integration.html).
 
 ### How do I install the browser extension? {#install-extension}
 
-Install MDM with the setup and keep **Set up browser integration** ticked. In Firefox, then open [the add-on's page on addons.mozilla.org](https://addons.mozilla.org/firefox/addon/mister-download-manager/) and click **Add to Firefox**. In Chrome, Edge, Brave, Opera and Vivaldi, open [its page in the Chrome Web Store](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp) and click **Add to Chrome** (Edge shows **Get**, and first asks to allow extensions from other stores). Can't use a store? Open the browser's extensions page, turn on Developer mode, choose **Load unpacked** and pick the `extension\chromium` folder in MDM's folder. The [tutorial](/help/guide-catch-browser-downloads.html) walks through it.
+Install MDM with the setup and keep **Set up browser integration** ticked. In Firefox, then open [the add-on's page on addons.mozilla.org](https://addons.mozilla.org/firefox/addon/tufan-download-manager/) and click **Add to Firefox**. In Chrome, Edge, Brave, Opera and Vivaldi, download the release's `TufanDownloadManager-<version>-Browser-Extensions.zip`, extract it somewhere permanent, open the browser's extensions page, turn on Developer mode, choose **Load unpacked** and pick the folder named after your browser. The [tutorial](/help/guide-catch-browser-downloads.html) walks through it.
 
 ### Why doesn't MDM take over my download? {#not-catching}
 

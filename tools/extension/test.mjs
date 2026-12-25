@@ -945,17 +945,17 @@ const ok = (what) => {
   let answered = 0;
   ({ sent, tabs } = await run(long, () => (++answered === 3 ? { ok: false, why: "not-running" } : { ok: true })));
   assert.equal(sent.length, 3);
-  assert.deepEqual(tabs, ["https://tufandownloadmanager.com/help/browser-help.html#not-running"]);
+  assert.deepEqual(tabs, ["https://sakim.xyz/tufan-download-manager/#not-running"]);
   // A link longer than a whole message: the others go, and the help page says one was left out.
   const huge = `https://x.test/${"x".repeat(MAX)}`;
   ({ sent, tabs } = await run([...long, huge]));
   assert.deepEqual(sent.flatMap((m) => m.links), long);
-  assert.deepEqual(tabs, ["https://tufandownloadmanager.com/help/browser-help.html#too-large"]);
+  assert.deepEqual(tabs, ["https://sakim.xyz/tufan-download-manager/#too-large"]);
   // Only such links: nothing goes, too large.
   let store;
   ({ sent, tabs, store } = await run([huge]));
   assert.deepEqual(sent, []);
-  assert.deepEqual(tabs, ["https://tufandownloadmanager.com/help/browser-help.html#too-large"]);
+  assert.deepEqual(tabs, ["https://sakim.xyz/tufan-download-manager/#too-large"]);
   assert.equal(store.status.why, "too-large");
   ok("Download all links: a list at the limit whole, past it in parts the host takes, failures explained");
 }
@@ -1395,7 +1395,7 @@ const ok = (what) => {
     await ask(listeners, { type: "open-post", url: "https://news.test/p/1" }, from);
     assert.deepEqual(await ask(listeners, { type: "open-post", url: "https://elsewhere.test/p/1" }, from), { ok: false }, "a post on this page's site only");
     assert.deepEqual(opened, [
-      { url: "https://tufandownloadmanager.com/download", openerTabId: 5, index: 3 },
+      { url: "https://sakim.xyz/tufan-download-manager/", openerTabId: 5, index: 3 },
       { url: "https://news.test/p/1", openerTabId: 5, index: 3 },
     ]);
     // A plain file: `direct` with it, and `show` back for "Show".
@@ -5865,18 +5865,20 @@ const MP4 = (() => {
   const getMessage = (key) => (en[key] ? en[key].message : "");
   const ctx = { chrome: { i18n: { getMessage, getUILanguage: () => "en-US" } }, console: quietConsole, URL };
   vm.runInNewContext(readText("../../extension/popup-ui.js"), ctx);
-  // No store listing yet: a copy loaded by hand points at the project's GitHub, both browsers.
-  const PROJECT = "https://github.com/sakimlabs/tufan-download-manager";
+  // Firefox is published on addons.mozilla.org (the only store); Chromium
+  // browsers install manually from the latest GitHub release's zip.
+  const PROJECT = "https://github.com/sakimlabs/tufan-download-manager/releases/latest";
+  const AMO = "https://addons.mozilla.org/firefox/addon/tufan-download-manager/";
   const note = (installType, firefox) => JSON.parse(JSON.stringify(ctx.installNote({ installType }, firefox)));
   assert.deepEqual(note("development", false), {
     text: "This copy was loaded manually and won't update automatically.",
-    link: "View Project on GitHub",
+    link: "Get the latest extension zip",
     href: PROJECT,
   });
   assert.deepEqual(note("development", true), {
     text: "This copy was loaded manually: it won't update automatically, and the browser removes it when it restarts.",
-    link: "View Project on GitHub",
-    href: PROJECT,
+    link: "Get it on addons.mozilla.org",
+    href: AMO,
   });
   for (const type of ["normal", "admin", "sideload", "other", undefined]) {
     for (const firefox of [false, true]) assert.equal(ctx.installNote({ installType: type }, firefox), null, `${type}, firefox ${firefox}`);
@@ -5898,7 +5900,7 @@ const MP4 = (() => {
     return els["by-hand"].hidden ? null : [els["by-hand-text"].textContent, els["by-hand-store"].textContent, els["by-hand-store"].href];
   };
   assert.deepEqual(await shown({ firefox: false, self: { installType: "development" } }), [en.popup_by_hand.message, en.popup_store_chrome.message, PROJECT]);
-  assert.deepEqual(await shown({ firefox: true, self: { installType: "development" } }), [en.popup_by_hand_firefox.message, en.popup_store_firefox.message, PROJECT]);
+  assert.deepEqual(await shown({ firefox: true, self: { installType: "development" } }), [en.popup_by_hand_firefox.message, en.popup_store_firefox.message, AMO]);
   for (const installType of ["normal", "admin", "sideload", "other"]) {
     assert.equal(await shown({ firefox: false, self: { installType } }), null, `Chromium ${installType}`);
     assert.equal(await shown({ firefox: true, self: { installType } }), null, `Firefox ${installType}`);
@@ -6105,8 +6107,8 @@ const until = async (what, ms, check) => {
   const before = { chrome: ["downloads", "contextMenus", "nativeMessaging", "cookies", "storage", "webRequest", "scripting", "declarativeNetRequestWithHostAccess", "proxy"], firefox: ["downloads", "contextMenus", "nativeMessaging", "cookies", "storage", "webRequest", "webRequestBlocking", "scripting"] };
   assert.deepEqual(JSON.parse(readText("../../extension/manifest.json")).permissions, before.chrome);
   assert.deepEqual(JSON.parse(readText("../../extension/manifest.firefox.json")).permissions, before.firefox);
-  const pack = readText("./pack.ps1");
-  for (const f of ["popup-ui.js", "popup-downloads.js"]) assert.ok(pack.includes(`"${f}"`), `pack.ps1 copies ${f}`);
+  const pack = readText("./pack.py");
+  for (const f of ["popup-ui.js", "popup-downloads.js"]) assert.ok(pack.includes(`"${f}"`), `pack.py copies ${f}`);
   ok("#1496 no new permissions; the popup's new scripts are packed");
 }
 
@@ -6332,6 +6334,80 @@ const until = async (what, ms, check) => {
   assert.equal(kept(["PNG", "JPEG", "AVIF", "GIF"], 0, 0), "");
   ok("#1781 Find images: the tab's frames together and typed; the kept ones to Link grabber with the page's context; Download all and selected links send the pictures too, marked");
 }
+// A new release on GitHub: the popup's banner data (version, the notes as plain text, the
+// release's page), the badge's arrow, the check kept for six hours, and Update asking the app
+// through the host to update itself. The same version: no banner. No app: Update says why, and
+// the popup points at the release's page.
+{
+  const API = "https://api.github.com/repos/sakimlabs/tufan-download-manager/releases/latest";
+  const release = (tag, body) => ({
+    body: JSON.stringify({
+      tag_name: tag,
+      html_url: `https://github.com/sakimlabs/tufan-download-manager/releases/tag/${tag}`,
+      body,
+      draft: false,
+      prerelease: false,
+    }),
+  });
+  served[API] = release(
+    "v0.3.0",
+    "## What's new\n- **Faster** [downloads](https://x.test) <script>alert(1)</script>\n- Fixed a crash\n```\nnot notes\n```",
+  );
+  fetched.length = 0;
+  const { api, calls, listeners, store } = fakeApi({ firefox: false });
+  load(api, false);
+  const u = await popupAsk(listeners, { type: "update-check" });
+  assert.deepEqual([u.available, u.version, u.current], [true, "0.3.0", "0.2.5"]);
+  assert.equal(u.page, "https://github.com/sakimlabs/tufan-download-manager/releases/tag/v0.3.0");
+  assert.ok(u.notes.includes("What's new") && u.notes.includes("• Faster downloads"), u.notes);
+  assert.ok(u.notes.includes("• Fixed a crash"), u.notes);
+  assert.ok(!/[<*`]/.test(u.notes) && !u.notes.includes("not notes"), `plain text only: ${u.notes}`);
+  const reads = () => fetched.filter((f) => f[0] === API);
+  assert.deepEqual(reads().map((f) => f[1]), ["omit"], "asked once, with no credentials");
+  assert.ok(calls.some((c) => c[0] === "badge" && c[1] === "↑"), "the badge's arrow");
+  assert.ok(calls.some((c) => c[0] === "title" && c[1].includes("0.3.0")), "the title names it");
+  // Kept: the popup again and a browser start ask GitHub no more for six hours.
+  await popupAsk(listeners, { type: "update-check" });
+  listeners.startup();
+  await settle();
+  assert.equal(reads().length, 1, "the kept check answers");
+  store.updateCheck.checkedAt -= 7 * 60 * 60 * 1000;
+  await popupAsk(listeners, { type: "update-check" });
+  assert.equal(reads().length, 2, "asked again once the kept check is old");
+  // Update pressed: one native message asking the app, no address of the extension's own.
+  assert.deepEqual(await popupAsk(listeners, { type: "update-start" }), { ok: true, why: null });
+  const asked = natives(calls).filter((m) => m.update);
+  assert.equal(asked.length, 1);
+  assert.equal(asked[0].url, undefined, "the extension downloads nothing itself");
+  // The same version as this copy: nothing to show, no arrow.
+  served[API] = release("v0.2.5", "- nothing new");
+  const same = fakeApi({ firefox: false });
+  load(same.api, false);
+  const u2 = await popupAsk(same.listeners, { type: "update-check" });
+  assert.deepEqual([u2.available, u2.version], [false, "0.2.5"]);
+  assert.ok(!same.calls.some((c) => c[0] === "badge" && c[1] === "↑"), "no arrow when current");
+  // A patch release counts too (1.1.5 after 1.1.4 is the usual update).
+  served[API] = release("v0.2.6", "- a fix");
+  const patch = fakeApi({ firefox: false });
+  load(patch.api, false);
+  assert.equal((await popupAsk(patch.listeners, { type: "update-check" })).available, true);
+  // No host (the app not installed): Update says why; the banner's release page is the way.
+  const gone = fakeApi({ firefox: false, host: false });
+  load(gone.api, false);
+  assert.deepEqual(await popupAsk(gone.listeners, { type: "update-start" }), { ok: false, why: "not-installed" });
+  // The popup's banner: its pieces are there, the notes go in as text, never as HTML.
+  const html = readText("../../extension/popup.html");
+  for (const id of ["update-banner", "update-title", "update-notes", "update-now", "update-page", "update-said"]) {
+    assert.ok(html.includes(`id="${id}"`), `popup.html has #${id}`);
+  }
+  const popup = readText("../../extension/popup.js");
+  assert.ok(popup.includes("notes.textContent = u.notes"), "notes as text");
+  assert.ok(!/update[^;\n]*innerHTML/.test(popup), "no HTML injection from release notes");
+  assert.ok(popup.includes('"popup_update_no_app"'), "no app is said plainly");
+  delete served[API];
+  ok("a new release: banner, plain notes, badge arrow, six-hour cache, Update asks the app; none when current, why when no app");
+}
+
 assert.deepEqual(complaints, [], "nothing written to the console as an error or warning");
 
 console.log(`extension: ${passed} checks passed`);

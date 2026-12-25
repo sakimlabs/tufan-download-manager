@@ -1050,8 +1050,6 @@
 	Continue anyway?	Continue anyway?
 #. button in a dialog box
 	Continue once	Continue once
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-	Contributors	Contributors
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Cook Islands	Cook Islands
@@ -3263,6 +3261,8 @@
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: label before the proxy choice
 	Proxy:	Proxy:
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+	Publisher: Md. Sakim	Publisher: Md. Sakim
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Puerto Rico	Puerto Rico
@@ -5979,6 +5979,12 @@ extension	Finished downloads cleared	Finished downloads cleared
 #. button: forget / unpair this server
 extension	Forget	Forget
 #. text in the browser extension
+#. link after popup_by_hand_firefox in the toolbar button's popup: opens the add-on's page on addons.mozilla.org, the only store it is published in; keep addons.mozilla.org as it is
+extension	Get it on addons.mozilla.org	Get it on addons.mozilla.org
+#. text in the browser extension
+#. link after popup_by_hand in the toolbar button's popup: opens the latest GitHub release, whose Browser-Extensions zip holds the manual-install extension for Chrome, Edge, Brave, Opera and Vivaldi (there is no Chromium store listing)
+extension	Get the latest extension zip	Get the latest extension zip
+#. text in the browser extension
 #. button on the download button over a video when the app didn't answer: opens the app's download page; Tufan is the app's short name, keep it; very short
 extension	Get Tufan	Get Tufan
 #. text in the browser extension
@@ -6421,10 +6427,6 @@ extension	Use advanced browser integration is off in Options → General.	Use ad
 #. text in the browser extension
 #. tab above the list of qualities in the menu under the download button over a video: the choices that include picture (video with sound); short, one word
 extension	Video	Video
-#. text in the browser extension
-#. link after popup_by_hand in the toolbar button's popup: opens the Tufan Download Manager project page on GitHub in a new tab; keep the name GitHub as it is
-#. link after popup_by_hand_firefox in the toolbar button's popup: opens the Tufan Download Manager project page on GitHub in a new tab; keep the name GitHub as it is
-extension	View Project on GitHub	View Project on GitHub
 #. text in the browser extension
 #. pairing failed: codes tried too fast
 extension	Wait a moment, then try again.	Wait a moment, then try again.

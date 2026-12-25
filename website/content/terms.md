@@ -19,7 +19,7 @@ priority: 0.3
 
 ## 1. Who we are
 
-Tufan Download Manager ("MDM", "the software") and the website tufandownloadmanager.com ("the site") are made by Ahmed Nefzaoui and contributors ("we"). By using the software or the site you accept these terms. If you don't, please don't use them.
+Tufan Download Manager ("MDM", "the software") and the website tufandownloadmanager.com ("the site") are published by Md. Sakim ("we"). By using the software or the site you accept these terms. If you don't, please don't use them.
 
 ## 2. The software's licence
 

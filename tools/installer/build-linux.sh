@@ -2,14 +2,14 @@
 # Builds the Linux release for this machine's processor into target/dist/ (up to 0.2.4, each
 # name ended in "-experimental"), <arch> being x86_64 on a 64-bit Intel or AMD machine and arm64
 # on a 64-bit ARM one:
-#   TufanDownloadManager-<version>-linux-<arch>.AppImage        runs on most distros
-#   TufanDownloadManager-<version>-linux-<arch>.AppImage.zsync  its updates (AppImage tools)
-#   TufanDownloadManager-<version>-linux-<arch>.tar.gz          the plain programs
-#   TufanDownloadManager-<version>-linux-<arch>.deb             Debian, Ubuntu, Mint
-#   TufanDownloadManager-<version>-linux-<arch>.rpm             Fedora, RHEL, openSUSE
+#   Tufan Download Manager <version> Linux <arch>.AppImage        runs on most distros
+#   Tufan Download Manager <version> Linux <arch>.AppImage.zsync  its updates (AppImage tools)
+#   Tufan Download Manager <version> Linux <arch>.tar.gz          the plain programs
+#   Tufan Download Manager <version> Linux <arch>.deb             Debian, Ubuntu, Mint
+#   Tufan Download Manager <version> Linux <arch>.rpm             Fedora, RHEL, openSUSE
 # Update now (crates/tools/src/update.rs), the website (tools/website/build.py) and the docs
 # look for these names, and still for the "-experimental" ones of older releases.
-# Needs: cargo, pwsh (the extension), python3 with Pillow (the icon), dpkg-deb, rpmbuild, network access (appimagetool is fetched),
+# Needs: cargo, python3 (the extension), python3 with Pillow (the icon), dpkg-deb, rpmbuild, network access (appimagetool is fetched),
 # and zsyncmake if the appimagetool fetched doesn't write the .zsync itself.
 # Build on the oldest Ubuntu you want to support: the programs need its glibc or newer.
 #   tools/installer/build-linux.sh [--no-build]
@@ -26,7 +26,7 @@ case "$(uname -m)" in
   aarch64) arch=arm64 deb_arch=arm64 pkg_arch=aarch64 ;;
   *) echo "no Linux release is built for $(uname -m)" >&2; exit 1 ;;
 esac
-name="TufanDownloadManager-$version-linux-$arch"
+name="Tufan Download Manager $version Linux $arch"
 programs=(tufandownloadmanager tufandownloadmanager-nmhost tufandownloadmanager-cli tufandownloadmanager-mcp)
 
 if [ "${1:-}" != "--no-build" ]; then
@@ -36,7 +36,7 @@ if [ "${1:-}" != "--no-build" ]; then
   CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=cargo"$'\x1f'"--remap-path-prefix=$root=tufan" \
     cargo build --release -p tufan-app -p tufan-nmhost -p tufan-cli -p tufan-mcp
 fi
-pwsh -NoProfile -File "$root/tools/extension/pack.ps1"
+python3 "$root/tools/extension/pack.py"
 
 mkdir -p "$dist"
 stage="$dist/stage-linux"
@@ -52,7 +52,9 @@ mkdir -p "$tree/usr/bin" "$tree/usr/share/applications" \
   "$tree/usr/share/icons/hicolor/512x512/apps" "$tree/usr/share/tufandownloadmanager" \
   "$tree/usr/share/doc/tufandownloadmanager"
 for p in "${programs[@]}"; do install -m 755 "$bin/$p" "$tree/usr/bin/$p"; done
-cp "$root/target/extension/TufanDownloadManager-Browser-Extension.zip" "$tree/usr/bin/"
+cp "$root/target/extension/Tufan Download Manager Browser Extension.zip" "$tree/usr/bin/"
+cp "$root/target/extension/Tufan Download Manager $version Browser Extensions.zip" "$tree/usr/share/tufandownloadmanager/"
+cp "$root/LICENSE" "$root/ATTRIBUTION.md" "$tree/usr/share/doc/tufandownloadmanager/"
 cp -r "$root/target/extension/chromium" "$tree/usr/share/tufandownloadmanager/extension-chromium"
 cp "$root/target/extension/tufan-firefox.xpi" "$tree/usr/share/tufandownloadmanager/tufan-firefox.xpi"
 # Crash reports: the release's symbols from the programs' debug info (the -symbols zip), then the
@@ -98,7 +100,8 @@ mkdir -p "$plain"
 for p in "${programs[@]}"; do cp "$tree/usr/bin/$p" "$plain/"; done
 cp -r "$tree/usr/share/tufandownloadmanager/extension-chromium" "$plain/extension-chromium"
 cp "$tree/usr/share/tufandownloadmanager/tufan-firefox.xpi" "$plain/"
-cp "$root/target/extension/TufanDownloadManager-Browser-Extension.zip" "$plain/"
+cp "$root/target/extension/Tufan Download Manager Browser Extension.zip" "$plain/"
+cp "$root/target/extension/Tufan Download Manager $version Browser Extensions.zip" "$plain/"
 cp "$root/LICENSE" "$root/ATTRIBUTION.md" "$plain/"
 tar -C "$stage" -czf "$dist/$name.tar.gz" "$name"
 
@@ -119,15 +122,16 @@ cp -r "$tree" "$deb"
 cp -r "$system/." "$deb/"
 rm -rf "$deb/usr/lib64"
 mkdir -p "$deb/DEBIAN"
+chmod 755 "$deb/DEBIAN"; chmod g-s "$deb/DEBIAN"
 cat > "$deb/DEBIAN/control" <<EOF
 Package: tufandownloadmanager
 Version: $version
 Architecture: $deb_arch
-Maintainer: Tufan Download Manager <https://github.com/sakimlabs/tufan-download-manager>
+Maintainer: Md. Sakim <https://sakim.xyz/tufan-download-manager/>
 Depends: libc6 (>= $glibc), libgtk-3-0, libgl1, libegl1, libxkbcommon0, libxkbcommon-x11-0, ca-certificates
 Section: net
 Priority: optional
-Homepage: https://github.com/sakimlabs/tufan-download-manager
+Homepage: https://sakim.xyz/tufan-download-manager/
 Description: Download manager
  Speeds up downloads with several connections at once, resumes them, catches them from the
  browser, and downloads videos and torrents.
@@ -143,7 +147,9 @@ Version: $version
 Release: 1
 Summary: Download manager
 License: GPL-3.0-or-later
-URL: https://github.com/sakimlabs/tufan-download-manager
+Vendor: Md. Sakim
+Packager: Md. Sakim
+URL: https://sakim.xyz/tufan-download-manager/
 Requires: glibc >= $glibc, gtk3, mesa-libGL, mesa-libEGL, libxkbcommon, libxkbcommon-x11, ca-certificates
 AutoReqProv: no
 
@@ -160,7 +166,7 @@ cp -a "$system/." %{buildroot}/
 /usr/bin/tufandownloadmanager-nmhost
 /usr/bin/tufandownloadmanager-cli
 /usr/bin/tufandownloadmanager-mcp
-/usr/bin/TufanDownloadManager-Browser-Extension.zip
+/usr/bin/Tufan Download Manager Browser Extension.zip
 /usr/share/applications/tufandownloadmanager.desktop
 /usr/share/icons/hicolor/16x16/apps/tufandownloadmanager.png
 /usr/share/icons/hicolor/32x32/apps/tufandownloadmanager.png
@@ -174,8 +180,12 @@ cp -a "$system/." %{buildroot}/
 $(cd "$system" && find . -mindepth 1 -type d | sed 's|^\.||' | grep -Ev '^/(etc|etc/opt|usr|usr/lib|usr/lib64)$' | sort | sed 's|^|%dir |')
 $(cd "$system" && find . -type f | sed 's|^\.||' | sort)
 EOF
-rpmbuild --define "_topdir $rpm" --define "_build_id_links none" -bb "$rpm/SPECS/tufan.spec"
-cp "$rpm"/RPMS/$pkg_arch/*.rpm "$dist/$name.rpm"
+if command -v rpmbuild >/dev/null; then
+  rpmbuild --define "_topdir $rpm" --define "_build_id_links none" -bb "$rpm/SPECS/tufan.spec"
+  cp "$rpm"/RPMS/$pkg_arch/*.rpm "$dist/$name.rpm"
+else
+  echo "warning: rpmbuild not found, skipping the .rpm (install rpm to build it)" >&2
+fi
 
 # AppImage: the same tree as an AppDir.
 appdir="$stage/AppDir"
@@ -207,7 +217,7 @@ chmod +x "$tool"
 # Update information (#24): AppImageLauncher, Gear Lever and AppImageUpdate read it from the
 # AppImage, find the latest release's .zsync and download only the parts that changed. Tufan's own
 # Update now doesn't need it. The pattern also matches the names up to 0.2.4, with "-experimental".
-update="gh-releases-zsync|sakimlabs|tufan-download-manager|latest|TufanDownloadManager-*-linux-$arch*.AppImage.zsync"
+update="gh-releases-zsync|sakimlabs|tufan-download-manager|latest|Tufan.Download.Manager.*.Linux.$arch*.AppImage.zsync"
 # No FUSE on CI runners: the tool runs from its own extracted copy.
 # zstd at its strongest level (#25; unpacking is as fast): the tool's 128K blocks stay, as 1M
 # blocks make the AppImage start slower (AppImage/appimagetool#64).
@@ -217,7 +227,11 @@ APPIMAGE_EXTRACT_AND_RUN=1 ARCH=$pkg_arch "$tool" -u "$update" --runtime-file "$
 # one that doesn't, zsyncmake makes it.
 [ -f "$name.AppImage.zsync" ] && mv "$name.AppImage.zsync" "$dist/"
 if [ ! -f "$dist/$name.AppImage.zsync" ]; then
-  (cd "$dist" && zsyncmake -u "$name.AppImage" -o "$name.AppImage.zsync" "$name.AppImage")
+  if command -v zsyncmake >/dev/null; then
+    (cd "$dist" && zsyncmake -u "$name.AppImage" -o "$name.AppImage.zsync" "$name.AppImage")
+  else
+    echo "warning: no .zsync written and zsyncmake not found, skipping it" >&2
+  fi
 fi
 
 rm -rf "$stage"

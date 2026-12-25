@@ -39,7 +39,7 @@ Tufan Download Manager comes with an [MCP](https://modelcontextprotocol.io) serv
 
 The home and download pages show two kinds of ratings, never mixed:
 
-- **The browser stores' own**: the rating, the number of ratings and the users that the [Firefox add-ons store](https://addons.mozilla.org/firefox/addon/mister-download-manager/) and the [Chrome Web Store](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp) show for MDM's extension, read again at every build of the site, with the day they were read. They stay as page text only.
+- **The Firefox add-on store's own**: the rating, the number of ratings and the users that the [Firefox add-ons store](https://addons.mozilla.org/firefox/addon/tufan-download-manager/) shows for the extension. The Chromium extension is installed manually from the release zip and has no store listing.
 - **This site's**: visitors rate MDM from one to five stars, can change their rating by picking again, or remove it. Beside the stars: the average, the number of ratings and how many gave each number of stars. Only these go into the page's structured data for search engines.
 
 One rating per visitor, and no free text. A rating is checked by Cloudflare Turnstile (a person, not a script), and a visitor can rate or remove at most eight times in ten minutes. The ratings service keeps the stars and a salted hash of the visitor's IP address, so the same visitor changes their rating instead of adding one; it never keeps the address itself. The [privacy policy](/privacy.html#this-website) says the same.

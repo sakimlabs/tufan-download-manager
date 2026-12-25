@@ -31,7 +31,7 @@ sign       Signs the list with gpg as MDM's release key (--local-user, its finge
            default), from the keyring of whoever runs it, into ffmpeg-builds.txt.sig; then
            verify. This script never reads a key file.
 verify     Checks the signature against the public key MDM pins (crates/tools/keys/
-           mdm-release.asc, in a keyring of its own made for the check) and that the list reads.
+           tufan-release.asc, in a keyring of its own made for the check) and that the list reads.
 
 release.yml signs and publishes the committed list with each release (ffmpeg-builds.txt and its
 .sig beside SHA256SUMS.txt), where MDM fetches it from its latest release. To move ffmpeg on
@@ -59,9 +59,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LIST = ROOT / "tools" / "release" / "ffmpeg-builds.txt"
-PINNED = ROOT / "crates" / "tools" / "keys" / "mdm-release.asc"
+PINNED = ROOT / "crates" / "tools" / "keys" / "tufan-release.asc"
 # MDM's release key (crates/tools/src/lib.rs, release.yml).
-FINGERPRINT = "5826D399249DE856EA087D802E293C28E8A69D74"
+FINGERPRINT = "15CA1C7816E5C58F6551153C0EE9A2E430E8F1A8"  # Md. Sakim; replace with the publisher key (see v1.1.4 report)
 REPO = "BtbN/FFmpeg-Builds"
 FORMAT = "mdm-ffmpeg-builds 1"
 # (system, processor) as Rust names them, and BtbN's name for that build.
