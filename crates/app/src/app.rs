@@ -51,8 +51,22 @@ enum Pending {
     Video(Box<crate::videodlg::VideoAdd>, bool),
 }
 
+/// A test-only folder-dialog answer (`MDM_TEST_MOVE_TO`), read in debug builds only.
+fn test_move_to() -> Option<std::ffi::OsString> {
+    if cfg!(debug_assertions) {
+        std::env::var_os("MDM_TEST_MOVE_TO")
+    } else {
+        None
+    }
+}
+
+/// How long a Save As request waits for its dialog before it is dropped.
+const SAVE_AS_TTL: Duration = Duration::from_secs(10 * 60);
+
 /// A pending Save As dialog request from the browser's quality menu.
 struct SaveAsRequest {
+    /// When it was asked, so an abandoned dialog's request is dropped ([`SAVE_AS_TTL`]).
+    created: Instant,
     /// Whether it's audio-only.
     audio_only: bool,
     /// The SaveAsPlace dialog state.
@@ -4113,6 +4127,31 @@ impl App {
             }
             return;
         }
+        // The browser popup's update banner: Update pressed there. The window comes up and the
+        // Check for updates window does the rest — the check already running or found is taken
+        // over (GitHub isn't asked twice, and nothing is downloaded twice), else a fresh one;
+        // a newer release with this copy's signed file then downloads, installs and restarts
+        // without asking again, the popup's press being the yes. A paired device never asks
+        // this (`remote`).
+        if cmd.update && !cmd.remote {
+            tracing::info!("browser integration: update asked from the extension's popup");
+            self.show_window(ctx);
+            match &mut self.updates {
+                Some(u) => u.install_when_found(),
+                None => {
+                    let mut u = match self.auto_update.take() {
+                        Some(slot) => crate::help::Updates::waiting(slot),
+                        None => crate::help::Updates::check(&self.rt, ctx),
+                    };
+                    u.install_when_found();
+                    self.updates = Some(u);
+                }
+            }
+            // Asked for now, as from the Help menu: it shows at once, full screen or not.
+            self.updates_auto = false;
+            self.raise_updates = true;
+            return;
+        }
         // The startup entry's (#226) or browser host's (#1333): this start began in the tray
         // (lib.rs), or MDM already ran; either way the window stays where it is.
         if cmd.startup || cmd.hidden {
@@ -6925,8 +6964,13 @@ impl App {
         let mut save_as_dialog = crate::dialogs::SaveAsPlace::new(Some(&self.ui_ctx));
         let save_as_path = save_as_dialog.name_in(&folder, &default_name);
 
+        // Drop abandoned requests (dialog never answered, extension gone) so the map
+        // cannot grow without bound.
+        self.save_as_requests
+            .retain(|_, r| now.duration_since(r.created) < SAVE_AS_TTL);
         // Store the pending SaveAs request.
         let request = SaveAsRequest {
+            created: now,
             audio_only,
             save_as: save_as_dialog,
             save_as_path,
@@ -6939,9 +6983,11 @@ impl App {
     }
 
     /// Poll for the result of a Save As dialog.
-    fn handle_save_as_poll(&mut self, token: &str, _now: Instant) -> ipc::api::VideoLookupAnswer {
+    fn handle_save_as_poll(&mut self, token: &str, now: Instant) -> ipc::api::VideoLookupAnswer {
         use ipc::api::{VideoLookupAnswer, lookup};
 
+        self.save_as_requests
+            .retain(|_, r| now.duration_since(r.created) < SAVE_AS_TTL);
         let Some(request) = self.save_as_requests.get_mut(token) else {
             return VideoLookupAnswer::of(lookup::GONE);
         };
@@ -13035,14 +13081,28 @@ impl App {
         } else {
             crate::transfer::export_text(&self.items)
         };
-        if let Err(e) = std::fs::write(path, text) {
-            self.notice = Some((
-                crate::i18n::mark("Export"),
-                crate::i18n::fmt(
-                    crate::i18n::t("The list could not be saved: {error}"),
-                    &[("error", &e.to_string())],
-                ),
-            ));
+        match std::fs::write(path, text) {
+            Err(e) => {
+                self.notice = Some((
+                    crate::i18n::mark("Export"),
+                    crate::i18n::fmt(
+                        crate::i18n::t("The list could not be saved: {error}"),
+                        &[("error", &e.to_string())],
+                    ),
+                ));
+            }
+            // An .ef2 file carries session cookies in plain text (that is the format):
+            // say so, so it isn't shared like a plain list of addresses.
+            Ok(()) if ef2 => {
+                self.notice = Some((
+                    crate::i18n::mark("Export"),
+                    crate::i18n::t(
+                        "Exported. The .ef2 file contains session cookies in plain text: keep it private.",
+                    )
+                    .to_owned(),
+                ));
+            }
+            Ok(()) => {}
         }
     }
 
@@ -13816,7 +13876,7 @@ impl App {
         self.move_rename_for = Some(id);
         winui::start_pick(&self.ui_ctx, "app-move-rename", move || {
             // Off-screen test runs have no Save As box to answer: that folder, the same name.
-            if let Some(dir) = std::env::var_os("MDM_TEST_MOVE_TO") {
+            if let Some(dir) = test_move_to() {
                 return Some(PathBuf::from(dir).join(&name));
             }
             crate::winui::file_dialog(&title)
@@ -13848,7 +13908,7 @@ impl App {
         self.move_many_for = ids;
         winui::start_pick(&self.ui_ctx, "app-move-many", move || {
             // Off-screen test runs have no folder dialog to answer.
-            if let Some(dir) = std::env::var_os("MDM_TEST_MOVE_TO") {
+            if let Some(dir) = test_move_to() {
                 return Some(PathBuf::from(dir));
             }
             crate::winui::file_dialog(&title)

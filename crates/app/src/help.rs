@@ -31,6 +31,8 @@ pub const CHECK_AFTER_START: std::time::Duration = std::time::Duration::from_sec
 /// The official website: the home page and the user guide, docs/*.md made into pages by
 /// tools/website/build.py. GitHub (REPO) keeps what is GitHub's: issues, releases, the source.
 pub const SITE: &str = "https://sakim.xyz";
+/// The product's reference page (About's publisher link, docs, installers).
+pub const PRODUCT_PAGE: &str = "https://sakim.xyz/tufan-download-manager/";
 
 /// The website's languages besides English, its folders (`/de/help/`): tools/website/sitei18n.py's
 /// LANGS, which a test keeps this list equal to. English is at the root.
@@ -68,14 +70,6 @@ pub fn page_url(doc: &str, lang: &str) -> String {
     };
     let folder = site_lang(lang).map(|l| format!("/{l}")).unwrap_or_default();
     format!("{SITE}{folder}{path}{anchor}")
-}
-
-/// The website's page that thanks everyone who sent a pull request, opened an issue or joined a
-/// conversation (About's **Contributors**), in the language `lang` when the site has it. Not a
-/// guide page: [`page_url`] would map it under `/help/`.
-fn contributors_page(lang: &str) -> String {
-    let folder = site_lang(lang).map(|l| format!("/{l}")).unwrap_or_default();
-    format!("{SITE}{folder}/contributors.html")
 }
 
 /// Open a page of the user guide on the website, in the interface language when the site has
@@ -221,7 +215,15 @@ async fn latest() -> Result<Found, String> {
     // MDM_DATA_DIR is for a separate list); MDM_UPDATE_WEB and MDM_UPDATE_RAW: other addresses
     // for GitHub's pages and files (tests of the way around the API's rate limit: the lab
     // server's fake GitHub, `/gh/web` and `/gh/raw`).
-    let var = |name: &str, default: &str| std::env::var(name).unwrap_or_else(|_| default.into());
+    // Test overrides only in debug builds: a release build must never take its update
+    // sources from the environment.
+    let var = |name: &str, default: &str| {
+        if cfg!(debug_assertions) {
+            std::env::var(name).unwrap_or_else(|_| default.into())
+        } else {
+            default.into()
+        }
+    };
     let sources = Sources {
         feed: var("MDM_UPDATE_FEED", LATEST),
         web: var("MDM_UPDATE_WEB", tufan_tools::github::WEB),
@@ -444,6 +446,13 @@ pub struct Updates {
     status: Option<UpdateStatus>,
     /// Update now pressed by a test (`/show update-now`, feature `test-update`).
     press: bool,
+    /// Update pressed in the browser extension's popup (`Command::update`): the user has
+    /// already said yes there, so a newer release with this copy's signed file is downloaded
+    /// and installed as soon as the check finds it, without Update now being pressed again
+    /// here. Spent once the download starts (Cancel then stays cancelled), and dropped when
+    /// there is nothing it can install (the latest version, a failed check, no signed file
+    /// for this copy: the window then offers what it always offers).
+    auto: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -461,12 +470,19 @@ impl Updates {
     }
 
     pub fn check(rt: &tokio::runtime::Handle, ctx: &egui::Context) -> Self {
+        Updates::waiting(check(rt, ctx))
+    }
+
+    /// A check already running (the automatic one) taken over, its answer landing here: the
+    /// extension's Update pressed while it runs asks GitHub no second time.
+    pub fn waiting(slot: Slot) -> Self {
         Updates {
-            slot: Some(check(rt, ctx)),
+            slot: Some(slot),
             result: None,
             job: None,
             status: None,
             press: false,
+            auto: false,
         }
     }
 
@@ -478,6 +494,16 @@ impl Updates {
             job: None,
             status: None,
             press: false,
+            auto: false,
+        }
+    }
+
+    /// Update was pressed in the browser extension's popup: install the newer release as soon
+    /// as it is found (see `auto`). On a window already open with the release found, the next
+    /// frame starts it; while a download runs, nothing changes.
+    pub fn install_when_found(&mut self) {
+        if self.job.is_none() {
+            self.auto = true;
         }
     }
 
@@ -492,6 +518,11 @@ impl Updates {
         if let Some(r) = self.slot.as_ref().and_then(|s| s.lock().unwrap().take()) {
             self.result = Some(r);
             self.slot = None;
+        }
+        // Nothing newer, or the check failed: the extension's yes has nothing to install, and
+        // a Retry here is the user's to press Update now after.
+        if matches!(self.result, Some(Ok(Found::Latest)) | Some(Err(_))) {
+            self.auto = false;
         }
         let install = tufan_tools::update::Install::detect();
         // The release file arrived (checked) and is in place (on the job's thread): TDM closes
@@ -772,6 +803,11 @@ impl Updates {
                         enter = false;
                     }
                 }
+                if download.is_some() && asset.is_none() && self.job.is_none() {
+                    // No signed file for this copy (or one just failed): nothing to install by
+                    // itself, whatever the extension asked.
+                    self.auto = false;
+                }
                 if let Some(rel) = download.as_ref().filter(|_| !managed) {
                     if let Some(asset) = asset {
                         let idle = self.job.is_none();
@@ -785,7 +821,9 @@ impl Updates {
                         if update.clicked()
                             || (enter && idle)
                             || (idle && std::mem::take(&mut self.press))
+                            || (idle && self.auto)
                         {
+                            self.auto = false;
                             self.status = None;
                             self.job = Some(crate::update::Job::start(
                                 rt,
@@ -965,24 +1003,31 @@ impl About {
                     x += w + 18.0;
                     at
                 };
-                let (home, source, people, credits) = (
+                let (home, source, publisher, credits) = (
                     place("Home page"),
                     place("Source code"),
-                    place("Contributors"),
+                    place("Publisher: Md. Sakim"),
                     place("Licenses and credits"),
                 );
-                if winui::link(ui, &p, home.0, home.1, "Home page", "home") {
-                    open_page("");
+                if winui::link(ui, &p, home.0, home.1, "Home page", "home") && !crate::offscreen() {
+                    crate::launch::open(PRODUCT_PAGE);
                 }
                 if winui::link(ui, &p, source.0, source.1, "Source code", "source") {
                     crate::launch::open(REPO);
                 }
-                // Who sent the pull requests, opened the issues and joined the conversations: the
-                // website builds the list from GitHub at every build, so it is never stale.
-                if winui::link(ui, &p, people.0, people.1, "Contributors", "contributors")
-                    && !crate::offscreen()
+                // The publisher (Md. Sakim) and the product's reference page.
+                // "Licenses and credits" stays: third-party library license
+                // notices are legally required, unlike contributor credit.
+                if winui::link(
+                    ui,
+                    &p,
+                    publisher.0,
+                    publisher.1,
+                    "Publisher: Md. Sakim",
+                    "publisher",
+                ) && !crate::offscreen()
                 {
-                    crate::launch::open(contributors_page(crate::i18n::code()));
+                    crate::launch::open(PRODUCT_PAGE);
                 }
                 if winui::link(
                     ui,
@@ -992,7 +1037,7 @@ impl About {
                     "Licenses and credits",
                     "credits",
                 ) {
-                    crate::launch::open(format!("{REPO}/blob/main/ATTRIBUTION.md"));
+                    crate::launch::open(format!("{REPO}/blob/master/ATTRIBUTION.md"));
                 }
                 // Its own row under them: the creator's Sponsors page (Help → Support Tufan Download Manager).
                 y += 22.0;
@@ -1402,6 +1447,21 @@ mod tests {
     }
 
     #[test]
+    fn the_extensions_update_installs_when_found() {
+        let release = Release {
+            version: "9.9.9".into(),
+            date: String::new(),
+            notes: String::new(),
+            page: String::new(),
+            assets: Vec::new(),
+        };
+        let mut u = Updates::found(release);
+        assert!(!u.auto, "the automatic check's window waits for Update now");
+        u.install_when_found();
+        assert!(u.auto, "the extension's Update is the yes");
+    }
+
+    #[test]
     fn a_release_is_read_from_github() {
         let json = r###"{"tag_name":"v0.2.0","published_at":"2026-11-05T10:00:00Z",
             "html_url":"https://github.com/x/y/releases/tag/v0.2.0","body":"## New\n- Faster",
@@ -1786,30 +1846,6 @@ mod tests {
             .filter_map(|l| l.trim().strip_prefix("(\"")?.split('"').next())
             .collect();
         assert_eq!(codes, SITE_LANGS);
-    }
-
-    #[test]
-    fn the_contributors_page_is_the_websites_in_every_language() {
-        // English is at the root (SITE_LANGS leaves it out); the others get their folder, as
-        // page_url's pages do.
-        assert_eq!(
-            contributors_page("en"),
-            "https://sakim.xyz/contributors.html"
-        );
-        assert_eq!(
-            contributors_page("de"),
-            "https://sakim.xyz/de/contributors.html"
-        );
-        // A regional code reads its base language.
-        assert_eq!(
-            contributors_page("es-mx"),
-            "https://sakim.xyz/es/contributors.html"
-        );
-        // The site has Simplified Chinese only.
-        assert_eq!(
-            contributors_page("zh-hant"),
-            "https://sakim.xyz/contributors.html"
-        );
     }
 
     /// Every user guide page the program links to (`doc` as page_url takes it): the literal

@@ -429,6 +429,16 @@ impl Extracts {
     }
 }
 
+/// A test-only environment override, read in debug builds only: a release build must
+/// never run a program or move files where the environment says.
+fn test_env(name: &str) -> Option<std::ffi::OsString> {
+    if cfg!(debug_assertions) {
+        std::env::var_os(name)
+    } else {
+        None
+    }
+}
+
 /// Tests only: the 7-Zip program to use instead of the one installed; empty or `none`: as if
 /// 7-Zip weren't installed (the "needs 7-Zip" message). Never set for users.
 const TEST_7ZIP: &str = "MDM_TEST_7ZIP";
@@ -454,7 +464,7 @@ pub fn seven_zip() -> Option<PathBuf> {
 /// [`seven_zip`] with `chosen` as the chosen program (Options' draft): it while it is there,
 /// else the one found, so a chosen program removed since doesn't leave archives unextracted.
 pub fn seven_zip_for(chosen: &str) -> Option<PathBuf> {
-    match std::env::var_os(TEST_7ZIP) {
+    match test_env(TEST_7ZIP) {
         Some(v) if v.is_empty() || v.eq_ignore_ascii_case("none") => None,
         Some(v) => Some(PathBuf::from(v)),
         None => Some(PathBuf::from(chosen))
@@ -486,7 +496,7 @@ const TEST_HATCHZIP: &str = "MDM_TEST_HATCHZIP";
 /// HatchZip's command line program (hatchzip.dev), optional: the installed one, or a test's
 /// `MDM_TEST_HATCHZIP`.
 pub fn hatch_zip() -> Option<PathBuf> {
-    match std::env::var_os(TEST_HATCHZIP) {
+    match test_env(TEST_HATCHZIP) {
         Some(v) if v.is_empty() || v.eq_ignore_ascii_case("none") => None,
         Some(v) => Some(PathBuf::from(v)),
         None => tufan_extract::find_hatchzip(),
@@ -499,7 +509,7 @@ const TEST_TRASH: &str = "MDM_TEST_TRASH_DIR";
 
 /// Move `files` to the Recycle Bin (the Trash), or into `MDM_TEST_TRASH_DIR` when a test set it.
 fn to_trash(files: &[PathBuf]) -> bool {
-    if let Some(dir) = std::env::var_os(TEST_TRASH).filter(|d| !d.is_empty()) {
+    if let Some(dir) = test_env(TEST_TRASH).filter(|d| !d.is_empty()) {
         let dir = PathBuf::from(dir);
         return std::fs::create_dir_all(&dir).is_ok()
             && files.iter().all(|f| {
