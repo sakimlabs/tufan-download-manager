@@ -55,10 +55,14 @@ fn site_lang(code: &str) -> Option<&'static str> {
 }
 
 /// The website's address of a user guide page in the language `lang` (an interface language
-/// code): `doc` is the page's file in docs/ with an optional section (`"video.md"`,
-/// `"README.md#tutorials"`; the guide's contents are README.md), `""` the home page. The mapping
-/// is build.py's: docs/README.md is /help/, docs/<page>.md /help/<page>.html.
+/// code): `doc` is the page's file in docs/ with an optional section (`"video.md"`;
+/// the guide's contents are README.md), `""` the home page, and `"product"` the product's
+/// reference page (PRODUCT_PAGE, whatever the language: Help → Tutorials and Video Tutorial).
+/// The mapping is build.py's: docs/README.md is /help/, docs/<page>.md /help/<page>.html.
 pub fn page_url(doc: &str, lang: &str) -> String {
+    if doc == "product" {
+        return PRODUCT_PAGE.to_owned();
+    }
     let (file, anchor) = match doc.split_once('#') {
         Some((file, anchor)) => (file, format!("#{anchor}")),
         None => (doc, String::new()),
@@ -73,7 +77,7 @@ pub fn page_url(doc: &str, lang: &str) -> String {
 }
 
 /// Open a page of the user guide on the website, in the interface language when the site has
-/// it (`doc` as page_url takes it: `"video.md"`, `"README.md#tutorials"`, `""` the home page).
+/// it (`doc` as page_url takes it: `"video.md"`, `"product"` the product page, `""` the home page).
 /// Never in an off-screen test run (MDM_OFFSCREEN), whose clicks come from scripts, not from a
 /// person at the browser.
 pub fn open_page(doc: &str) {
@@ -1810,6 +1814,20 @@ mod tests {
         );
         assert_eq!(at("", "fr"), "https://sakim.xyz/fr/");
         assert_eq!(at("", "en"), "https://sakim.xyz/");
+        // Help → Tutorials and Help → Video Tutorial: the product page, any language.
+        for lang in ["en", "de", "bn", ""] {
+            assert_eq!(
+                at("product", lang),
+                "https://sakim.xyz/tufan-download-manager/",
+                "{lang}"
+            );
+        }
+        // Both menu items point there (app.rs's Help menu).
+        let app = std::fs::read_to_string(root().join("crates/app/src/app.rs")).unwrap();
+        for label in ["\"&Tutorials\"", "\"&Video Tutorial\""] {
+            assert!(app.contains(label), "{label}");
+        }
+        assert_eq!(app.matches("Cmd::HelpPage(\"product\")").count(), 2);
         // The site's folders: its own codes, a region read as its language, else English.
         for (lang, folder) in [
             ("pt-br", "/pt-br"),
@@ -1890,6 +1908,8 @@ mod tests {
                 docs.push(format!("{page}{}", c.get(2).map_or("", |a| a.as_str())));
             }
         }
+        // "product" is the product page (PRODUCT_PAGE), not a guide page in docs/.
+        docs.retain(|d| d != "product");
         docs.sort();
         docs.dedup();
         docs

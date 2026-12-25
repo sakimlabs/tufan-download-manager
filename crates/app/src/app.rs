@@ -10779,12 +10779,9 @@ impl App {
             // Keyboard shortcuts added; no Tip of the Day.
             _ => vec![
                 I("H&elp contents", Cmd::HelpPage("README.md"), true, false),
-                I(
-                    "&Tutorials",
-                    Cmd::HelpPage("README.md#tutorials"),
-                    true,
-                    false,
-                ),
+                // Tutorials and Video Tutorial open the product page (help.rs's "product").
+                I("&Tutorials", Cmd::HelpPage("product"), true, false),
+                I("&Video Tutorial", Cmd::HelpPage("product"), true, false),
                 I(
                     "&Scheduler and queues",
                     Cmd::HelpPage("queues-and-scheduler.md"),

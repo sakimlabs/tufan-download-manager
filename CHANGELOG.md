@@ -5,23 +5,37 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 
 ## [1.1.4]
 
+- Browser extension: when a new release is published, the extension popup now
+  shows an update notice with the new version, a summary of what was fixed and
+  an **Update** button; clicking it asks the app to download and install the
+  new release from GitHub (verified, signed) and relaunch.
+- Browser extension connection fixed: one `Tufan Download Manager 1.1.4
+  Browser Extensions.zip` for every browser (Chrome, Edge, Brave, Opera,
+  Vivaldi, Chromium manual install; Firefox files for addons.mozilla.org
+  included). The extension is published in no store except Firefox's. Stale
+  checked-in extension packages with a mismatched ID (the cause of
+  "not connected" / forbidden errors) were removed; the app now re-extracts
+  the bundled extension when its version changes and opens the chosen
+  browser's own extensions page.
+- Windows: the app icon and version info are now always embedded in the
+  executable (a missing icon resource fails the build instead of shipping
+  silently), and if the app cannot start it shows an error dialog and writes
+  `%APPDATA%\tufandownloadmanager\startup-error.log` instead of exiting
+  silently.
+- File names now use the spaced product name, e.g. `Tufan Download Manager
+  1.1.4 Setup.exe` and `Tufan Download Manager 1.1.4 Browser Extensions.zip`.
+- Native messaging registration now also names Opera, Opera GX and Vivaldi
+  on Windows, and Opera GX folders on Linux.
 - Security: the browser extension no longer logs native messages (which can
   carry a site's cookies and look-up tokens) to the browser console, and the
   native messaging host no longer writes save-as tokens to a hardcoded
   developer log path.
-- Browser extension: one `Browser-Extensions` zip for every browser (Chrome,
-  Edge, Brave, Opera, Vivaldi, Chromium manual install; Firefox files for
-  addons.mozilla.org included). The extension is published in no store except
-  Firefox's. Stale checked-in extension packages with a mismatched ID (the
-  cause of "not connected" / forbidden errors) were removed; the app now
-  re-extracts the bundled extension when its version changes and opens the
-  chosen browser's own extensions page.
-- Native messaging registration now also names Opera, Opera GX and Vivaldi
-  on Windows, and Opera GX folders on Linux.
 - Auto-update: releases are signed with the publisher's own release key and
   the app verifies self-updates against that key only; the release workflow
   refuses to publish an unsigned release instead of silently shipping one
   that would never auto-update.
+- Help → Tutorials and Help → Video Tutorial now open
+  https://sakim.xyz/tufan-download-manager/.
 - Publisher is Md. Sakim everywhere (app, extension, installers); reference
   website https://sakim.xyz/tufan-download-manager/.
 
