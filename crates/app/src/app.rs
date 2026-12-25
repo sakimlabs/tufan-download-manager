@@ -10781,7 +10781,7 @@ impl App {
                 I("H&elp contents", Cmd::HelpPage("README.md"), true, false),
                 // Tutorials and Video Tutorial open the product page (help.rs's "product").
                 I("&Tutorials", Cmd::HelpPage("product"), true, false),
-                I("&Video Tutorial", Cmd::HelpPage("product"), true, false),
+                I("Video Tutoria&l", Cmd::HelpPage("product"), true, false),
                 I(
                     "&Scheduler and queues",
                     Cmd::HelpPage("queues-and-scheduler.md"),
