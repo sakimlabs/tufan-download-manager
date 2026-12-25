@@ -186,11 +186,11 @@ jobs:
           python3 tools/extension/locales.py
           git diff --exit-code -- extension/_locales
 
-      # Chrome, Edge, Brave, Opera, Vivaldi (tufan-chromium.zip), Firefox (tufan-firefox.xpi) and
-      # the Chrome Web Store's copy (tufan-chrome-store.zip).
+      # Chrome, Edge, Brave, Opera, Vivaldi (tufan-chromium.zip), Firefox
+      # (tufan-firefox.xpi) and the single Browser-Extensions zip for users.
+      # No store package: only Firefox is published (AMO, by the publisher).
       - name: Pack for every browser
-        shell: pwsh
-        run: ./tools/extension/pack.ps1
+        run: python3 tools/extension/pack.py
 
       - name: Validate extension compatibility ZIP
         run: python3 tools/extensions/validate-extension-zip.py
@@ -204,4 +204,4 @@ jobs:
           path: |
             target/extension/tufan-chromium.zip
             target/extension/tufan-firefox.xpi
-            target/extension/tufan-chrome-store.zip
+            target/extension/TufanDownloadManager-*-Browser-Extensions.zip

@@ -54,8 +54,7 @@ jobs:
         run: node tools/extension/test.mjs
 
       - name: Build extension packages
-        shell: pwsh
-        run: ./tools/extension/pack.ps1
+        run: python3 tools/extension/pack.py
 
       - name: Validate packages
         run: |
@@ -129,12 +128,12 @@ jobs:
           path: |
             target/extension/tufan-chromium.zip
             target/extension/tufan-firefox.xpi
-            target/extension/tufan-chrome-store.zip
+            target/extension/TufanDownloadManager-*-Browser-Extensions.zip
             target/extension/chromium/
             target/extension/firefox/
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: compatibility-package
-          path: target/extension/TufanDownloadManager-Browser-Extension.zip
+          path: target/extension/Tufan Download Manager Browser Extension.zip
           if-no-files-found: error
