@@ -1824,7 +1824,7 @@ mod tests {
         }
         // Both menu items point there (app.rs's Help menu).
         let app = std::fs::read_to_string(root().join("crates/app/src/app.rs")).unwrap();
-        for label in ["\"&Tutorials\"", "\"&Video Tutorial\""] {
+        for label in ["\"&Tutorials\"", "\"Video Tutoria&l\""] {
             assert!(app.contains(label), "{label}");
         }
         assert_eq!(app.matches("Cmd::HelpPage(\"product\")").count(), 2);
