@@ -39,7 +39,7 @@ fn candidates(var: impl Fn(&str) -> Option<std::ffi::OsString>) -> Vec<PathBuf> 
         &["7zz", "7z", "7za"]
     };
     if let Some(path) = var("PATH") {
-        for dir in std::env::split_paths(&path) {
+        for dir in std::env::split_paths(&path).filter(|d| d.is_absolute()) {
             for n in names {
                 candidates.push(dir.join(n));
             }

@@ -21,7 +21,7 @@ use tufan_engine::{Destination, Download, Options, Proxy, Request};
     about = "Tufan Download Manager command line",
     long_about = "Tufan Download Manager command line: downloads, videos and torrents without the \
                   window, and the running app's automation API. Guide: \
-                  https://tufan.sakim.xyz/help/command-line.html"
+                  https://sakim.xyz/tufan-download-manager/help/command-line.html"
 )]
 struct Cli {
     /// Print JSON for programs: one object per line (`progress` events, then `done`, `paused`
@@ -841,7 +841,7 @@ pub const FLAG: &str = "--cli";
 /// section on installing one.
 fn js_runtime_note() -> String {
     "YouTube needs a JavaScript runtime to list its video qualities: install Node.js or Deno, \
-     then look it up again (https://tufan.sakim.xyz/help/video.html#javascript-runtime)"
+     then look it up again (https://sakim.xyz/tufan-download-manager/help/video.html#javascript-runtime)"
         .into()
 }
 

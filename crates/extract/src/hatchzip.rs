@@ -34,6 +34,7 @@ pub fn find_hatchzip() -> Option<PathBuf> {
         "hatchzip"
     };
     std::env::split_paths(&std::env::var_os("PATH")?)
+        .filter(|dir| dir.is_absolute())
         .map(|dir| dir.join(name))
         .find(|p| p.is_file())
 }

@@ -2,9 +2,11 @@
 //! host (which serves it and notes each browser that starts it) and the app (which offers to
 //! install it until one has).
 //!
-//! Tufan Download Manager uses a local manual installation workflow. The extension is not
-//! distributed through the Chrome Web Store or Mozilla Add-ons. Users install it by extracting
-//! the bundled extension ZIP to a local folder and loading it unpacked in their browser.
+//! Distribution (v1.1.4): only Firefox is published in a store, by the publisher
+//! (Md. Sakim) from his own addons.mozilla.org account. The extension is NOT in the
+//! Chrome Web Store, Edge Add-ons, Opera Add-ons or any other store: Chromium
+//! browsers install it manually by extracting the bundled extension ZIP to a
+//! local folder and loading it unpacked, which gives it the stable ID below.
 
 /// The extension's ID loaded unpacked (the public key in extension/manifest.json).
 /// This is the stable Tufan Download Manager extension ID for local installation.
@@ -16,8 +18,9 @@ pub const STORE_ID: &str = "STORE_ID_NOT_USED";
 /// Placeholder IDs for other stores — not used for Tufan.
 pub const OTHER_STORE_IDS: [&str; 2] = ["EDGE_ADDONS_ID_NOT_USED", "OPERA_ADDONS_ID_NOT_USED"];
 
-/// The Firefox add-on page — not used for Tufan (local installation only).
-pub const FIREFOX_PAGE: &str = "";
+/// The Firefox add-on's page on addons.mozilla.org, where the publisher
+/// (Md. Sakim) publishes the Firefox extension — the only store listing.
+pub const FIREFOX_PAGE: &str = "https://addons.mozilla.org/firefox/addon/tufan-download-manager/";
 /// The Firefox add-on's ID (extension/manifest.firefox.json) — Tufan uses its own ID.
 pub const FIREFOX_ID: &str = "integration@tufandownloadmanager.com";
 

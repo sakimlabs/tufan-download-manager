@@ -12,7 +12,9 @@
 //!   video window for it (`src`: the video's own file, or its stream's manifest; with
 //!   `explicit`, the toolbar button's list of the tab's media asked, wherever the button shows);
 //!   `{"hideSite": host}` keeps it off that site from now on;
-//!   `{"openOptions": true}` opens Options where it is set up.
+//!   `{"openOptions": true}` opens Options where it is set up;
+//!   `{"update": true}` (the toolbar popup's update banner, its Update pressed) asks the app to
+//!   update itself to GitHub's latest release (`tufan_ipc::Command::update`).
 //! - The button's quality menu (announced by `"videoLookup": true` in the answer to `hello` and
 //!   `rules`): `{"videoLookup": {page, src, title, referrer, storeId}}` has the running app look
 //!   the video up, `{"videoPoll": {token}}` asks how it goes, `{"videoPick": {token, choice,
@@ -164,6 +166,11 @@ struct Message {
     include_site: Option<String>,
     /// The toolbar button: bring Tufan Download Manager's window up.
     open: bool,
+    /// The toolbar popup's update banner: Update pressed there, a newer release being out. The
+    /// app is asked to update itself (`tufan_ipc::Command::update`); the extension downloads
+    /// and installs nothing. An older host ignores the key and refuses the message (no `url`),
+    /// and the popup then points at the release's page.
+    update: bool,
     /// The extension left a download to the browser by Options' rules (it has them from
     /// `rules`) without asking about it: for Tufan's log. Under its own key, with no `url`: an
     /// older host takes it for an address it can't download, and hands nothing over.
@@ -397,7 +404,7 @@ fn links_command(m: &Message) -> Result<tufan_ipc::Command, (&'static str, &'sta
         links,
         links_part: m.links_part.clone(),
         page_images,
-        referer: m.referrer.clone().filter(|r| !r.is_empty()),
+        referer: web_header(m.referrer.as_deref()).map(str::to_owned),
         cookies: m.cookies.clone().filter(|c| !c.is_empty()),
         user_agent: m.user_agent.clone(),
         private: m.private,
@@ -516,6 +523,12 @@ fn answer(m: Message, rules: &tufan_ipc::capture::CaptureRules) -> Reply {
         };
         Some(tufan_ipc::Command {
             show: Some(page.into()),
+            ..Default::default()
+        })
+    } else if m.update {
+        // The popup's Update: the app updates itself (started first if it wasn't running).
+        Some(tufan_ipc::Command {
+            update: true,
             ..Default::default()
         })
     } else if m.open {
@@ -674,7 +687,7 @@ fn video_command(
     // and Origin its player sent, else from the page.
     let referer = match &src {
         Some(s) => m.fetched_with.referer(Some(s), &m.url),
-        None => m.referrer.clone().filter(|r| !r.is_empty()),
+        None => web_header(m.referrer.as_deref()).map(str::to_owned),
     };
     let origin = m.fetched_with.origin(src.as_deref());
     // The button over a plain file (#703): that file, as a file.
@@ -716,19 +729,6 @@ struct SaveAsk {
     store_id: Option<String>,
 }
 
-/// Diagnostic logging for Save As feature.
-fn diag_log(msg: &str) {
-    use std::fs::OpenOptions;
-    use std::io::Write;
-    let log_path = std::path::PathBuf::from(
-        r"D:\Tufan Download Manager\WORK\Tufan-Improvements-v1.1.1\diagnostics\nmhost.log",
-    );
-    if let Ok(mut f) = OpenOptions::new().create(true).append(true).open(&log_path) {
-        let timestamp = chrono::Local::now().format("%Y-%m-%d %H:%M:%S%.3f");
-        let _ = writeln!(f, "[{}] {}", timestamp, msg);
-    }
-}
-
 /// The quality menu's message `m` is, if it is one.
 fn menu_ask(m: &Message) -> Option<MenuAsk> {
     if m.video_lookup.is_some() {
@@ -738,18 +738,8 @@ fn menu_ask(m: &Message) -> Option<MenuAsk> {
     } else if m.video_pick.is_some() {
         Some(MenuAsk::Pick)
     } else if m.save_as_request.is_some() {
-        diag_log(&format!(
-            "menu_ask: save_as_request received - token={}, choice={}, store_id={:?}",
-            m.save_as_request.as_ref().unwrap().token,
-            m.save_as_request.as_ref().unwrap().choice,
-            m.save_as_request.as_ref().unwrap().store_id
-        ));
         Some(MenuAsk::SaveAs)
-    } else if let Some(poll) = &m.save_as_poll {
-        diag_log(&format!(
-            "menu_ask: save_as_poll received - token={}",
-            poll.token
-        ));
+    } else if m.save_as_poll.is_some() {
         Some(MenuAsk::SaveAsPoll)
     } else {
         None
@@ -792,7 +782,7 @@ fn menu_command(
             let src = l.src.clone().filter(|s| web(s));
             let referer = match &src {
                 Some(s) => m.fetched_with.referer(Some(s), &l.page),
-                None => l.referrer.clone().filter(|r| !r.is_empty()),
+                None => web_header(l.referrer.as_deref()).map(str::to_owned),
             };
             let origin = m.fetched_with.origin(src.as_deref());
             let title = l
@@ -1203,7 +1193,7 @@ fn to_command(m: Message) -> tufan_ipc::Command {
         final_url: some(m.final_url).filter(|f| *f != m.url),
         url: Some(m.url),
         name,
-        referer: some(m.referrer),
+        referer: web_header(m.referrer.as_deref()).map(str::to_owned),
         page_url: some(m.page_url).filter(|p| {
             (p.starts_with("http://") || p.starts_with("https://")) && p.len() <= PAGE_MAX
         }),
@@ -2330,6 +2320,14 @@ mod tests {
         let m: Message =
             serde_json::from_str(r#"{"hideSite":"tube.test","openOptions":false}"#).unwrap();
         assert_eq!(m.hide_site.as_deref(), Some("tube.test"));
+        assert!(
+            !m.update,
+            "no update asked unless the popup's banner says so"
+        );
+        // The popup's Update button, as the extension sends it (with its stamp).
+        let m: Message =
+            serde_json::from_str(r#"{"update":true,"userAgent":"UA","v":"1.1.4"}"#).unwrap();
+        assert!(m.update);
     }
 
     #[test]

@@ -196,6 +196,15 @@ pub struct Command {
     /// share it, pause, resume…), answered with an [`api::RecentActAnswer`].
     #[serde(skip_serializing_if = "Option::is_none")]
     pub recent_act: Option<RecentAct>,
+    /// From the browser popup's update banner, through its native host alone: a newer release
+    /// is out and the user pressed Update there, so the app checks GitHub itself and, finding
+    /// the newer release with this copy's signed file, downloads, installs and restarts without
+    /// asking again (its Check for updates window shows it going). Never a paired device's
+    /// (`remote`), and not in the published schema: the command line, the automation API and MCP
+    /// don't set it, and older senders leave it off (false).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    #[schemars(skip)]
+    pub update: bool,
 }
 
 /// The browser popup's list of downloads ([`Command::recent`], #1496): which ones, and the file
@@ -352,6 +361,7 @@ impl Command {
             || self.video_poll.is_some()
             || self.video_pick.is_some()
             || self.save_as.is_some()
+            || self.save_as_poll.is_some()
             || self.recent.is_some()
             || self.recent_act.is_some()
             // An add's expected checksum is read before it is added: a bad one is answered,
@@ -979,19 +989,17 @@ fn read_request(conn: &std::net::TcpStream) -> Result<String, Option<TooLarge>> 
     String::from_utf8(buf).map_err(|_| None)
 }
 
-/// 128 random bits from the OS, as hex (no extra crate: the std hasher's per-process keys).
+/// 256 random bits from the operating system's CSPRNG (aws-lc-rs `SystemRandom`), as hex.
 /// The channel's token, and each look-up's of the browser's quality menu
-/// (crates/app/src/videolookup.rs).
+/// (crates/app/src/videolookup.rs). Never derive these from a hasher: they are bearer
+/// credentials for the loopback channel.
 pub fn random_token() -> String {
-    use std::collections::hash_map::RandomState;
-    use std::hash::{BuildHasher, Hasher};
-    (0..4)
-        .map(|i| {
-            let mut h = RandomState::new().build_hasher();
-            h.write_u64(i ^ std::process::id() as u64);
-            format!("{:016x}", h.finish())
-        })
-        .collect()
+    use aws_lc_rs::rand::SecureRandom;
+    let mut buf = [0u8; 32];
+    aws_lc_rs::rand::SystemRandom::new()
+        .fill(&mut buf)
+        .expect("the system's random number generator");
+    buf.iter().map(|b| format!("{b:02x}")).collect()
 }
 
 /// The argument every startup entry passes (the Run key, the XDG autostart entry, the
@@ -1633,5 +1641,21 @@ mod handoff_tests {
         };
         let back: Command = serde_json::from_str(&serde_json::to_string(&marked).unwrap()).unwrap();
         assert!(back.browser_handoff);
+    }
+
+    /// The browser popup's Update is explicit too: off by default (older senders, the command
+    /// line, MCP), only written when set, and read back when the host sends it.
+    #[test]
+    fn the_update_ask_is_explicit() {
+        let old: Command = serde_json::from_str(r#"{"url":"https://x/a"}"#).unwrap();
+        assert!(!old.update);
+        let json = serde_json::to_string(&old).unwrap();
+        assert!(!json.contains("\"update\""), "{json}");
+        let asked = Command {
+            update: true,
+            ..Default::default()
+        };
+        let back: Command = serde_json::from_str(&serde_json::to_string(&asked).unwrap()).unwrap();
+        assert!(back.update);
     }
 }

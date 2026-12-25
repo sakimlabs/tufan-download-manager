@@ -8362,6 +8362,27 @@ pub fn mark_running() {
     }
 }
 
+/// A startup failure the user can see. The program is a GUI-subsystem one, so an error
+/// printed to stderr goes nowhere: without this, a start that fails before the window
+/// opens (a graphics driver that can't draw, a data folder that can't be written) looks
+/// exactly like double-clicking and nothing happening.
+pub fn show_startup_error(text: &str) {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        MB_ICONERROR, MB_OK, MB_SETFOREGROUND, MessageBoxW,
+    };
+    let text: Vec<u16> = text.encode_utf16().chain([0]).collect();
+    let title: Vec<u16> = "Tufan Download Manager\0".encode_utf16().collect();
+    // SAFETY: both strings are NUL-terminated and outlive the call; no owner window.
+    unsafe {
+        MessageBoxW(
+            std::ptr::null_mut(),
+            text.as_ptr(),
+            title.as_ptr(),
+            MB_OK | MB_ICONERROR | MB_SETFOREGROUND,
+        );
+    }
+}
+
 // ---- Crash reports (crash.rs, mdm-crash) -------------------------------------------------------
 
 static CRASH_HANDLER: std::sync::OnceLock<tufan_crash::crash_handler::CrashHandler> =
