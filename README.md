@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ Tufan Download Manager
+# <img src="docs/images/logo.png" width="40" valign="middle" alt="Tufan Download Manager icon"> Tufan Download Manager
 
 ### The best free Internet Download Manager alternative — fast, free and open source
 
