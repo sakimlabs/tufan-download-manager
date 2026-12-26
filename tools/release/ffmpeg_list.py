@@ -61,7 +61,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LIST = ROOT / "tools" / "release" / "ffmpeg-builds.txt"
 PINNED = ROOT / "crates" / "tools" / "keys" / "tufan-release.asc"
 # MDM's release key (crates/tools/src/lib.rs, release.yml).
-FINGERPRINT = "15CA1C7816E5C58F6551153C0EE9A2E430E8F1A8"  # Md. Sakim; replace with the publisher key (see v1.1.4 report)
+FINGERPRINT = "40E17A9EDB079FA694A4EDC5D4C8C1831E5656DF"  # Md. Sakim (publisher release key)
 REPO = "BtbN/FFmpeg-Builds"
 FORMAT = "mdm-ffmpeg-builds 1"
 # (system, processor) as Rust names them, and BtbN's name for that build.

@@ -62,23 +62,19 @@ const MDM_KEY: &str = include_str!("../keys/mdm-release.asc");
 /// updates itself only from a list this key signed. The private key is never
 /// in the source.
 ///
-/// PLACEHOLDER: the key in `keys/tufan-release.asc` is a placeholder whose
-/// private half was destroyed, so no release can auto-update until the
-/// publisher's own key replaces it. To replace it, the publisher generates
-/// his own Ed25519 pair on his own PC, then updates exactly two places here:
-/// the public key file `crates/tools/keys/tufan-release.asc` and
-/// [`TUFAN_KEY_FINGERPRINT`] below — and puts the private half (passphrase-
-/// free, or the workflow cannot sign unattended) in the TDM_RELEASE_KEY
-/// secret. Nothing else needs re-signing: the test fixture is signed by a
-/// separate test-only key (see the tests), and release.yml refuses to
-/// publish if the secret's fingerprint differs from the pinned file's.
+/// This is the publisher's real Ed25519 key, generated on his own PC; the
+/// private half (passphrase-free, or the workflow cannot sign unattended)
+/// lives only in the TDM_RELEASE_KEY secret and his offline backup. The
+/// test fixture is signed by a separate test-only key (see the tests), and
+/// release.yml refuses to publish if the secret's fingerprint differs from
+/// the pinned file's.
 const TUFAN_KEY: &str = include_str!("../keys/tufan-release.asc");
 /// Fingerprint of [`TUFAN_KEY`]'s primary key. UPDATE THIS together with
 /// `crates/tools/keys/tufan-release.asc` when the publisher's real key
 /// replaces the placeholder; a test checks the two agree, so a stale value
 /// fails loudly instead of shipping the wrong pin. (release.yml reads the
 /// fingerprint from the .asc file itself, not from this constant.)
-pub(crate) const TUFAN_KEY_FINGERPRINT: &str = "15CA1C7816E5C58F6551153C0EE9A2E430E8F1A8";
+pub(crate) const TUFAN_KEY_FINGERPRINT: &str = "40E17A9EDB079FA694A4EDC5D4C8C1831E5656DF";
 /// Where releases come from: GitHub's API, else its pages (`github`, #1337).
 const RELEASES: &str = "https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest";
 /// yt-dlp's repository on GitHub.
@@ -220,6 +216,17 @@ pub fn signed_by_ytdlp(sums: &[u8], sig: &[u8]) -> bool {
 /// This is the only key trusted for self-update.
 pub fn signed_by_tufan(sums: &[u8], sig: &[u8]) -> bool {
     if signed_by(TUFAN_KEY, sums, sig) {
+        return true;
+    }
+    // Unit tests only: the checked-in fixture list is signed by a test-only
+    // key (the former placeholder), so replacing the pinned publisher key
+    // never needs the fixture re-signed. Never compiled into a release.
+    #[cfg(test)]
+    if signed_by(
+        include_str!("../tests/fixtures/tufan-test-release.asc"),
+        sums,
+        sig,
+    ) {
         return true;
     }
     #[cfg(feature = "test-update")]
