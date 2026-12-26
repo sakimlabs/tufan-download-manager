@@ -203,13 +203,15 @@ jobs:
       - name: Tests
         run: node tools/extension/test.mjs
 
-      - name: Extension packages (single Browser-Extensions zip included)
+      - name: Extension package (the single Browser-Extensions zip)
         run: |
           python3 tools/extension/pack.py
           node tools/extension/check-pack.mjs
           v=$(sed -n 's/^version *= *"\([^"]*\)".*/\1/p' Cargo.toml | head -1)
           mkdir -p target/dist
-          cp target/extension/tufan-chromium.zip "target/dist/Tufan Download Manager $v Extension Chromium.zip"
+          # Only the single Browser-Extensions zip is published (every browser,
+          # Firefox's AMO files inside); tufan-chromium.zip stays a build
+          # intermediate in target/extension and is never a release asset.
           cp "target/extension/Tufan Download Manager $v Browser Extensions.zip" target/dist/
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -338,7 +340,8 @@ jobs:
           TDM_RELEASE_KEY: ${{ secrets.TDM_RELEASE_KEY }}
         shell: pwsh
         run: |
-          # Require the primary Windows x64 and Linux x86-64 packages plus the Chromium extension.
+          # Require the primary Windows x64 and Linux x86-64 packages plus the
+          # single Browser-Extensions zip (the only extension asset).
           # Other architectures are attached when their build jobs produced artifacts.
           $v = "${{ github.ref_name }}".TrimStart("v")
           $required = @(
@@ -349,7 +352,6 @@ jobs:
             "Tufan Download Manager $v Linux x86_64.deb",
             "Tufan Download Manager $v Linux x86_64.rpm",
             "Tufan Download Manager $v Linux x86_64.tar.gz",
-            "Tufan Download Manager $v Extension Chromium.zip",
             "Tufan Download Manager $v Browser Extensions.zip"
           )
           foreach ($f in $required) {
@@ -376,11 +378,22 @@ jobs:
             $key = Join-Path $env:RUNNER_TEMP "tufan-release.asc"
             Set-Content -Encoding ascii $key $env:TDM_RELEASE_KEY
             gpg --batch --quiet --import $key
+            $imported = $LASTEXITCODE
             Remove-Item $key
+            if ($imported) { throw "TDM_RELEASE_KEY could not be imported as an OpenPGP secret key" }
             # The fingerprint of the imported secret key, whatever key the
             # publisher generated (no upstream fingerprint is hardcoded).
             $fpr = (gpg --batch --with-colons --list-secret-keys | Select-String '^fpr:' | Select-Object -First 1).Line.Split(':')[9]
             if (-not $fpr) { throw "TDM_RELEASE_KEY holds no secret key" }
+            # It must be the private half of the public key pinned in the app
+            # (crates/tools/keys/tufan-release.asc, read from the file itself,
+            # not imported): signing with any other key would publish a
+            # release every installed app rejects, so fail before signing.
+            $pinned = (gpg --batch --with-colons --show-keys crates/tools/keys/tufan-release.asc | Select-String '^fpr:' | Select-Object -First 1).Line.Split(':')[9]
+            if (-not $pinned) { throw "crates/tools/keys/tufan-release.asc holds no public key" }
+            if ($fpr -ne $pinned) {
+              throw "TDM_RELEASE_KEY fingerprint $fpr does not match the pinned public key crates/tools/keys/tufan-release.asc ($pinned): refusing to publish a release the app would reject. Replace the pinned public key with the secret key's public half (and update TUFAN_KEY_FINGERPRINT in crates/tools/src/lib.rs), or set TDM_RELEASE_KEY to the private half of the pinned key."
+            }
             gpg --batch --yes --detach-sign --local-user $fpr `
               --output dist/SHA256SUMS.txt.sig dist/SHA256SUMS.txt
             if ($LASTEXITCODE) { throw "signing SHA256SUMS.txt failed" }
@@ -398,8 +411,8 @@ jobs:
             if ($LASTEXITCODE) { throw "the signature of ffmpeg-builds.txt doesn't verify" }
           }
           # Notes: the version's section of CHANGELOG.md ("## [X.Y.Z]" up to the next "## "),
-          # else GitHub's list of changes since the last tag. Include links to the browser add-on
-          # stores; the Chromium zip is attached for browsers that cannot use their store.
+          # else GitHub's list of changes since the last tag. The extension note points at
+          # Firefox's AMO listing and the single Browser-Extensions zip attached below.
           $v = "${{ github.ref_name }}".TrimStart("v")
           $log = Get-Content CHANGELOG.md -Raw -ErrorAction SilentlyContinue
           $m = [regex]::Match("$log", "(?ms)^## \[$([regex]::Escape($v))\][^\n]*\n(.*?)(?=^## |\z)")

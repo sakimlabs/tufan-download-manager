@@ -172,13 +172,15 @@ jobs:
           node-version: 22
       - name: Tests
         run: node tools/extension/test.mjs
-      - name: Extension packages (single Browser Extensions zip included)
+      - name: Extension package (the single Browser Extensions zip)
         run: |
           python3 tools/extension/pack.py
           node tools/extension/check-pack.mjs
           v=$(sed -n 's/^version *= *"\([^"]*\)".*/\1/p' Cargo.toml | head -1)
           mkdir -p target/dist
-          cp target/extension/tufan-chromium.zip "target/dist/Tufan Download Manager $v Extension Chromium.zip"
+          # Only the single Browser-Extensions zip (every browser, Firefox's
+          # AMO files inside), as in release.yml; tufan-chromium.zip stays a
+          # build intermediate in target/extension.
           cp "target/extension/Tufan Download Manager $v Browser Extensions.zip" target/dist/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
