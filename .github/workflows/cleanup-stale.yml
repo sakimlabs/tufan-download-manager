@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 jobs:
   cleanup:
     runs-on: ubuntu-latest
@@ -28,4 +29,18 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "nothing to delete"; exit 0; fi
           git commit -m "chore: remove stale extension packages and unnecessary files"
-          git push origin HEAD:master
+          # master is protected (PR required), so push to a cleanup branch
+          # and open a pull request instead of pushing to master directly.
+          git push --force origin HEAD:refs/heads/cleanup/stale-files
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh pr list --head cleanup/stale-files --base master --state open --json url --jq '.[0].url // empty')
+          if [ -n "$existing" ]; then
+            echo "PR already open: $existing"
+          else
+            gh pr create --base master --head cleanup/stale-files \
+              --title "chore: remove stale extension packages and unnecessary files" \
+              --body "One-time cleanup: removes stale extension/unpacked-* packages, old extension zip/xpi, backup manifests, funding files, macos-showcase workflow, create-unified-zip.py and third-party contributor avatars, plus the one-time cleanup workflow itself. No build/release files, licenses or attribution notices are touched."
+          fi
