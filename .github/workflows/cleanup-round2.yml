@@ -1,0 +1,46 @@
+name: Cleanup round 2 (one-time)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Delete unnecessary files and folders
+        run: |
+          # Upstream AI/dev tooling and docs (not used by build/release)
+          git rm -r -q --ignore-unmatch -- .claude CLAUDE.md .impeccable \
+            DESIGN.md PRODUCT.md REVIEW.md ROADMAP.md GOVERNANCE.md
+          # Upstream website + GitHub Pages deployment (source of the
+          # failing github-pages deployments; official site is sakim.xyz)
+          git rm -r -q --ignore-unmatch -- website tools/website \
+            .github/workflows/pages.yml .github/workflows/markdown.yml \
+            .github/workflows/help-pictures.yml .github/workflows/ratings.yml
+          # Docker (release docker job is gated by vars.PUBLISH_DOCKER,
+          # which is not set; Windows/Linux are the supported platforms)
+          git rm -r -q --ignore-unmatch -- Dockerfile .dockerignore docker \
+            .github/workflows/docker-validation.yml
+          # Fuzzing setup (not part of build/release)
+          git rm -r -q --ignore-unmatch -- fuzz .clusterfuzzlite \
+            .github/workflows/cflite_batch.yml .github/workflows/cflite_pr.yml
+          # release.yml triggered the Pages rebuild after publishing;
+          # remove that call so future releases do not fail on it.
+          sed -i '/gh workflow run pages.yml/d' .github/workflows/release.yml
+          sed -i '/rebuilding the website/d' .github/workflows/release.yml
+          # CONTRIBUTING.md linked to the removed GOVERNANCE.md
+          sed -i '/GOVERNANCE.md/d' CONTRIBUTING.md
+          # remove this one-time workflow itself
+          git rm -q --ignore-unmatch -- .github/workflows/cleanup-round2.yml
+          git config user.name "Md. Sakim"
+          git config user.email "snrsakim@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to delete"; exit 0; fi
+          git commit -m "chore: remove upstream website, docker, fuzzing and dev-only files"
+          # master is protected (PR required); push a cleanup branch.
+          # Actions cannot create PRs in this repo, so the PR is opened
+          # manually from this branch afterwards.
+          git push --force origin HEAD:refs/heads/cleanup/stale-files-2
