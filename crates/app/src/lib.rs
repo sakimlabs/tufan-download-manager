@@ -416,9 +416,22 @@ pub fn main() -> std::process::ExitCode {
     } else {
         match app() {
             Ok(()) => std::process::ExitCode::SUCCESS,
-            // As `main` returning the error would.
+            // As `main` returning the error would — and, on Windows, where the user can
+            // see it: a GUI program's stderr goes nowhere, so a failed start was silent.
             Err(e) => {
                 eprintln!("Error: {e:?}");
+                tracing::error!("startup failed: {e:?}");
+                if let Some(dir) = tufan_ipc::data_dir() {
+                    let _ = std::fs::create_dir_all(&dir);
+                    let _ = std::fs::write(
+                        dir.join("startup-error.log"),
+                        format!("Tufan Download Manager {} failed to start:\n{e:?}\n", help::VERSION),
+                    );
+                }
+                #[cfg(windows)]
+                win32::show_startup_error(&format!(
+                    "Tufan Download Manager could not start.\n\n{e}\n\nDetails were written to startup-error.log in the app's data folder (%APPDATA%\\tufandownloadmanager)."
+                ));
                 std::process::ExitCode::FAILURE
             }
         }

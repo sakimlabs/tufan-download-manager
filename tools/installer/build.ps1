@@ -1,21 +1,21 @@
 ﻿# Builds the Windows release for one processor into target/dist/ (-Arch x64, the default; arm64;
 # x86). The x64 files keep the names they had before there were others, so every copy installed
 # before finds its update (crates/tools/src/update.rs Install::assets_on):
-#   TufanDownloadManager-<version>-setup.exe        the installer (tools/installer/tufan.iss)
-#   TufanDownloadManager-<version>-portable.zip     the same programs with a `data` folder (portable
+#   Tufan Download Manager <version> Setup.exe        the installer (tools/installer/tufan.iss)
+#   Tufan Download Manager <version> Portable.zip     the same programs with a `data` folder (portable
 #                                                    mode: settings beside the exe, no registry)
-#   TufanDownloadManager-<version>-x64.zip          the same programs, data in %APPDATA% as installed
+#   Tufan Download Manager <version> x64.zip          the same programs, data in %APPDATA% as installed
 #   ...-setup-arm64.exe, ...-portable-arm64.zip, ...-arm64.zip   Windows on ARM (-Arch arm64)
 #   ...-setup-x86.exe, ...-portable-x86.zip, ...-x86.zip         32-bit Windows (-Arch x86)
 #   SHA256SUMS.txt
 # Needs Inno Setup 6.3 or later (ISCC.exe on PATH, in $env:ISCC, or in its default folders), and
 # Rust's target for the processor (rustup target add aarch64-pc-windows-msvc / i686-pc-windows-msvc).
 # The programs are built in target/<Rust's target>/release.
-# Code signing: set $env:MDM_SIGN_COMMAND to a signtool command line with $f for the file, e.g.
+# Code signing: set $env:TDM_SIGN_COMMAND to a signtool command line with $f for the file, e.g.
 #   signtool sign /fd sha256 /tr http://timestamp.digicert.com /td sha256 /a $f
 # Inno Setup then signs the programs (in place, so the zip carries them signed too), the
 # installer and its uninstaller.
-param([switch]$NoBuild, [string]$SignCommand = $env:MDM_SIGN_COMMAND,
+param([switch]$NoBuild, [string]$SignCommand = $env:TDM_SIGN_COMMAND,
   [ValidateSet("x64", "arm64", "x86")][string]$Arch = "x64")
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
@@ -23,7 +23,7 @@ $dist = Join-Path $root "target\dist"
 $target = @{ x64 = "x86_64-pc-windows-msvc"; arm64 = "aarch64-pc-windows-msvc"; x86 = "i686-pc-windows-msvc" }[$Arch]
 if ($NoBuild) { $bin = Join-Path $root "target\release" } else { $bin = Join-Path $root "target\$target\release" }
 # The files' names: x64's as before, the others with their processor.
-$suffix = if ($Arch -eq "x64") { "" } else { "-$Arch" }
+$suffix = if ($Arch -eq "x64") { "" } else { " $Arch" }
 
 # Get the git commit hash for TUFAN_COMMIT (used in Help â†’ About and crash reports)
 $commit = "unknown"
@@ -53,6 +53,14 @@ if (-not $NoBuild) {
 }
 & (Join-Path $root "tools\extension\pack.ps1") | Out-Null
 
+# No program may import a DLL that is neither part of Windows nor bundled
+# beside it: such an installer builds fine here and then will not start on a
+# clean PC ("libgcc_s_seh-1.dll was not found"). The MSVC build links its C
+# runtime statically, so this normally passes with nothing to bundle; it is
+# the guard that keeps it that way.
+& python (Join-Path $root "tools\installer\check-windows-dlls.py") $bin
+if ($LASTEXITCODE) { throw "a program imports a DLL that would not be installed beside it" }
+
 # The installer's languages (tools/installer/languages.py writes them; committed, so no key needed).
 if (-not (Test-Path (Join-Path $PSScriptRoot "languages.iss"))) { throw "run python tools/installer/languages.py first" }
 
@@ -77,10 +85,16 @@ function New-Zip([string]$name, [bool]$portable) {
   foreach ($exe in "tufandownloadmanager.exe", "tufandownloadmanager-nmhost.exe", "tufandownloadmanager-cli.exe", "tufandownloadmanager-mcp.exe") {
     Copy-Item (Join-Path $bin $exe) $stage
   }
+  # The GNU runtimes, when the build tree has them (see tufan.iss): the zips
+  # carry the same programs as the installer, so they carry the same DLLs.
+  foreach ($dll in "libstdc++-6.dll", "libgcc_s_seh-1.dll", "libgcc_s_dw2-1.dll", "libwinpthread-1.dll") {
+    $path = Join-Path $bin $dll
+    if (Test-Path $path) { Copy-Item $path $stage }
+  }
   New-Item -ItemType Directory -Force (Join-Path $stage "extension") | Out-Null
   Copy-Item (Join-Path $root "target\extension\chromium") (Join-Path $stage "extension\chromium") -Recurse
   Copy-Item (Join-Path $root "target\extension\tufan-firefox.xpi") (Join-Path $stage "extension")
-  Copy-Item (Join-Path $root "target\extension\TufanDownloadManager-Browser-Extension.zip") $stage
+  Copy-Item (Join-Path $root "target\extension\Tufan Download Manager Browser Extension.zip") $stage
   Copy-Item (Join-Path $root "LICENSE") (Join-Path $stage "LICENSE.txt")
   Copy-Item (Join-Path $root "ATTRIBUTION.md") (Join-Path $stage "ATTRIBUTION.txt")
   if ($portable) {
@@ -116,11 +130,11 @@ use the profile instead. Browser integration needs the installer.
   }
 }
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
-New-Zip "TufanDownloadManager-$version-portable$suffix" $true
-New-Zip "TufanDownloadManager-$version-$Arch" $false
+New-Zip "Tufan Download Manager $version Portable$suffix" $true
+New-Zip "Tufan Download Manager $version $Arch" $false
 Remove-Item -LiteralPath (Join-Path $dist "stage") -Recurse -Force
 
-$files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "TufanDownloadManager-$version-*" }
+$files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "Tufan Download Manager $version *" }
 $files | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } |
   Set-Content -Encoding ascii (Join-Path $dist "SHA256SUMS.txt")
 $files | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }

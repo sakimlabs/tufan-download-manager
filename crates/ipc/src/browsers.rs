@@ -283,9 +283,9 @@ pub const BROWSERS: &[Browser] = &[
     chromium(
         "Opera",
         &["Opera.app"],
-        &["opera"],
+        &["opera", "opera-gx"],
         &["com.operasoftware.Opera"],
-        &["opera"],
+        &["opera", "opera_gx", "opera-gx"],
     ),
     // Helium reads its own folder, then Chrome's (on Linux and macOS); `.dev` is an unofficial
     // build's. On Linux, built with Chromium's branding, it then reads Chromium's folder for
@@ -670,7 +670,7 @@ pub const HOST_NAME: &str = "com.tufandownloadmanager.host";
 /// and Brave Origin with every channel) read Chromium's first, then Chrome's, as most other forks
 /// do (Chromium's `launch_context_win.cc`); Brave's own key is kept for builds that read it.
 /// Firefox and its forks read Mozilla's.
-pub const WINDOWS_HOST_KEYS: [(&str, Family); 5] = [
+pub const WINDOWS_HOST_KEYS: [(&str, Family); 8] = [
     (
         r"Software\Google\Chrome\NativeMessagingHosts",
         Family::Chromium,
@@ -684,6 +684,18 @@ pub const WINDOWS_HOST_KEYS: [(&str, Family); 5] = [
         r"Software\BraveSoftware\Brave-Browser\NativeMessagingHosts",
         Family::Chromium,
     ),
+    // Opera and Vivaldi read Chromium's and Chrome's keys (their Chromium
+    // base), and some builds their own branch too; naming all of them is
+    // harmless and covers both.
+    (
+        r"Software\Opera Software\NativeMessagingHosts",
+        Family::Chromium,
+    ),
+    (
+        r"Software\Opera Software\Opera Stable\NativeMessagingHosts",
+        Family::Chromium,
+    ),
+    (r"Software\Vivaldi\NativeMessagingHosts", Family::Chromium),
     (r"Software\Mozilla\NativeMessagingHosts", Family::Gecko),
 ];
 

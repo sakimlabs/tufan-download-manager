@@ -47,6 +47,12 @@ pub fn open(target: impl AsRef<OsStr>) {
 /// Never in an off-screen test run (MDM_OFFSCREEN), whose clicks come from scripts, not from a
 /// person at the browser: its log says what would have opened.
 pub fn open_page(url: &str) {
+    // Only web pages: a value from a server reply or an import must never reach the OS
+    // protocol-handler machinery (`ms-msdt:`, `file:`, custom schemes).
+    if !(url.starts_with("http://") || url.starts_with("https://")) {
+        tracing::warn!("open_page: refused a non-web address");
+        return;
+    }
     if crate::offscreen() {
         tracing::info!("open in the browser (off-screen, not opened): {url}");
     } else {

@@ -13,7 +13,7 @@
 const ext = globalThis.browser ?? globalThis.chrome;
 const HOST = "com.tufandownloadmanager.host";
 const VERSION = ext.runtime.getManifest().version;
-const HELP = "https://tufandownloadmanager.com/help/browser-help.html";
+const HELP = "https://sakim.xyz/tufan-download-manager/";
 const action = ext.action ?? ext.browserAction;
 // Safari has no downloads API at all (nor proxy): it can't take a download from the browser, so
 // the links clicked in a page are handed over instead (`link`, below; page.js).
@@ -68,16 +68,10 @@ async function stamped(message) {
 // the rules depend on the browser). Never throws: failures come back as `{ok: false, why}`.
 async function native(message, ms = HOST_WAIT) {
   const sent = await stamped(message);
-  // Diagnostic logging
-  const diagKeys = Object.keys(sent).filter(k => k.startsWith('saveAs') || k === 'videoLookup' || k === 'videoPoll' || k === 'videoPick');
-  if (diagKeys.length > 0) {
-    console.log('[Tufan BG] native() sending:', JSON.stringify(sent));
-  }
+  // Never log `sent` or the reply: they can carry the site's cookies and
+  // look-up tokens (security fix, v1.1.4).
   try {
     const reply = (await withTimeout(ext.runtime.sendNativeMessage(HOST, sent), ms)) || {};
-    if (diagKeys.length > 0) {
-      console.log('[Tufan BG] native() reply:', JSON.stringify(reply));
-    }
     if (reply.version) {
       await noteStatus(older(reply.version, VERSION) ? "update-app" : null, reply.version);
       // The answer to `rules` also says whether the app looks videos up for the button.
@@ -709,16 +703,173 @@ async function showStatus() {
   const why = remote ? (s.remoteWhy === "unreachable" ? "unreachable" : null) : s.why;
   const { paused } = await ext.storage.local.get({ paused: false });
   const running = !remote && !why && !paused && runningNow > 0 ? (runningNow > 99 ? "99+" : String(runningNow)) : "";
+  // A new release (checkForUpdate): its arrow shows only when nothing more urgent does (a
+  // problem, the pause, running downloads), and its line joins the title either way.
+  const update = await updateAvailable();
   try {
-    await action.setBadgeBackgroundColor({ color: why ? "#C42B1C" : running ? "#0078D4" : "#6B6B6B" });
+    await action.setBadgeBackgroundColor({ color: why ? "#C42B1C" : running || update ? "#0078D4" : "#6B6B6B" });
     if (action.setBadgeTextColor) await action.setBadgeTextColor({ color: "#FFFFFF" }).catch(() => {});
-    await action.setBadgeText({ text: why && why !== "update-app" ? "!" : paused ? "II" : running });
+    await action.setBadgeText({ text: why && why !== "update-app" ? "!" : paused ? "II" : running || (update ? "↑" : "") });
     const notice = isFreshNotice ? s.notice : "";
     const title = why ? t(`status_${why.replace(/-/g, "_")}`) : paused ? t("status_paused") : (notice || (remote ? t("status_remote", remote.url) : t("status_connected")));
-    await action.setTitle({ title: running ? `${title}\n${t("status_running", running)}` : title });
+    const lines = [title];
+    if (running) lines.push(t("status_running", running));
+    if (update) lines.push(t("status_update_available", update));
+    await action.setTitle({ title: lines.join("\n") });
   } catch {
     // No toolbar button (a browser without one): the popup and the help page still say it.
   }
+}
+
+// ---- a new release: the popup's banner and the badge's arrow ----------------------------------
+
+// GitHub's latest release of Tufan Download Manager, asked at the browser's start, when the
+// extension is installed or updated, and when the popup opens — but answered from storage for
+// six hours after a check (an hour after a failed one), so opening the popup is no network call
+// of its own. No credentials and nothing about the user goes with the request, and no permission
+// is added for it: the manifests' host access already covers every site, api.github.com with
+// them. The extension never downloads or installs anything itself: its Update button asks the
+// app, through the host (`update`), and the app's own verified update (signed checksum list,
+// SHA-256, install, restart) does the rest.
+const UPDATE_API = "https://api.github.com/repos/sakimlabs/tufan-download-manager/releases/latest";
+const UPDATE_PAGE = "https://github.com/sakimlabs/tufan-download-manager/releases";
+const UPDATE_EVERY = 6 * 60 * 60 * 1000;
+const UPDATE_RETRY = 60 * 60 * 1000;
+let updateChecking = null;
+
+// `v` ("1.1.4", "v1.2.0-rc.1") as its numbers and pre-release mark; null when it isn't a version.
+function versionKey(v) {
+  const m = /^v?(\d+(?:\.\d+)*)(?:-([0-9A-Za-z.-]+))?$/.exec(String(v || "").trim());
+  return m ? { parts: m[1].split(".").map(Number), pre: m[2] || "" } : null;
+}
+
+// Is `a` a later release than `b`, every number counted (1.1.5 after 1.1.4, where `older` above
+// looks at two numbers only)? A release is later than its own pre-release.
+function newerVersion(a, b) {
+  const ka = versionKey(a);
+  const kb = versionKey(b);
+  if (!ka || !kb) return false;
+  for (let i = 0; i < Math.max(ka.parts.length, kb.parts.length); i++) {
+    if ((ka.parts[i] || 0) !== (kb.parts[i] || 0)) return (ka.parts[i] || 0) > (kb.parts[i] || 0);
+  }
+  return !ka.pre && Boolean(kb.pre);
+}
+
+// Release notes (Markdown) as a short plain text for the popup: headings, bullets, emphasis,
+// links (their text kept), images, code and HTML dropped or flattened, cut to a few lines. The
+// popup puts it in with textContent, never as HTML.
+function notesSummary(body) {
+  const lines = [];
+  let fence = false;
+  for (const raw of String(body || "").split(/\r?\n/)) {
+    let l = raw.trim();
+    if (l.startsWith("```")) {
+      fence = !fence;
+      continue;
+    }
+    if (fence || !l) continue;
+    l = l
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/<[^>]+>/g, "")
+      .replace(/^#{1,6}\s*/, "")
+      .replace(/^>\s?/, "")
+      .replace(/^[-*+]\s+/, "• ")
+      .replace(/(\*\*|__|~~|`)/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (l) lines.push(l);
+    if (lines.join("\n").length > 400) break;
+  }
+  let text = lines.join("\n");
+  if (text.length > 400) text = `${text.slice(0, 397).replace(/\s+\S*$/, "")}…`;
+  return text;
+}
+
+// GitHub's latest-release answer as {version, notes, page}; null when it names no release (a
+// draft or pre-release never comes from `releases/latest`, and is refused here too). The page is
+// the release's own on GitHub, never an address the answer invents.
+function updateRelease(json) {
+  if (!json || json.draft || json.prerelease) return null;
+  const version = String(json.tag_name || "").trim().replace(/^v/i, "");
+  if (!versionKey(version)) return null;
+  const page =
+    typeof json.html_url === "string" &&
+    json.html_url.startsWith("https://github.com/sakimlabs/tufan-download-manager/releases/")
+      ? json.html_url
+      : UPDATE_PAGE;
+  return { version, notes: notesSummary(json.body), page };
+}
+
+// What the popup is told of `cache` (the last check kept in storage): whether its release is
+// newer than this computer's Tufan (its version when the host has said it, else the extension's
+// own, the two being released together), and what to show of it.
+async function updateView(cache) {
+  const s = await readStatus();
+  const current = versionKey(s.app) ? s.app : VERSION;
+  const rel = cache && cache.version ? cache : null;
+  return {
+    available: Boolean(rel && newerVersion(rel.version, current)),
+    version: rel ? rel.version : null,
+    notes: rel ? rel.notes || "" : "",
+    page: rel && rel.page ? rel.page : UPDATE_PAGE,
+    current,
+  };
+}
+
+// The newer release's version, from the kept check alone (the badge: no network), or null.
+async function updateAvailable() {
+  const { updateCheck } = await ext.storage.local.get({ updateCheck: null });
+  const view = await updateView(updateCheck);
+  return view.available ? view.version : null;
+}
+
+// The latest release, from the kept check while it is fresh (UPDATE_EVERY; UPDATE_RETRY after a
+// failure, which keeps the release last seen), else asked of GitHub and kept. One check at a
+// time, however many ask. Never throws: a failure is a banner not shown, not an error.
+async function checkForUpdate() {
+  if (updateChecking) return updateChecking;
+  updateChecking = (async () => {
+    const { updateCheck: cache } = await ext.storage.local.get({ updateCheck: null });
+    const now = Date.now();
+    const fresh =
+      cache &&
+      ((cache.checkedAt && now >= cache.checkedAt && now - cache.checkedAt < UPDATE_EVERY) ||
+        (cache.failedAt && now >= cache.failedAt && now - cache.failedAt < UPDATE_RETRY));
+    if (fresh) return updateView(cache);
+    let next;
+    try {
+      const r = await withTimeout(
+        fetch(UPDATE_API, {
+          headers: { Accept: "application/vnd.github+json" },
+          credentials: "omit",
+          cache: "no-store",
+        }),
+        10000,
+      );
+      if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
+      const rel = updateRelease(await r.json());
+      if (!rel) throw new Error("no release in GitHub's answer");
+      next = { ...rel, checkedAt: now, failedAt: 0 };
+    } catch {
+      next = { ...(cache || {}), failedAt: now };
+    }
+    await ext.storage.local.set({ updateCheck: next });
+    await showStatus();
+    return updateView(next);
+  })().finally(() => {
+    updateChecking = null;
+  });
+  return updateChecking;
+}
+
+// The popup's Update button: this computer's Tufan is asked, through its host, to update itself
+// (its window comes up and its own verified download and install run). An older host knows no
+// `update` and refuses the message; no host or app at all says why as every message does. The
+// popup says so, with the release's page, when it isn't started.
+async function startUpdate() {
+  const reply = await native({ update: true });
+  return { ok: Boolean(reply.ok), why: reply.ok ? null : reply.why || "failed" };
 }
 
 // ---- the rules: Options in the app, kept here between the browser's stops ------------------
@@ -3608,6 +3759,7 @@ ext.contextMenus.onClicked.addListener(menuClicked);
 
 ext.runtime.onInstalled.addListener(async (details) => {
   createMenus();
+  checkForUpdate();
   // Hello: the app learns the extension is there (its offer window says Connected).
   const r = await refreshRules();
   if (details.reason === "install" && !r) {
@@ -3620,6 +3772,7 @@ ext.runtime.onInstalled.addListener(async (details) => {
 ext.runtime.onStartup.addListener(() => {
   refreshRules();
   showStatus();
+  checkForUpdate();
   // Downloads Tufan runs from before the browser started: counted at once.
   watchRecent();
 });
@@ -3947,7 +4100,7 @@ async function saveAsPoll(m) {
 
 const isWeb = (u) => typeof u === "string" && /^https?:\/\//i.test(u);
 // Where the button's "Get Tufan" goes.
-const GET_Tufan = "https://tufandownloadmanager.com/download";
+const GET_Tufan = "https://sakim.xyz/tufan-download-manager/";
 // A new tab next to `tab`, opened from it.
 const beside = (tab) => ({
   ...(Number.isInteger(tab.id) ? { openerTabId: tab.id } : {}),
@@ -4124,6 +4277,10 @@ async function pageMessage(m, sender) {
     return { excluded: undo || Boolean(r && siteListed(r, host)), undo };
   }
   if (m.type === "open-app") return { ok: Boolean((await native({ open: true })).ok) };
+  // A new release for the popup's banner (from the kept check while it is fresh), and its
+  // Update button: the app asked to update itself through the host.
+  if (m.type === "update-check") return checkForUpdate();
+  if (m.type === "update-start") return startUpdate();
   // The Downloads tab's buttons on a download (#1496).
   if (m.type === "download-act" && typeof m.act === "string" && Number.isInteger(m.id)) return recentAct(m.act, m.id);
   if (m.type === "open-options") return { ok: Boolean((await native({ openOptions: true, page: "general" })).ok) };

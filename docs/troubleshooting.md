@@ -105,7 +105,7 @@ On Windows, MDM draws its windows with Direct3D 12; on Linux and macOS, with Ope
 
 ## The setup or MDM won't start
 
-- If Windows says **Windows protected your PC**, click **More info**, check that the file is `TufanDownloadManager-<version>-setup.exe` from the [Releases](https://github.com/anefzaoui/tufandownloadmanager/releases) page, then click **Run anyway**.
+- If Windows says **Windows protected your PC**, click **More info**, check that the file is `Tufan Download Manager <version> Setup.exe` from the [Releases](https://github.com/anefzaoui/tufandownloadmanager/releases) page, then click **Run anyway**.
 - MDM runs only once. Starting it again brings the running copy's window to the front. If nothing appears, look for MDM's icon in the notification area.
 - **Linux, from the AppImage or the tar.gz:** if the system lacks a library MDM's window needs (such as `libxkbcommon-x11`), MDM names it on the terminal and in a message box, with the command that installs it (`sudo apt install libxkbcommon-x11-0`, or your distribution's). The .deb and .rpm bring these libraries themselves. In a Wayland session MDM opens its window on Wayland instead.
 - **Linux, the first start is slow:** MDM looks up the system's fonts for every script once, all together, while it starts (fontconfig); a first start on a busy computer can take a few seconds more. Install your distribution's Noto fonts if some scripts or symbols show as boxes.

@@ -738,6 +738,7 @@ mod tests {
 
     const MDM_KEY: &[u8] = include_bytes!("../keys/mdm-release.asc");
     const YTDLP_KEY: &[u8] = include_bytes!("../keys/yt-dlp.asc");
+    const TUFAN_KEY: &[u8] = include_bytes!("../keys/tufan-release.asc");
     const MDM_SUMS: &[u8] = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt");
     const MDM_SIG: &[u8] = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt.sig");
     const YTDLP_SUMS: &[u8] = include_bytes!("../tests/fixtures/SHA2-256SUMS");
@@ -799,6 +800,28 @@ mod tests {
         assert_eq!(
             fingerprint(YTDLP_KEY),
             "AC0CBBE6848D6A873464AF4E57CF65933B5A7581"
+        );
+        // Tufan's own release key, checked on its own (not through a signed
+        // fixture: the fixture's signer is a test-only key, so replacing
+        // the placeholder pin never needs the fixture re-signed). Its
+        // expected fingerprint lives in one place, `TUFAN_KEY_FINGERPRINT`
+        // in lib.rs, updated together with keys/tufan-release.asc. The
+        // primary key's fingerprint is compared (not a signing subkey's),
+        // and at least one key in the block must be an unrevoked Ed25519
+        // key allowed to sign — what release.yml signs with and the app
+        // verifies. No date is involved: a freshly generated publisher key
+        // is younger than NOV_2026 above.
+        let keys = public_keys(&unarmor(TUFAN_KEY, "PUBLIC KEY BLOCK").unwrap())
+            .expect("keys/tufan-release.asc is not a readable public key block");
+        assert_eq!(
+            hex::encode_upper(keys[0].fingerprint),
+            crate::TUFAN_KEY_FINGERPRINT,
+            "keys/tufan-release.asc and TUFAN_KEY_FINGERPRINT in lib.rs disagree: update both together"
+        );
+        assert!(
+            keys.iter()
+                .any(|k| k.algorithm() == EDDSA_LEGACY && k.can_sign && !k.revoked),
+            "keys/tufan-release.asc holds no unrevoked Ed25519 signing key"
         );
     }
 

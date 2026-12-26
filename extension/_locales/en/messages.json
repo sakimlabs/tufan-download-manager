@@ -160,12 +160,12 @@
     "description": "one line at the top of the toolbar button's popup when the add-on was loaded by hand in Firefox (Load Temporary Add-on, in about:debugging); followed by the link popup_store_firefox; the browser here is Firefox (or Zen, LibreWolf)"
   },
   "popup_store_chrome": {
-    "message": "View Project on GitHub",
-    "description": "link after popup_by_hand in the toolbar button's popup: opens the Tufan Download Manager project page on GitHub in a new tab; keep the name GitHub as it is"
+    "message": "Get the latest extension zip",
+    "description": "link after popup_by_hand in the toolbar button's popup: opens the latest GitHub release, whose Browser-Extensions zip holds the manual-install extension for Chrome, Edge, Brave, Opera and Vivaldi (there is no Chromium store listing)"
   },
   "popup_store_firefox": {
-    "message": "View Project on GitHub",
-    "description": "link after popup_by_hand_firefox in the toolbar button's popup: opens the Tufan Download Manager project page on GitHub in a new tab; keep the name GitHub as it is"
+    "message": "Get it on addons.mozilla.org",
+    "description": "link after popup_by_hand_firefox in the toolbar button's popup: opens the add-on's page on addons.mozilla.org, the only store it is published in; keep addons.mozilla.org as it is"
   },
   "popup_declined": {
     "message": "Left to the browser: $name$",
@@ -1158,5 +1158,49 @@
   "status_unreachable": {
     "message": "Server not reached",
     "description": "the toolbar button's status when the paired server does not answer"
+  },
+  "popup_update_available": {
+    "message": "Tufan Download Manager $version$ is available",
+    "description": "the update banner in the toolbar button's popup: a newer release is on GitHub; keep the name Tufan Download Manager as it is",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.1.5"
+      }
+    }
+  },
+  "popup_update_now": {
+    "message": "Update",
+    "description": "button in the update banner in the toolbar button's popup: the app downloads and installs the new version"
+  },
+  "popup_update_page": {
+    "message": "Release notes",
+    "description": "link in the update banner in the toolbar button's popup, to the new release's page on GitHub"
+  },
+  "popup_update_starting": {
+    "message": "Starting the update in Tufan Download Manager…",
+    "description": "under the update banner's Update button while the app is asked to update; keep the name Tufan Download Manager as it is"
+  },
+  "popup_update_started": {
+    "message": "The update is downloading in Tufan Download Manager. It will install and restart automatically.",
+    "description": "under the update banner's Update button once the app has taken the update over; keep the name Tufan Download Manager as it is"
+  },
+  "popup_update_no_app": {
+    "message": "Tufan Download Manager couldn't be reached, so the update can't start automatically. Download it from the release notes page instead.",
+    "description": "under the update banner's Update button when the app isn't installed or running; keep the name Tufan Download Manager as it is"
+  },
+  "popup_update_failed": {
+    "message": "The update couldn't be started automatically. Download it from the release notes page instead.",
+    "description": "under the update banner's Update button when the app refused or is too old to update itself"
+  },
+  "status_update_available": {
+    "message": "Update available: Tufan Download Manager $version$",
+    "description": "the toolbar button's title when a newer release is on GitHub; keep the name Tufan Download Manager as it is",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.1.5"
+      }
+    }
   }
 }

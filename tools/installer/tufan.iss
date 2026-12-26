@@ -10,7 +10,7 @@
 ; Windows Credential Manager (tufandownloadmanager --forget-sign-ins).
 
 #ifndef AppVersion
-  #define AppVersion "1.1.1"
+  #define AppVersion "1.1.4"
 #endif
 #define AppName "Tufan Download Manager"
 #define AppExe "tufandownloadmanager.exe"
@@ -32,7 +32,7 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher=Md. Sakim
-AppPublisherURL=https://github.com/sakimlabs/tufan-download-manager
+AppPublisherURL=https://sakim.xyz/tufan-download-manager/
 AppSupportURL=https://github.com/sakimlabs/tufan-download-manager/issues
 AppUpdatesURL=https://github.com/sakimlabs/tufan-download-manager/releases
 AppCopyright=Copyright (C) 2026 Md. Sakim
@@ -65,9 +65,9 @@ UninstallDisplayName={#AppName}
 OutputDir={#Root}\target\dist
 ; x64's keeps the name it had before there were others: Tufan's Update now looks for it by name.
 #if Arch == "x64"
-OutputBaseFilename=TufanDownloadManager-{#AppVersion}-setup
+OutputBaseFilename=Tufan Download Manager {#AppVersion} Setup
 #else
-OutputBaseFilename=TufanDownloadManager-{#AppVersion}-setup-{#Arch}
+OutputBaseFilename=Tufan Download Manager {#AppVersion} Setup {#Arch}
 #endif
 ; A 64 MB dictionary (#25): an 8 MB one (lzma2/max) only finds what repeats close by in the
 ; solid archive. A few MB smaller; building needs about 750 MB of memory, installing 64 MB.
@@ -95,7 +95,7 @@ SignedUninstaller=yes
 #include "languages.iss"
 
 [CustomMessages]
-lang_en.TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
+lang_en.TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Opera, Firefox)
 lang_en.TaskTorrents=Open .&torrent files and magnet links with {#AppName}
 lang_en.TaskStartup=Start {#AppName} when &Windows starts
 lang_en.TaskGroupOther=Other:
@@ -106,7 +106,7 @@ lang_en.KeepData=Also delete your download list and settings?%n%nYour downloaded
 ; languages show Setup's own message, that this Windows isn't supported.
 #if Arch == "x86"
 [Messages]
-lang_en.WindowsVersionNotSupported=This is the setup for 32-bit Windows, and this computer runs 64-bit Windows. Download TufanDownloadManager-{#AppVersion}-setup.exe instead (or TufanDownloadManager-{#AppVersion}-setup-arm64.exe on a Windows on ARM PC).
+lang_en.WindowsVersionNotSupported=This is the setup for 32-bit Windows, and this computer runs 64-bit Windows. Download Tufan Download Manager {#AppVersion} Setup.exe instead (or Tufan Download Manager {#AppVersion} Setup-arm64.exe on a Windows on ARM PC).
 #endif
 
 [Tasks]
@@ -120,11 +120,23 @@ Source: "{#Bin}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
 Source: "{#Bin}\{#HostExe}"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
 Source: "{#Bin}\tufandownloadmanager-cli.exe"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
 Source: "{#Bin}\tufandownloadmanager-mcp.exe"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
-; The extension, for "Load unpacked" (Chromium) and about:debugging (Firefox) until it is in
-; the stores.
+; The GNU runtimes, only when the build tree has them (a windows-gnu
+; cross-build; see tools/installer/build-windows-gnu.sh). The MSVC release build has
+; none of these files, so every line is skipped there. All of them are listed
+; because libstdc++-6.dll loads libgcc_s_seh-1.dll, which can load
+; libwinpthread-1.dll: bundling only the first left a clean PC unable to start
+; the app ("libgcc_s_seh-1.dll was not found").
+Source: "{#Bin}\libstdc++-6.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#Bin}\libgcc_s_seh-1.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#Bin}\libgcc_s_dw2-1.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#Bin}\libwinpthread-1.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+; The extension, for "Load unpacked" (Chromium manual install; no Chromium store) and
+; about:debugging (Firefox; also on addons.mozilla.org).
 Source: "{#Root}\target\extension\chromium\*"; DestDir: "{app}\extension\chromium"; Flags: ignoreversion recursesubdirs
 Source: "{#Root}\target\extension\tufan-firefox.xpi"; DestDir: "{app}\extension"; DestName: "Tufan-Firefox-Extension.xpi"; Flags: ignoreversion
-Source: "{#Root}\target\extension\TufanDownloadManager-Browser-Extension.zip"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Root}\target\extension\Tufan Download Manager Browser Extension.zip"; DestDir: "{app}"; Flags: ignoreversion
+; The single zip for every browser (manual install; Firefox AMO files inside).
+Source: "{#Root}\target\extension\Tufan Download Manager {#AppVersion} Browser Extensions.zip"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Root}\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 Source: "{#Root}\ATTRIBUTION.md"; DestDir: "{app}"; DestName: "ATTRIBUTION.txt"; Flags: ignoreversion
 

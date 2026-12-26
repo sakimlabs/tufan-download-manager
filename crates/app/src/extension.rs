@@ -24,67 +24,132 @@ use crate::dialogs::{Outcome, window};
 use crate::winui::{self, ButtonKind, r};
 
 // Extension ZIP path (embedded or alongside the executable)
-const EXTENSION_ZIP: &str = "TufanDownloadManager-Browser-Extension.zip";
+const EXTENSION_ZIP: &str = "Tufan Download Manager Browser Extension.zip";
 /// The persistent directory where the extension is extracted for manual installation.
 fn extension_dir() -> Option<PathBuf> {
     dirs::data_local_dir().map(|d| d.join("Tufan").join("BrowserExtension").join("Chromium"))
 }
-/// Extract the extension ZIP if not already extracted.
+/// The version of the extension already extracted in `dir`, if any.
+fn extracted_version(dir: &std::path::Path) -> Option<String> {
+    let text = std::fs::read_to_string(dir.join("manifest.json")).ok()?;
+    let json: serde_json::Value = serde_json::from_str(&text).ok()?;
+    json.get("version")?.as_str().map(str::to_owned)
+}
+
+/// Extract the bundled extension ZIP beside the executable into the persistent
+/// folder the user loads unpacked. Re-extracts when the app's version differs
+/// from the extracted copy's, so an app update never leaves the browser
+/// loading an old extension (an old copy can carry a different ID, which the
+/// native host then refuses: the extension looks "not connected" forever).
+/// Entries are written only under the target folder (`enclosed_name`), so a
+/// crafted ZIP cannot write outside it.
 fn ensure_extension_extracted() -> Result<PathBuf, String> {
     let dir = extension_dir().ok_or("Could not determine local app data directory")?;
-    std::fs::create_dir_all(&dir)
-        .map_err(|e| format!("Failed to create extension directory: {e}"))?;
-
-    let manifest = dir.join("manifest.json");
-    if manifest.exists() {
+    if extracted_version(&dir).as_deref() == Some(env!("CARGO_PKG_VERSION")) {
         return Ok(dir);
     }
-
-    // Try to find the ZIP next to the executable
     let exe = std::env::current_exe().map_err(|e| format!("Failed to get executable path: {e}"))?;
-    let zip_path = exe.with_file_name(EXTENSION_ZIP);
-
-    if !zip_path.exists() {
-        // Also check in the source directory for development
-        let dev_zip =
-            PathBuf::from(r"D:\Tufan Download Manager\source	arget\dist").join(EXTENSION_ZIP);
-        if dev_zip.exists() {
-            std::fs::copy(&dev_zip, &zip_path)
-                .map_err(|e| format!("Failed to copy extension ZIP: {e}"))?;
-        } else {
-            return Err(format!(
-                "Extension ZIP not found at {} or {}",
-                zip_path.display(),
-                dev_zip.display()
-            ));
-        }
-    }
-
-    // Extract the ZIP
+    // Beside the executable (the installers put it there), else in the
+    // share folder of a Linux package layout (../share/tufandownloadmanager).
+    let candidates = [
+        exe.with_file_name(EXTENSION_ZIP),
+        exe.parent()
+            .and_then(|bin| bin.parent())
+            .map(|prefix| {
+                prefix
+                    .join("share")
+                    .join("tufandownloadmanager")
+                    .join(EXTENSION_ZIP)
+            })
+            .unwrap_or_default(),
+    ];
+    let zip_path = candidates
+        .iter()
+        .find(|c| c.exists())
+        .ok_or_else(|| {
+            format!(
+                "Extension ZIP not found beside the application ({})",
+                candidates[0].display()
+            )
+        })?
+        .clone();
     let file =
         std::fs::File::open(&zip_path).map_err(|e| format!("Failed to open extension ZIP: {e}"))?;
     let mut archive =
         zip::ZipArchive::new(file).map_err(|e| format!("Failed to read extension ZIP: {e}"))?;
-    archive
-        .extract(&dir)
-        .map_err(|e| format!("Failed to extract extension ZIP: {e}"))?;
-
-    if !manifest.exists() {
+    // Extract beside the target, then swap, so a failed extraction never
+    // leaves a half-written extension for the browser to load.
+    let staging = dir.with_extension(format!("extracting-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&staging);
+    std::fs::create_dir_all(&staging)
+        .map_err(|e| format!("Failed to create extension directory: {e}"))?;
+    let extract = |archive: &mut zip::ZipArchive<std::fs::File>| -> Result<(), String> {
+        for i in 0..archive.len() {
+            let mut entry = archive
+                .by_index(i)
+                .map_err(|e| format!("Failed to read extension ZIP: {e}"))?;
+            let Some(rel) = entry.enclosed_name() else {
+                continue; // a name that would escape the folder: skipped
+            };
+            let out = staging.join(rel);
+            if entry.is_dir() {
+                std::fs::create_dir_all(&out)
+                    .map_err(|e| format!("Failed to create extension directory: {e}"))?;
+            } else {
+                if let Some(parent) = out.parent() {
+                    std::fs::create_dir_all(parent)
+                        .map_err(|e| format!("Failed to create extension directory: {e}"))?;
+                }
+                let mut sink = std::fs::File::create(&out)
+                    .map_err(|e| format!("Failed to extract extension ZIP: {e}"))?;
+                std::io::copy(&mut entry, &mut sink)
+                    .map_err(|e| format!("Failed to extract extension ZIP: {e}"))?;
+            }
+        }
+        Ok(())
+    };
+    if let Err(e) = extract(&mut archive) {
+        let _ = std::fs::remove_dir_all(&staging);
+        return Err(e);
+    }
+    if !staging.join("manifest.json").exists() {
+        let _ = std::fs::remove_dir_all(&staging);
         return Err("Extracted extension missing manifest.json".into());
     }
-
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::rename(&staging, &dir)
+        .map_err(|e| format!("Failed to put the extension in place: {e}"))?;
     Ok(dir)
 }
-/// Open the browser's extension management page.
-fn open_browser_extensions_page(browser_name: &str) {
-    let url = if browser_name.to_lowercase().contains("edge") {
+
+/// The extensions page of the browser named `name`, as that browser spells it.
+fn extensions_page(name: &str) -> &'static str {
+    let n = name.to_ascii_lowercase();
+    if n.contains("edge") {
         "edge://extensions"
+    } else if n.contains("brave") {
+        "brave://extensions"
+    } else if n.contains("opera") {
+        "opera://extensions"
+    } else if n.contains("vivaldi") {
+        "vivaldi://extensions"
     } else {
         "chrome://extensions"
-    };
+    }
+}
+
+/// Open the chosen browser's own extension management page, in that browser
+/// (its program when known), not in whatever the system default browser is:
+/// `chrome://extensions` handed to the default browser opens the wrong
+/// browser for a Brave or Opera user, and on Linux usually nothing at all.
+fn open_browser_extensions_page(name: &str, program: Option<&std::path::Path>) {
+    let url = extensions_page(name);
+    if let Some(program) = program {
+        let _ = std::process::Command::new(program).arg(url).spawn();
+        return;
+    }
     #[cfg(windows)]
     {
-        // Use Windows URL handling to open the browser
         let _ = std::process::Command::new("cmd")
             .args(["/c", "start", "", url])
             .spawn();
@@ -432,13 +497,15 @@ impl Extension {
         // One row per browser: its name, and the button that opens the extension's page in it:
         // Firefox's on addons.mozilla.org, the Chrome Web Store's for the others (the tutorial
         // while STORE_ID is a placeholder, as in a build of its own).
-        let store = tufan_ipc::extension::store_page();
         for (k, (name, program)) in self.browsers.iter().enumerate() {
             let y = top + k as f32 * ROW;
+            // Firefox has a store page (addons.mozilla.org); Chromium
+            // browsers install manually (the empty marker: there is a way
+            // to add it, just not a store page).
             let page = if is_gecko(name) {
                 Some(tufan_ipc::extension::FIREFOX_PAGE.to_owned())
             } else {
-                store.clone()
+                Some(String::new())
             };
             let shown_name = if name.is_empty() {
                 // i18n: a row of the browser extension's window when no browser was found by name
@@ -541,9 +608,9 @@ impl Extension {
             } else if add.clicked() {
                 // Local manual installation workflow for Chromium browsers
                 if is_gecko(name) {
-                    // Firefox: open the tutorial page for manual installation
-                    let url =
-                        crate::help::page_url(tufan_ipc::extension::GUIDE_DOC, crate::i18n::code());
+                    // Firefox: its addons.mozilla.org listing (the only store
+                    // the extension is published in, by Md. Sakim).
+                    let url = tufan_ipc::extension::FIREFOX_PAGE.to_owned();
                     match program {
                         #[cfg(windows)]
                         Some(program) => crate::win32::open_in(program, &url),
@@ -577,7 +644,7 @@ impl Extension {
                                 ),
                             );
                             // Open the browser's extension management page
-                            open_browser_extensions_page(name);
+                            open_browser_extensions_page(name, program.as_deref());
                         }
                         Err(e) => {
                             crate::dialogs::message(

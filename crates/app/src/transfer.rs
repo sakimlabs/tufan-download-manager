@@ -221,7 +221,11 @@ fn ef2_blocks(text: &str) -> Vec<Imported> {
                 } else if let Some((k, v)) = line.split_once(':') {
                     let v = v.trim().to_owned();
                     match k.trim().to_ascii_lowercase().as_str() {
-                        "referer" => d.referer = Some(v),
+                        // A referer is later opened as the download's web page; only
+                        // http(s) is kept, never an OS protocol-handler scheme.
+                        "referer" if v.starts_with("http://") || v.starts_with("https://") => {
+                            d.referer = Some(v)
+                        }
                         "cookie" => d.cookies = Some(v),
                         "user-agent" => d.user_agent = Some(v),
                         "filename" => d.name = tufan_engine::naming::single_file_name(&v),

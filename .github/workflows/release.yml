@@ -1,8 +1,10 @@
 # Builds Windows (x64, ARM64, x86), Linux (x86-64, ARM64) and the browser extensions.
 # Windows: installer, portable zip and standard zip (tools/installer/build.ps1).
 # Linux: AppImage, tar.gz, .deb and .rpm (tools/installer/build-linux.sh).
-# Browser: Chromium zip for Chrome, Edge, Brave, Opera and Vivaldi; Firefox is signed/published
-# through addons.mozilla.org when its signing secret is configured.
+# Browser: one Browser-Extensions zip for every browser (manual install). The
+# extension is published in no store except Firefox's addons.mozilla.org,
+# where the publisher (Md. Sakim) uploads it himself; this workflow never
+# sends anything to a browser store.
 # Each build's programs are smoke-tested on the machine that built them (tools/installer/smoke.py).
 # - A pushed tag vX.Y.Z matching Cargo.toml publishes a GitHub release with Windows, Linux and
 #   extension assets plus SHA256SUMS.txt and notes from CHANGELOG.md.
@@ -184,26 +186,15 @@ jobs:
           path: target/dist/*
 
   extension:
-    # The extension as its own download for the Chromium browsers that can't use the Chrome Web
-    # Store (unzip, then load the folder unpacked). Firefox's isn't one (#1613): an unsigned .xpi
-    # lasts in Firefox only until it restarts, so Firefox gets it from addons.mozilla.org, and the
-    # app's own extension folder keeps a copy for developers (about:debugging).
+    # The extension as one zip for every browser (extract, then load your
+    # browser's folder unpacked; Firefox's AMO files are inside too). Only
+    # Firefox is published in a store, by the publisher himself from his AMO
+    # account; this workflow publishes to no store.
     runs-on: ubuntu-latest
-    # The store steps below run only for a pushed tag, and only when their key is there: a run by
-    # hand never sends anything to a store. Each key is in the environment of its own step only.
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-
-      - name: Which store keys are set
-        id: keys
-        env:
-          AMO: ${{ secrets.AMO_JWT_ISSUER }}
-          CWS: ${{ secrets.CWS_REFRESH_TOKEN }}
-        run: |
-          echo "amo=$([ -n "$AMO" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-          echo "cws=$([ -n "$CWS" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -212,69 +203,16 @@ jobs:
       - name: Tests
         run: node tools/extension/test.mjs
 
-      - name: Chromium zip and the Chrome Web Store's zip
-        shell: pwsh
+      - name: Extension package (the single Browser-Extensions zip)
         run: |
-          ./tools/extension/pack.ps1
+          python3 tools/extension/pack.py
           node tools/extension/check-pack.mjs
-          $v = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
-          New-Item -ItemType Directory -Force target/dist | Out-Null
-          Copy-Item target/extension/tufan-chromium.zip "target/dist/TufanDownloadManager-$v-extension-chromium.zip"
-          # For the Chrome Web Store (the next step, or its dashboard by hand): kept with the
-          # build, not the release.
-          New-Item -ItemType Directory -Force target/store | Out-Null
-          Copy-Item target/extension/tufan-chrome-store.zip "target/store/TufanDownloadManager-$v-chrome-web-store.zip"
-
-      - name: Unified browser extensions ZIP
-        run: python3 tools/extension/create-unified-zip.py
-
-      # The stores' tools, at the exact versions and hashes of tools/release/package-lock.json.
-      - name: Store tools
-        if: ${{ startsWith(github.ref, 'refs/tags/') && vars.PUBLISH_BROWSER_STORES == 'true' && (steps.keys.outputs.amo == 'true' || steps.keys.outputs.cws == 'true') }}
-        working-directory: tools/release
-        run: npm ci --ignore-scripts --no-audit --no-fund
-
-      # The Firefox add-on is listed on addons.mozilla.org: each release's version is sent there
-      # for review (not waited for); Firefox installs and updates it from its listing. The release
-      # has no .xpi (the unsigned one is gone at Firefox's next restart, #1613).
-      - name: Send the Firefox add-on to addons.mozilla.org
-        if: ${{ startsWith(github.ref, 'refs/tags/') && vars.PUBLISH_BROWSER_STORES == 'true' && steps.keys.outputs.amo == 'true' }}
-        env:
-          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
-          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
-        shell: pwsh
-        run: |
-          $log = & ./tools/release/node_modules/.bin/web-ext sign --source-dir target/extension/firefox --artifacts-dir target/signed `
-            --channel unlisted --approval-timeout 0 --api-key $env:AMO_JWT_ISSUER --api-secret $env:AMO_JWT_SECRET 2>&1
-          $log | Write-Output
-          if ($LASTEXITCODE -ne 0) {
-            # A re-run: Mozilla refuses a version it has already. Anything else fails here.
-            if (($log -join "`n") -match "already exists") {
-              Write-Output "::warning::This version is on addons.mozilla.org already."
-              exit 0
-            }
-            exit 1
-          }
-
-      # The extension is listed in the Chrome Web Store (ejoleppdfgjdndddcjoehopknmlglojp,
-      # crates/ipc STORE_ID): each release's zip is uploaded and sent for review (not waited for);
-      # Chrome, Edge, Brave, Opera and Vivaldi update from the listing. A store refusal (a version
-      # it has already) never fails the release.
-      - name: Send the extension to the Chrome Web Store
-        if: ${{ startsWith(github.ref, 'refs/tags/') && vars.PUBLISH_BROWSER_STORES == 'true' && steps.keys.outputs.cws == 'true' }}
-        continue-on-error: true
-        env:
-          CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
-          REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
-          PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
-          EXTENSION_ID: ejoleppdfgjdndddcjoehopknmlglojp
-        run: ./tools/release/node_modules/.bin/chrome-webstore-upload --source target/extension/tufan-chrome-store.zip
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: chrome-web-store
-          path: target/store/*
+          v=$(sed -n 's/^version *= *"\([^"]*\)".*/\1/p' Cargo.toml | head -1)
+          mkdir -p target/dist
+          # Only the single Browser-Extensions zip is published (every browser,
+          # Firefox's AMO files inside); tufan-chromium.zip stays a build
+          # intermediate in target/extension and is never a release asset.
+          cp "target/extension/Tufan Download Manager $v Browser Extensions.zip" target/dist/
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -394,7 +332,7 @@ jobs:
       # (Windows, Linux and the browser extension: everything the release ships but the checksums.)
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: dist/TufanDownloadManager-*
+          subject-path: dist/Tufan Download Manager *
 
       - name: Publish release
         env:
@@ -402,19 +340,19 @@ jobs:
           TDM_RELEASE_KEY: ${{ secrets.TDM_RELEASE_KEY }}
         shell: pwsh
         run: |
-          # Require the primary Windows x64 and Linux x86-64 packages plus the Chromium extension.
+          # Require the primary Windows x64 and Linux x86-64 packages plus the
+          # single Browser-Extensions zip (the only extension asset).
           # Other architectures are attached when their build jobs produced artifacts.
           $v = "${{ github.ref_name }}".TrimStart("v")
           $required = @(
-            "TufanDownloadManager-$v-setup.exe",
-            "TufanDownloadManager-$v-portable.zip",
-            "TufanDownloadManager-$v-x64.zip",
-            "TufanDownloadManager-$v-linux-x86_64.AppImage",
-            "TufanDownloadManager-$v-linux-x86_64.deb",
-            "TufanDownloadManager-$v-linux-x86_64.rpm",
-            "TufanDownloadManager-$v-linux-x86_64.tar.gz",
-            "TufanDownloadManager-$v-extension-chromium.zip",
-            "TufanDownloadManager-$v-Browser-Extensions.zip"
+            "Tufan Download Manager $v Setup.exe",
+            "Tufan Download Manager $v Portable.zip",
+            "Tufan Download Manager $v x64.zip",
+            "Tufan Download Manager $v Linux x86_64.AppImage",
+            "Tufan Download Manager $v Linux x86_64.deb",
+            "Tufan Download Manager $v Linux x86_64.rpm",
+            "Tufan Download Manager $v Linux x86_64.tar.gz",
+            "Tufan Download Manager $v Browser Extensions.zip"
           )
           foreach ($f in $required) {
             if (-not (Test-Path "dist/$f")) { throw "Required release asset is missing: $f" }
@@ -422,17 +360,41 @@ jobs:
           # One SHA256SUMS.txt for every file (each build wrote its own).
           Remove-Item dist/SHA256SUMS*.txt -ErrorAction SilentlyContinue
           $files = Get-ChildItem dist -File | Sort-Object Name
-          $sums = $files | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" }
+          # GitHub renames uploaded release assets, turning spaces into dots, so the
+          # checksum list names the files as GitHub will store them; the app looks its
+          # update up under that dotted name (crates/tools/src/update.rs assets_on).
+          $sums = $files | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name.Replace(' ', '.'))" }
           Set-Content -Encoding ascii dist/SHA256SUMS.txt $sums
-          # Signed with TDM's release key (fingerprint 5826D399249DE856EA087D802E293C28E8A69D74):
-          # TDM updates itself only from a list it signed
-          # (crates/tools/src/update.rs; the public key is crates/tools/keys/mdm-release.asc).
+          # Signed with the publisher's own release key: the app updates
+          # itself only from a checksum list that key signed
+          # (crates/tools/src/update.rs; the public key in the app is
+          # crates/tools/keys/tufan-release.asc, the private key is the
+          # TDM_RELEASE_KEY secret). An unsigned release would silently
+          # never auto-update, so a missing secret fails the release.
+          if (-not $env:TDM_RELEASE_KEY) {
+            throw "TDM_RELEASE_KEY secret isn't set: refusing to publish an unsigned release (the app would never update to it). See the v1.1.4 report / docs for the one-time key setup."
+          }
           if ($env:TDM_RELEASE_KEY) {
-            $key = Join-Path $env:RUNNER_TEMP "mdm-release.asc"
+            $key = Join-Path $env:RUNNER_TEMP "tufan-release.asc"
             Set-Content -Encoding ascii $key $env:TDM_RELEASE_KEY
             gpg --batch --quiet --import $key
+            $imported = $LASTEXITCODE
             Remove-Item $key
-            gpg --batch --yes --detach-sign --local-user 5826D399249DE856EA087D802E293C28E8A69D74 `
+            if ($imported) { throw "TDM_RELEASE_KEY could not be imported as an OpenPGP secret key" }
+            # The fingerprint of the imported secret key, whatever key the
+            # publisher generated (no upstream fingerprint is hardcoded).
+            $fpr = (gpg --batch --with-colons --list-secret-keys | Select-String '^fpr:' | Select-Object -First 1).Line.Split(':')[9]
+            if (-not $fpr) { throw "TDM_RELEASE_KEY holds no secret key" }
+            # It must be the private half of the public key pinned in the app
+            # (crates/tools/keys/tufan-release.asc, read from the file itself,
+            # not imported): signing with any other key would publish a
+            # release every installed app rejects, so fail before signing.
+            $pinned = (gpg --batch --with-colons --show-keys crates/tools/keys/tufan-release.asc | Select-String '^fpr:' | Select-Object -First 1).Line.Split(':')[9]
+            if (-not $pinned) { throw "crates/tools/keys/tufan-release.asc holds no public key" }
+            if ($fpr -ne $pinned) {
+              throw "TDM_RELEASE_KEY fingerprint $fpr does not match the pinned public key crates/tools/keys/tufan-release.asc ($pinned): refusing to publish a release the app would reject. Replace the pinned public key with the secret key's public half (and update TUFAN_KEY_FINGERPRINT in crates/tools/src/lib.rs), or set TDM_RELEASE_KEY to the private half of the pinned key."
+            }
+            gpg --batch --yes --detach-sign --local-user $fpr `
               --output dist/SHA256SUMS.txt.sig dist/SHA256SUMS.txt
             if ($LASTEXITCODE) { throw "signing SHA256SUMS.txt failed" }
             gpg --batch --verify dist/SHA256SUMS.txt.sig dist/SHA256SUMS.txt
@@ -442,35 +404,23 @@ jobs:
             # its latest release and installs only a build it names (crates/tools/src/ffmpeg.rs).
             # Beside SHA256SUMS.txt, not in it: a newer list signed between releases replaces it.
             Copy-Item tools/release/ffmpeg-builds.txt dist/ffmpeg-builds.txt
-            gpg --batch --yes --detach-sign --local-user 5826D399249DE856EA087D802E293C28E8A69D74 `
+            gpg --batch --yes --detach-sign --local-user $fpr `
               --output dist/ffmpeg-builds.txt.sig dist/ffmpeg-builds.txt
             if ($LASTEXITCODE) { throw "signing ffmpeg-builds.txt failed" }
             gpg --batch --verify dist/ffmpeg-builds.txt.sig dist/ffmpeg-builds.txt
             if ($LASTEXITCODE) { throw "the signature of ffmpeg-builds.txt doesn't verify" }
-          } else {
-            Write-Warning "TDM_RELEASE_KEY isn't set: this release is unsigned, TDM won't update to it by itself, and TDM can't install ffmpeg until a signed ffmpeg-builds.txt is added to it (tools/release/ffmpeg_list.py)."
           }
           # Notes: the version's section of CHANGELOG.md ("## [X.Y.Z]" up to the next "## "),
-          # else GitHub's list of changes since the last tag. Include links to the browser add-on
-          # stores; the Chromium zip is attached for browsers that cannot use their store.
+          # else GitHub's list of changes since the last tag. The extension note points at
+          # Firefox's AMO listing and the single Browser-Extensions zip attached below.
           $v = "${{ github.ref_name }}".TrimStart("v")
           $log = Get-Content CHANGELOG.md -Raw -ErrorAction SilentlyContinue
           $m = [regex]::Match("$log", "(?ms)^## \[$([regex]::Escape($v))\][^\n]*\n(.*?)(?=^## |\z)")
           $title = "Tufan Download Manager ${{ github.ref_name }}"
-          $stores = "**The browser add-on:** [Add to Firefox](https://addons.mozilla.org/firefox/addon/tufan-download-manager/) " +
-            "(Zen, LibreWolf too) · [Add to Chrome, Edge, Brave, Opera, Vivaldi](https://chromewebstore.google.com/detail/tufan-download-manager/ejoleppdfgjdndddcjoehopknmlglojp). " +
-            "The stores' copy updates itself; ``-extension-chromium.zip`` is only for a Chromium browser that can't use its store.`n`n"
-          # Last, "Thanks to": everyone who opened a pull request or an issue, or commented, on
-          # GitHub since the previous release (by version) was published, with their avatars and
-          # @-mentions (tools/contributors.py thanks; the maintainer, Claude and bots aren't
-          # counted). Nobody, or GitHub not answering, leaves it out; it never stops the release.
+          $stores = "**The browser extension:** Firefox from [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/tufan-download-manager/) " +
+            "(Zen, LibreWolf too). Chrome, Edge, Brave, Opera, Vivaldi and Chromium: download ``Tufan Download Manager $v Browser Extensions.zip`` below, " +
+            "extract it, and load your browser's folder unpacked (the zip's README.txt has the steps). The extension is in no Chromium store.`n`n"
           $thanks = ""
-          try {
-            $thanks = (python3 tools/contributors.py thanks "${{ github.ref_name }}" | Out-String).Trim()
-          } catch {
-            Write-Warning "The contributors couldn't be listed: $_"
-          }
-          if ($thanks) { $thanks = "`n`n" + $thanks }
           $all = (Get-ChildItem dist -File).FullName
           if ($m.Success -and $m.Groups[1].Value.Trim()) {
             # Links into the repository (docs/x.md) would resolve against the release's page:

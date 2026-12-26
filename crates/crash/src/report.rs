@@ -739,14 +739,39 @@ fn duration(secs: u64) -> String {
 }
 
 /// The home folder as `~` (in paths of either kind of separator).
+/// `text` with every URL query string cut (`https://host/path?…` keeps the path): signed
+/// download addresses and tokens live in queries, and a crash report is sent to a person.
+fn strip_url_queries(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut chars = text.char_indices().peekable();
+    while let Some((i, c)) = chars.next() {
+        out.push(c);
+        if c == '?'
+            && text[..i]
+                .rsplit(|ch: char| ch.is_whitespace() || ch == '"' || ch == '\'')
+                .next()
+                .is_some_and(|tok| tok.contains("://"))
+        {
+            out.push_str("…");
+            for (_, c) in chars.by_ref() {
+                if c.is_whitespace() || matches!(c, '"' | '\'' | ')' | ']' | '>' | ',') {
+                    out.push(c);
+                    break;
+                }
+            }
+        }
+    }
+    out
+}
+
 pub fn scrub(text: &str, home: Option<&Path>) -> String {
     let Some(home) = home.map(|h| h.display().to_string()) else {
-        return text.to_owned();
+        return strip_url_queries(text);
     };
     if home.len() < 3 {
-        return text.to_owned();
+        return strip_url_queries(text);
     }
-    let mut out = text.replace(&home, "~");
+    let mut out = strip_url_queries(&text.replace(&home, "~"));
     let flipped = home.replace('\\', "/");
     if flipped != home {
         out = out.replace(&flipped, "~");

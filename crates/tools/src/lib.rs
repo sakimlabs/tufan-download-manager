@@ -52,10 +52,29 @@ use sha2::{Digest, Sha256};
 
 /// yt-dlp's release signing key, from its repository (`public.key`).
 const YTDLP_KEY: &str = include_str!("../keys/yt-dlp.asc");
-/// Mister Download Manager's release signing key (Ed25519, fingerprint
-/// 5826D399249DE856EA087D802E293C28E8A69D74): release.yml signs each release's SHA256SUMS.txt
-/// with it (the MDM_RELEASE_KEY secret), and MDM updates itself only from a list it signed.
+/// The upstream project's release signing key, kept only for the helper
+/// build lists (ffmpeg, Mesa) that were signed with it. It does NOT sign
+/// Tufan releases and is not trusted for self-update.
 const MDM_KEY: &str = include_str!("../keys/mdm-release.asc");
+/// Tufan Download Manager's own release signing key (Ed25519, publisher
+/// Md. Sakim): release.yml signs each release's SHA256SUMS.txt with the
+/// matching private key (the TDM_RELEASE_KEY GitHub secret), and the app
+/// updates itself only from a list this key signed. The private key is never
+/// in the source.
+///
+/// This is the publisher's real Ed25519 key, generated on his own PC; the
+/// private half (passphrase-free, or the workflow cannot sign unattended)
+/// lives only in the TDM_RELEASE_KEY secret and his offline backup. The
+/// test fixture is signed by a separate test-only key (see the tests), and
+/// release.yml refuses to publish if the secret's fingerprint differs from
+/// the pinned file's.
+const TUFAN_KEY: &str = include_str!("../keys/tufan-release.asc");
+/// Fingerprint of [`TUFAN_KEY`]'s primary key. UPDATE THIS together with
+/// `crates/tools/keys/tufan-release.asc` when the publisher's real key
+/// replaces the placeholder; a test checks the two agree, so a stale value
+/// fails loudly instead of shipping the wrong pin. (release.yml reads the
+/// fingerprint from the .asc file itself, not from this constant.)
+pub(crate) const TUFAN_KEY_FINGERPRINT: &str = "40E17A9EDB079FA694A4EDC5D4C8C1831E5656DF";
 /// Where releases come from: GitHub's API, else its pages (`github`, #1337).
 const RELEASES: &str = "https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest";
 /// yt-dlp's repository on GitHub.
@@ -192,8 +211,35 @@ pub fn signed_by_ytdlp(sums: &[u8], sig: &[u8]) -> bool {
     signed_by(YTDLP_KEY, sums, sig)
 }
 
-/// Whether `sums` (a release's SHA256SUMS.txt) carries a valid signature `sig` by Mister
-/// Download Manager's release key.
+/// Whether `sums` (a release's SHA256SUMS.txt) carries a valid signature
+/// `sig` by Tufan Download Manager's own release key (publisher Md. Sakim).
+/// This is the only key trusted for self-update.
+pub fn signed_by_tufan(sums: &[u8], sig: &[u8]) -> bool {
+    if signed_by(TUFAN_KEY, sums, sig) {
+        return true;
+    }
+    // Unit tests only: the checked-in fixture list is signed by a test-only
+    // key (the former placeholder), so replacing the pinned publisher key
+    // never needs the fixture re-signed. Never compiled into a release.
+    #[cfg(test)]
+    if signed_by(
+        include_str!("../tests/fixtures/tufan-test-release.asc"),
+        sums,
+        sig,
+    ) {
+        return true;
+    }
+    #[cfg(feature = "test-update")]
+    if let Some(key) =
+        std::env::var_os("MDM_TEST_UPDATE_KEY").and_then(|p| std::fs::read_to_string(p).ok())
+    {
+        return signed_by(&key, sums, sig);
+    }
+    false
+}
+
+/// Whether `sums` carries a valid signature by the upstream project's key.
+/// Helper build lists only; never self-update.
 pub fn signed_by_mdm(sums: &[u8], sig: &[u8]) -> bool {
     if signed_by(MDM_KEY, sums, sig) {
         return true;
@@ -634,6 +680,34 @@ mod tests {
         // Each key signs for itself only.
         assert!(!signed_by_ytdlp(sums, sig));
         assert!(!signed_by_mdm(SUMS, SIG));
+    }
+
+    /// The fixture list was signed by a TEST-ONLY key
+    /// (`tests/fixtures/tufan-test-release.asc`, a copy of the placeholder
+    /// that once sat in `keys/tufan-release.asc`; its private half was
+    /// destroyed). It is deliberately not the pinned release key: when the
+    /// publisher replaces the placeholder with his own public key, this
+    /// test keeps passing without the fixture being re-signed (nobody but
+    /// the publisher holds that private key, and it must never be used to
+    /// sign test data). The pinned key itself is checked separately, in
+    /// `openpgp::tests::the_pinned_keys_have_the_fingerprints_we_expect`.
+    #[test]
+    fn a_tufan_shaped_list_is_checked_against_its_signing_key() {
+        let test_key = include_str!("../tests/fixtures/tufan-test-release.asc");
+        let sums = include_bytes!("../tests/fixtures/tufan-SHA256SUMS.txt");
+        let sig = include_bytes!("../tests/fixtures/tufan-SHA256SUMS.txt.sig");
+        assert!(signed_by(test_key, sums, sig));
+        let mut forged = sums.to_vec();
+        forged[0] = if forged[0] == b'0' { b'1' } else { b'0' };
+        assert!(!signed_by(test_key, &forged, sig));
+        assert!(!signed_by(test_key, sums, b"not a signature"));
+        // Each key signs for itself only: the upstream key does not sign
+        // Tufan releases, and the test key does not sign upstream lists.
+        let mdm_sums = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt");
+        let mdm_sig = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt.sig");
+        assert!(!signed_by_tufan(mdm_sums, mdm_sig));
+        assert!(!signed_by(test_key, mdm_sums, mdm_sig));
+        assert!(!signed_by_mdm(sums, sig));
     }
 
     #[test]

@@ -2,7 +2,7 @@
     "manifest_version": 3,
     "default_locale": "en",
     "name": "__MSG_name__",
-    "version": "1.1.1",
+    "version": "1.1.4",
     "description": "__MSG_description__",
     "permissions": [
         "contextMenus",
@@ -64,5 +64,6 @@
             "strict_min_version": "17.0"
         }
     },
-    "homepage_url": "https://tufan.sakim.xyz/"
+    "homepage_url": "https://sakim.xyz/tufan-download-manager/",
+    "author": "Md. Sakim"
 }

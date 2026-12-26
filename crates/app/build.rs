@@ -26,8 +26,12 @@ fn main() {
         println!("cargo:rustc-link-arg-bins=delayimp.lib");
     }
     // The icon and version info are for a Windows program only (not one built on Windows for
-    // Linux or macOS); winresource builds on Windows only.
-    #[cfg(windows)]
+    // Linux or macOS). This must not be gated on `cfg(windows)`: that is the build host's
+    // cfg, so a Windows program cross-built from Linux shipped with no icon and no version
+    // info at all (no .rsrc section) — Explorer and shortcuts showed a blank icon, and the
+    // unsigned, unversioned exe looked worse to antivirus heuristics. winresource drives
+    // rc.exe for MSVC targets and windres for GNU targets (WINDRES names it when the
+    // prefixed one is absent, e.g. llvm-windres on a Linux cross-build host).
     if windows {
         println!("cargo:rerun-if-changed=assets/icons/app/tufan.ico");
         println!("cargo:warning=BUILD.RS: Building Windows resource for tufan-app");

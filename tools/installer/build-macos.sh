@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the macOS release into target/dist/ (experimental: built by CI, not yet tested by us):
-#   TufanDownloadManager-<version>-macos-arm64-experimental.dmg   Apple Silicon
-#   TufanDownloadManager-<version>-macos-x86_64-experimental.dmg  Intel
+#   Tufan Download Manager <version> macOS arm64-experimental.dmg   Apple Silicon
+#   Tufan Download Manager <version> macOS x86_64-experimental.dmg  Intel
 # One app per processor, each half the size of a universal one (#25), ad-hoc signed: without an
 # Apple Developer ID, macOS asks before the first start (right-click the app -> Open).
 # The app carries the Safari extension (tools/safari). Safari loads an ad-hoc signed one only with
@@ -54,7 +54,7 @@ dmgs=()
 for pair in "${targets[@]}"; do
   t="${pair%%:*}"
   arch="${pair##*:}"
-  name="TufanDownloadManager-$version-macos-$arch-experimental"
+  name="Tufan Download Manager $version macOS $arch experimental"
   app="$stage/$arch/dmg/Tufan Download Manager.app"
   mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 

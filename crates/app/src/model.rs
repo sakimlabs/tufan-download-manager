@@ -1911,7 +1911,13 @@ impl Item {
     /// Properties'). Refresh download address opens it. A site's address alone (a Referer a
     /// referrer policy cut, `https://host/`) only when none of them names a page on it.
     pub fn web_page(&self) -> Option<&str> {
-        if self.video.is_some() || self.gallery.is_some() {
+        // Only http(s) pages are ever handed to the browser: a referer/page value can come
+        // from an imported .ef2 file or another program, and opening e.g. `ms-msdt:` would
+        // invoke an OS protocol handler.
+        fn web(r: &str) -> bool {
+            r.starts_with("http://") || r.starts_with("https://")
+        }
+        if (self.video.is_some() || self.gallery.is_some()) && web(self.url.as_str()) {
             return Some(self.url.as_str());
         }
         let known = [
@@ -1919,7 +1925,10 @@ impl Item {
             self.context.referer.as_deref(),
             self.referer.as_deref(),
         ];
-        let mut known = known.into_iter().flatten().filter(|r| !r.is_empty());
+        let mut known = known
+            .into_iter()
+            .flatten()
+            .filter(|r| !r.is_empty() && web(r));
         let first = known.clone().next()?;
         Some(known.find(|r| !site_only(r)).unwrap_or(first))
     }
