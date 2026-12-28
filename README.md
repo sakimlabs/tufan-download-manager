@@ -119,7 +119,7 @@ and asks for your admin password.)
 
 ## Publisher
 
-**Md. Sakim** — official website: https://sakim.xyz/tufan-download-manager/
+**Md. Sakim** — official website: https://sakim.xyz/
 
 ## License
 
