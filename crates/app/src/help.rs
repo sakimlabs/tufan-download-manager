@@ -28,14 +28,13 @@ pub const CHECK_EVERY: i64 = 24 * 3600;
 /// The check at start waits this long (the window, the list and the downloads first).
 pub const CHECK_AFTER_START: std::time::Duration = std::time::Duration::from_secs(5);
 
-/// The official website: the home page and the user guide, docs/*.md made into pages by
-/// tools/website/build.py. GitHub (REPO) keeps what is GitHub's: issues, releases, the source.
+/// The official website: the home page and the user guide. GitHub (REPO) keeps what is
+/// GitHub's: issues, releases, the source.
 pub const SITE: &str = "https://sakim.xyz";
 /// The product's reference page (About's publisher link, docs, installers).
 pub const PRODUCT_PAGE: &str = "https://sakim.xyz/tufan-download-manager/";
 
-/// The website's languages besides English, its folders (`/de/help/`): tools/website/sitei18n.py's
-/// LANGS, which a test keeps this list equal to. English is at the root.
+/// The website's languages besides English, its folders (`/de/help/`). English is at the root.
 const SITE_LANGS: &[&str] = &[
     "es", "pt-br", "pt", "fr", "de", "ru", "ar", "zh-hans", "ja", "ko", "tr", "it", "id", "vi",
     "hi", "fa", "pl", "uk", "nl", "th", "bn",
@@ -1856,17 +1855,22 @@ mod tests {
 
     #[test]
     fn the_site_languages_are_the_websites() {
-        // tools/website/sitei18n.py: `LANGS = [` then one `("code", …),` per language.
-        let py = std::fs::read_to_string(root().join("tools/website/sitei18n.py")).unwrap();
-        let list = py.split("\nLANGS = [").nth(1).unwrap();
-        let codes: Vec<&str> = list
-            .split("\n]")
-            .next()
-            .unwrap()
-            .lines()
-            .filter_map(|l| l.trim().strip_prefix("(\"")?.split('"').next())
-            .collect();
-        assert_eq!(codes, SITE_LANGS);
+        // The website's language folders besides English, kept inline: the site is
+        // maintained outside this repository, so there is no list here to read.
+        assert_eq!(
+            SITE_LANGS,
+            [
+                "es", "pt-br", "pt", "fr", "de", "ru", "ar", "zh-hans", "ja", "ko", "tr", "it",
+                "id", "vi", "hi", "fa", "pl", "uk", "nl", "th", "bn",
+            ]
+        );
+        // Each code once, lower-case, and never English (the root).
+        let mut seen = std::collections::HashSet::new();
+        for code in SITE_LANGS {
+            assert!(seen.insert(code), "{code} twice");
+            assert_eq!(*code, code.to_ascii_lowercase());
+            assert_ne!(*code, "en");
+        }
     }
 
     /// Every user guide page the program links to (`doc` as page_url takes it): the literal
@@ -1956,10 +1960,9 @@ mod tests {
         }
     }
 
-    /// The same pages on a built website: `python tools/website/build.py` (MDM_SITE_PREVIEW=1
-    /// is enough, English), then `MDM_SITE_DIR=target/site cargo test -p mdm-app --
-    /// --ignored linked_help_pages_are_on_the_built_site`: each page is a file there, with its
-    /// section's id.
+    /// The same pages on a built website: point MDM_SITE_DIR at a built copy of the site,
+    /// then `cargo test -p tufan-app -- --ignored linked_help_pages_are_on_the_built_site`:
+    /// each page is a file there, with its section's id.
     #[test]
     #[ignore = "needs the website built, in MDM_SITE_DIR"]
     fn linked_help_pages_are_on_the_built_site() {
