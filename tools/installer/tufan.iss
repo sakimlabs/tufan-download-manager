@@ -10,7 +10,7 @@
 ; Windows Credential Manager (tufandownloadmanager --forget-sign-ins).
 
 #ifndef AppVersion
-  #define AppVersion "1.1.4"
+  #define AppVersion "1.1.5"
 #endif
 #define AppName "Tufan Download Manager"
 #define AppExe "tufandownloadmanager.exe"

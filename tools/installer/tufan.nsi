@@ -7,7 +7,7 @@
 ;
 ;   python3 tools/installer/check-windows-dlls.py \
 ;           target/x86_64-pc-windows-gnu/release
-;   makensis -DAppVersion=1.1.4 -DBin=target/x86_64-pc-windows-gnu/release \
+;   makensis -DAppVersion=1.1.5 -DBin=target/x86_64-pc-windows-gnu/release \
 ;            tools/installer/tufan.nsi
 ;
 ; The check comes first: it fails when a program imports a DLL that is
@@ -23,7 +23,7 @@ Unicode True
 !include "LogicLib.nsh"
 
 !ifndef AppVersion
-  !define AppVersion "1.1.4"
+  !define AppVersion "1.1.5"
 !endif
 !ifndef Bin
   !define Bin "..\..\target\release"

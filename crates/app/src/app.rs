@@ -609,6 +609,12 @@ enum Cmd {
     Scheduler,
     /// Downloads → Options (also the toolbar button).
     Options,
+    /// Downloads → Statistics: totals, average speed and monthly data usage.
+    Statistics,
+    /// Downloads → Export settings: every setting to one backup file (no secrets).
+    ExportSettings,
+    /// Downloads → Import settings: settings back from a backup file.
+    ImportSettings,
     /// Tasks → Add batch download: an address with a `*` over a range.
     Batch,
     /// Tasks → Add batch download from clipboard (#709): the copied text's links in Link
@@ -1464,6 +1470,8 @@ pub struct App {
     cert_ask: Option<(u64, tufan_engine::CertInfo, String)>,
     /// Help menu windows.
     about: Option<crate::help::About>,
+    /// Downloads → Statistics window.
+    statistics: Option<crate::stats::StatsDialog>,
     updates: Option<crate::help::Updates>,
     shortcuts: Option<crate::help::Shortcuts>,
     tell_friend: Option<crate::help::TellFriend>,
@@ -2373,6 +2381,7 @@ impl App {
             list_view: view,
             add_url: None,
             about: None,
+            statistics: None,
             updates: None,
             shortcuts: None,
             tell_friend: None,
@@ -3902,6 +3911,7 @@ impl App {
                 self.run(Cmd::MoveRename, None, ctx);
             }
             "shortcuts" => self.run(Cmd::Shortcuts, None, ctx),
+            "statistics" => self.run(Cmd::Statistics, None, ctx),
             // The Help menu's windows and Download a gallery, for screenshots (#192). updates
             // asks GitHub, as Help → Check for updates does.
             "tell-friend" => self.run(Cmd::TellFriend, None, ctx),
@@ -9795,6 +9805,26 @@ impl App {
                 self.updates_auto = false;
             }
             Cmd::About => self.about = Some(crate::help::About),
+            Cmd::Statistics => {
+                self.statistics = Some(crate::stats::StatsDialog::new(&self.items));
+            }
+            Cmd::ExportSettings => {
+                let title = crate::i18n::t("Export settings").to_owned();
+                winui::start_pick(ctx, "app-export-settings", move || {
+                    crate::winui::file_dialog(&title)
+                        .add_filter("JSON", &["json"])
+                        .set_file_name("Tufan Download Manager settings.json")
+                        .save_file()
+                });
+            }
+            Cmd::ImportSettings => {
+                let title = crate::i18n::t("Import settings").to_owned();
+                winui::start_pick(ctx, "app-import-settings", move || {
+                    crate::winui::file_dialog(&title)
+                        .add_filter("JSON", &["json"])
+                        .pick_file()
+                });
+            }
             Cmd::Support => crate::help::support(),
             Cmd::TellFriend => {
                 if self.tell_friend.is_none() {
@@ -10030,6 +10060,22 @@ impl App {
         // A video or gallery whose helper seems out of date: a newer one first (#1544).
         failed.retain(|id| !self.heal_if_outdated(*id, ctx));
         failed.extend(self.healed(ctx));
+        if !finished.is_empty() {
+            let done: Vec<(u64, u64, f64)> = finished
+                .iter()
+                .filter_map(|id| self.items.iter().find(|i| i.id == *id))
+                .map(|i| {
+                    let rate = i.rate();
+                    let seconds = if rate > 0.0 {
+                        i.downloaded as f64 / rate
+                    } else {
+                        0.0
+                    };
+                    (i.id, i.downloaded, seconds)
+                })
+                .collect();
+            crate::stats::record_finished(&self.items, &done);
+        }
         for id in &finished {
             self.heal_retry.remove(id);
             self.interactive_starts.remove(id);
@@ -10722,6 +10768,10 @@ impl App {
                 ),
                 Sep,
                 I("&Options", Cmd::Options, true, false),
+                Sep,
+                I("Statistics...", Cmd::Statistics, true, false),
+                I("E&xport settings...", Cmd::ExportSettings, true, false),
+                I("Import s&ettings...", Cmd::ImportSettings, true, false),
             ],
             3 => vec![
                 I(
@@ -13041,6 +13091,54 @@ impl App {
         }
     }
 
+    /// Downloads → Export settings, the file chosen: every setting written to it,
+    /// passwords and secrets left out (stats.rs).
+    fn export_settings_to(&mut self, path: &std::path::Path) {
+        let text = crate::stats::export_settings(&self.settings);
+        self.notice = Some(match std::fs::write(path, text) {
+            Ok(()) => (
+                crate::i18n::mark("Export settings"),
+                crate::i18n::t(
+                    "Settings exported. Passwords and secrets are not in the backup file.",
+                )
+                .to_owned(),
+            ),
+            Err(e) => (
+                crate::i18n::mark("Export settings"),
+                crate::i18n::fmt(
+                    crate::i18n::t("The settings could not be saved: {error}"),
+                    &[("error", &e.to_string())],
+                ),
+            ),
+        });
+    }
+
+    /// Downloads → Import settings, the file chosen: its settings take over, the
+    /// passwords and secrets already here are kept (stats.rs).
+    fn import_settings_from(&mut self, path: &std::path::Path) {
+        let read = std::fs::read_to_string(path)
+            .map_err(|e| e.to_string())
+            .and_then(|text| crate::stats::import_settings(&text, &self.settings));
+        match read {
+            Ok(new) => {
+                self.apply_options(new);
+                self.notice = Some((
+                    crate::i18n::mark("Import settings"),
+                    crate::i18n::t("Settings imported.").to_owned(),
+                ));
+            }
+            Err(e) => {
+                self.notice = Some((
+                    crate::i18n::mark("Import settings"),
+                    crate::i18n::fmt(
+                        crate::i18n::t("That file could not be read as settings: {error}"),
+                        &[("error", &e)],
+                    ),
+                ));
+            }
+        }
+    }
+
     /// The drop target's menu at `screen` (a point on the screen, logical points).
     fn drop_target_menu(&mut self, screen: Pos2, ctx: &egui::Context) {
         // Popups take a point in the main window.
@@ -13328,6 +13426,12 @@ impl App {
         }
         if let Some(path) = winui::picked(ctx, "app-import") {
             self.import_file(&path);
+        }
+        if let Some(path) = winui::picked(ctx, "app-export-settings") {
+            self.export_settings_to(&path);
+        }
+        if let Some(path) = winui::picked(ctx, "app-import-settings") {
+            self.import_settings_from(&path);
         }
         if let Some(path) = winui::picked(ctx, "app-theme-file") {
             self.add_theme_file(&path, ctx);
@@ -14166,6 +14270,11 @@ impl App {
             && !matches!(d.show(ctx), Outcome::Open)
         {
             self.about = None;
+        }
+        if let Some(d) = &mut self.statistics
+            && !matches!(d.show(ctx), Outcome::Open)
+        {
+            self.statistics = None;
         }
         let mut weekly = self.settings.update_check;
         let mut close_for_update = false;

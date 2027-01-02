@@ -3,6 +3,19 @@
 Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 `.github/workflows/release.yml`).
 
+## [1.1.5]
+
+- New: **Statistics** (Downloads → Statistics...) — total downloaded, files
+  downloaded, average speed, and data usage by month. The totals are kept even
+  when finished downloads are removed from the list; downloads already in the
+  list are counted in when statistics first start.
+- New: **Settings backup/restore** (Downloads → Export settings... / Import
+  settings...) — every setting in one JSON backup file. Passwords and secrets
+  are never written to the backup; importing keeps the ones already on the
+  computer.
+- New: a **live speed graph** in each download's progress window, under the
+  progress bar, showing the last minute's transfer rate.
+
 ## [1.1.4]
 
 - Browser extension: when a new release is published, the extension popup now

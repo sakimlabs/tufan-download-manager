@@ -25,6 +25,12 @@ const TITLE_H: f32 = if cfg!(windows) {
 /// Extra height added to the top tab pane for the deferred Rename row on Download status.
 const RENAME_DROP: f32 = 28.0;
 
+/// The live speed graph's height (v1.1.5): between the progress bar and the buttons,
+/// which move down by this much; the window grows by it too.
+const GRAPH_H: f32 = 70.0;
+/// Speed samples kept for the graph: one every half second, a minute of them.
+const GRAPH_SAMPLES: usize = 120;
+
 /// The frame applied to a progress window (Windows): its client size, pixels per point × 1000
 /// and its system menu's "Hide to the notification area" (translated, when there is one).
 type Framed = ([f32; 2], u32, Option<String>);
@@ -340,6 +346,10 @@ pub struct Progress {
     force: bool,
     /// The bar and the segment map between figures.
     glide: Glide,
+    /// The speed graph's samples (bytes a second, oldest first) and when the last
+    /// was taken (egui's clock, seconds).
+    speed_history: Vec<f64>,
+    speed_sampled_at: f64,
     /// Deferred rename on Download status: initialised from `Item::rename_on_complete`, saved
     /// by clicking Confirm, pressing Enter, or leaving the box idle for 3 seconds.
     rename_init: bool,
@@ -432,6 +442,8 @@ impl Progress {
             turn_off: 0,
             force: false,
             glide: Glide::default(),
+            speed_history: Vec::new(),
+            speed_sampled_at: 0.0,
             rename_init: false,
             rename_text: String::new(),
             rename_saved: None,
@@ -565,11 +577,20 @@ impl Progress {
             (Some(f), Some(t)) => (drawn.done / t as f64).clamp(0.0, 1.0).min(f),
             _ => 0.0,
         };
+        // The speed graph's next sample, twice a second while it downloads.
+        let now = ctx.input(|i| i.time);
+        if item.status == Status::Downloading && now - self.speed_sampled_at >= 0.5 {
+            self.speed_sampled_at = now;
+            self.speed_history.push(item.rate());
+            if self.speed_history.len() > GRAPH_SAMPLES {
+                self.speed_history.remove(0);
+            }
+        }
         let drop = self.status_drop();
         let body = if self.details {
-            [548.0, 412.0 + drop + torrent_drop(item)]
+            [548.0, 412.0 + GRAPH_H + drop + torrent_drop(item)]
         } else {
-            [548.0, 241.0 + drop]
+            [548.0, 241.0 + GRAPH_H + drop]
         };
         // Windows: the title bar is ours (#63), drawn in the client above IDM's layout, so the
         // hide button sits in it, left of Minimize, as in IDM. Elsewhere the system draws it.
@@ -612,7 +633,7 @@ impl Progress {
             .with_resizable(cfg!(windows))
             .with_icon(crate::app_icon())
             .with_maximize_button(false);
-        if let Some(p) = crate::dialogs::place(ctx, key, [548.0, 412.0 + drop]) {
+        if let Some(p) = crate::dialogs::place(ctx, key, [548.0, 412.0 + GRAPH_H + drop]) {
             builder = builder.with_position(p);
         }
         // Minimize hides it in the notification area when asked (and a tray can bring it back).
@@ -840,6 +861,8 @@ impl Progress {
         if let Some(f) = finishing.or(frac) {
             winui::expose_progress(ui, bar, egui::Id::unique(("progress", item.id, "bar")), f);
         }
+        self.speed_graph(&p, lower);
+        let lower = lower + vec2(0.0, GRAPH_H);
 
         let mut action = if hide { Action::Hide } else { Action::None };
         let details_label = if self.details {
@@ -963,6 +986,49 @@ impl Progress {
             connections(ui, &p, lower, snap);
         }
         action
+    }
+
+    /// The live speed graph (v1.1.5): the last minute's transfer rate as a line,
+    /// under the progress bar. Its top is the fastest sample; the label says so.
+    fn speed_graph(&self, p: &egui::Painter, lower: Pos2) {
+        let rc = r(lower, 17.0, 202.0, 513.0, 58.0);
+        winui::solid(p, rc, winui::FIELD());
+        // i18n: label over the live speed graph in a download's progress window
+        let label = crate::i18n::t("Speed");
+        text(p, rc.min.x + 6.0, rc.min.y + 13.0, label, winui::MUTED());
+        let peak = self.speed_history.iter().copied().fold(0.0_f64, f64::max);
+        if peak > 0.0 {
+            let peak_text = model::rate(peak);
+            let w = winui::text_width(p, &peak_text);
+            text(
+                p,
+                rc.max.x - 6.0 - w,
+                rc.min.y + 13.0,
+                &peak_text,
+                winui::MUTED(),
+            );
+        }
+        if self.speed_history.len() < 2 || peak <= 0.0 {
+            return;
+        }
+        let plot = egui::Rect::from_min_max(
+            egui::pos2(rc.min.x + 4.0, rc.min.y + 18.0),
+            egui::pos2(rc.max.x - 4.0, rc.max.y - 4.0),
+        );
+        let points: Vec<Pos2> = self
+            .speed_history
+            .iter()
+            .enumerate()
+            .map(|(i, v)| {
+                let x = plot.min.x + plot.width() * i as f32 / (GRAPH_SAMPLES - 1) as f32;
+                let y = plot.max.y - plot.height() * (v / peak) as f32;
+                egui::pos2(x, y)
+            })
+            .collect();
+        p.add(egui::Shape::line(
+            points,
+            egui::Stroke::new(1.5, crate::theme::colors().accent),
+        ));
     }
 
     /// Classic 3-D tabs over a raised page frame (spec "Tab strip"); with a tray, the "hide to
