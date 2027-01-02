@@ -17,6 +17,7 @@ on:
   push:
     branches:
       - release/v1.1.4
+      - release/v1.1.5
 
 permissions:
   contents: read
